@@ -1,6 +1,6 @@
 # Трассировка реализации
 
-Дата4декабря2026. Последний полный native pipeline: 98backend tests passed,5Vitest,2Playwright. Evidence pipeline.json и work/backend.xml/coverage.xml/playwright-results.json. Команда python tools/pipeline.py; exit0. Ниже passed означает проверенный Windows demo/test scope. Partial сохраняет внешний gate, не означает успешное завершение всего требования.
+Дата4декабря2026. Последний полный native pipeline: 98 backend tests passed, 5 Vitest, 3 Playwright. Evidence pipeline.json и work/backend.xml/coverage.xml/playwright-results.json. Команда python tools/pipeline.py; exit0. Ниже passed означает проверенный Windows demo/test scope. Partial сохраняет внешний gate, не означает успешное завершение всего требования.
 
 | Requirement/AC | Задачи | Test/evidence | Исход | Commit |
 | --- | --- | --- | --- | --- |
@@ -150,3 +150,5 @@
 | E14-T04 | DEMO/CHANGELOG/README/RTM/PROGRESS/report | clean_start, browser rehearsal, structural docs check; final doc commit pending | 27ee0ba; doc commit pending |
 
 Открытые карточки с точной причиной находятся в PLAN checkpoint LOG-010. Полный pentest, Linux/runtime, A-06, native redistribution legal approval и production/external-backup не подменены успешными unit tests.
+
+Расширение AC-01: configuration.spec.ts создаёт project/specs/environments/configuration через UI без seed, preflight/run/details/export passed. Полный набор3browser tests прошёл из clean archive, evidence browser-regression.json. Test revision b89eb43; содержимое source подтверждено f62aace, runtime trees совпадают с tested27ee0ba.

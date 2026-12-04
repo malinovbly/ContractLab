@@ -63,3 +63,8 @@ pip-audit OSV/npm audit0known vulnerabilities в проверенных package 
 Windows clean-start и3installation isolation пройдены; update/compatible rollback report hash сохранён,RTO10.493s/lost runs0. Исходные archive hashes/даты в evidence, новый final source archive получает отдельный manifest. Linux host отсутствует; hosted CI не запускался. Benchmark~5.5s/20cases,p95~61.66ms,RSS~615MiB на12CPU/>20GB, **A-06 не подтверждён**. Финальный исход: GO для локальной синтетической демонстрации; NO-GO для внешнего production/full release.
 
 Открытые риски: native vendor CVE/лицензии — до поставки binary bundle; Linux/least-privilege/TLS/egress — до внешнего размещения; external backup/RPO — до реальных данных; owner own-code license и private reporting contact — до публикации. Сроки выражены deployment gates, календарные обещания не выдумываются. Ответственный за проверку при предоставленном доступе — Codex; решение о ресурсах/лицензии — владелец. Сейчас production settings отказывают в старте.
+
+
+## Дополнение LOG-013
+
+После сверки AC-01 добавлен configuration.spec.ts: valid import и создание конфигурации целиком через UI без seed/mocks. Финальный clean archive прошёл6commands exit0/210,58s, весь набор3browser tests passed33,4s,flaky0. Новый runtime код не добавлялся; full pipeline98backend/5Vitest и security findings остаются применимыми по tree-hash verification. Точная поставка и provenance — source-verification.json/browser-regression.json. Linux/production/A-06/native review/hosted CI gates не изменились.

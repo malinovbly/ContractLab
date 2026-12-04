@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-04T17:22:56.768681+00:00",
-  "archive": "contractlab-0.1.0-20261204T171930715504Z-source.zip",
-  "new_source_directory": "clean-f2a1ce1f73",
+  "date": "2026-12-04T17:31:36.645395+00:00",
+  "archive": "contractlab-0.1.0-20261204T172805779109Z-source.zip",
+  "new_source_directory": "clean-6516bb2209",
   "new_venv": true,
   "new_native_test_cluster": true,
   "offline_dependency_install": true,
@@ -37,6 +37,6 @@
       "exit_code": 0
     }
   ],
-  "elapsed_seconds": 205.74721310000314,
+  "elapsed_seconds": 210.58483250000063,
   "scope": "Windows clean project copy, not empty OS or Linux"
 }

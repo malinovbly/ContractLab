@@ -1,0 +1,12 @@
+{
+  "browser_tests": 3,
+  "unexpected": 0,
+  "flaky": 0,
+  "suite_seconds": 33.396659,
+  "clean_source_copy": true,
+  "configuration_without_seed": true,
+  "runtime_sources_unchanged_from_full_pipeline": true,
+  "source_manifest_commit": "b89eb433d776345296db364c3dcb56ae616f06b8",
+  "tracked_content_commit": "f62aace20cfa5eb4a88e704e54690bc939aa1a9c",
+  "archive_sha256": "21b9285837a26e961d3a50c6d3000c1534611047544cddff0eb98627f4b9c7b6"
+}

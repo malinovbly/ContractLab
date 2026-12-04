@@ -1,0 +1,16 @@
+{
+  "archive": "contractlab-0.1.0-20261204T172805779109Z-source.zip",
+  "sha256": "21b9285837a26e961d3a50c6d3000c1534611047544cddff0eb98627f4b9c7b6",
+  "tracked_source_content_verified_against_commit": "f62aace20cfa5eb4a88e704e54690bc939aa1a9c",
+  "tracked_files_checked": 141,
+  "newline_comparison": "CRLF/LF normalized according to existing Git checkout behavior",
+  "runtime_trees_match_full_pipeline_core_commit": "27ee0ba0add81e4d37a25528997a97cc8ae05c38",
+  "runtime_tree_sha1": {
+    "backend": "76b9a96f53b9591ec15d5735d36eca18411367a7",
+    "frontend/src": "03e703502426409501e22803563b1212685d26fb",
+    "demo": "ac5a10c5d1b4b5edf4edff2608377c03d21ee1a2",
+    "tools": "dc07d2419eb12c6fb2c62d4af5e2e8d57145f285"
+  },
+  "extra_browser_test": "frontend/e2e/configuration.spec.ts",
+  "manifest_dirty_reason": "Known-secret summary generated during packaging; committed as f62aace. Runtime sources unchanged."
+}

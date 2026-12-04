@@ -1,6 +1,6 @@
 # ContractLab — рабочий план создания приложения
 
-Дата: **4 декабря 2026 года**. Версия плана: **1.6 — проверенный Windows candidate, внешние gates открыты**. Язык продукта и документации MVP: русский; идентификаторы кода и API — английские. Статус: **78/88 task DoD закрыты; все FR реализованы, Windows regression 98 backend +5 component +2 browser passed. Linux/production/A-06/native distribution/hosted CI gates открыты; полный проект не объявлен завершённым (LOG-010).**
+Дата: **4 декабря 2026 года**. Версия плана: **1.6 — проверенный Windows candidate, внешние gates открыты**. Язык продукта и документации MVP: русский; идентификаторы кода и API — английские. Статус: **78/88 task DoD закрыты; все FR реализованы, Windows regression 98 backend +5 component +3 browser passed. Linux/production/A-06/native distribution/hosted CI gates открыты; полный проект не объявлен завершённым (LOG-010).**
 
 Исходная идея: `ContractLab.md` в этом каталоге. Продуктовая концепция сохраняется; в ревизии 1.4 по поручению владельца изменены только связанные технические ограничения. Постановки задач сохраняют согласованный scope; текущие checkbox/checkpoint и связанное evidence фиксируют фактическое исполнение.
 
@@ -1462,3 +1462,5 @@ E02-T01/T02/T04 закрыты по реальным init/ACL/doctor, hash-locke
 Следующий доступный шаг: проверить архив текущего checkpoint из новой venv/DB и сохранить checksum. После этого работа по внешним gates зависит от предоставленного native окружения; Docker и неподтверждённое OS-переустройство не являются альтернативой.
 
 Локальные MVP gates G-M01–07 пройдены по pipeline/test evidence; это не закрытие E13 или NFR-10. G-D02 остаётся открытым: автоматическая репетиция действий прошла, устное выступление не измерялось. G-D03/G-Q06 закрыты после final artifact/commit verification LOG-011; commercial gates со своими prerequisites остаются открытыми. Финальный source ca339cf прошёл clean-start6commands/205.75s; backend/frontend/demo/tools trees совпадают с regression-tested27ee0ba. Следующая обязательная работа требует внешних prerequisites из10open/partial task cards; архив и документы сохранены.
+
+LOG-013: дополнительный unseeded UI path и весь3browser набор прошли из нового archive за33.4s; clean-start6commands exit0/210.58s. Archive SHA21b9285837a26e961d3a50c6d3000c1534611047544cddff0eb98627f4b9c7b6. Прежний ca339cf archive сохранён как исторический; текущие evidence и source-verification описывают точную поставку. Task count78/88 не изменился; внешние10gates открыты.
