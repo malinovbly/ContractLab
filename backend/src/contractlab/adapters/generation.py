@@ -70,10 +70,11 @@ def materialize(document: dict, config: Configuration) -> dict[str, Any]:
     process = subprocess.Popen(
         [sys.executable, "-m", "contractlab.adapters.generation", "child"],
         text=True,
+        encoding="utf-8",
         stdin=subprocess.PIPE,
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
-        env={**os.environ, "PYTHONHASHSEED": "0"},
+        env={**os.environ, "PYTHONHASHSEED": "0", "PYTHONIOENCODING": "utf-8"},
     )
     try:
         with generation_job(process.pid):
@@ -238,7 +239,7 @@ def deny_network(event: str, args: tuple) -> None:
 
 
 if __name__ == "__main__" and sys.argv[1:] == ["child"]:
-    payload = json.loads(sys.stdin.read(4 * 1024 * 1024))
+    payload = json.loads(sys.stdin.buffer.read(4 * 1024 * 1024))
     # Import before hook; schema parsing/generation cannot create sockets or resolve DNS.
     import hypothesis  # noqa: F401
     import schemathesis  # noqa: F401
@@ -250,4 +251,4 @@ if __name__ == "__main__" and sys.argv[1:] == ["child"]:
         resource.setrlimit(resource.RLIMIT_CPU, (29, 29))
         resource.setrlimit(resource.RLIMIT_AS, (1024**3, 1024**3))
     result = generate(payload["document"], Configuration.model_validate(payload["configuration"]))
-    sys.stdout.write(canonical(result))
+    sys.stdout.buffer.write(canonical(result).encode("utf-8"))

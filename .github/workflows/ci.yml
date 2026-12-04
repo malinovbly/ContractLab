@@ -1,0 +1,42 @@
+name: ContractLab native quality
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+permissions:
+  contents: read
+concurrency:
+  group: contractlab-native-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  quality:
+    # Provisioned native runner; no containers, paid runner or automatic system installation.
+    runs-on: [self-hosted, Windows, X64, contractlab-native]
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6, verified GitHub tag ref
+        with:
+          persist-credentials: false
+      - name: Bootstrap project dependencies with existing tools
+        shell: pwsh
+        run: python tools/bootstrap.py
+      - name: Native local pipeline
+        shell: pwsh
+        run: .\.venv\Scripts\python.exe tools/pipeline.py
+      - name: Check public evidence for actual installation secrets
+        if: always()
+        shell: pwsh
+        run: .\.venv\Scripts\python.exe tools/check_secrets.py
+      - name: Upload sanitized evidence
+        if: success()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6, verified GitHub tag ref
+        with:
+          name: contractlab-native-evidence
+          path: |
+            docs/evidence/
+            work/backend.xml
+            work/coverage.xml
+            work/playwright-results.json
+            work/pip-audit.json
+          retention-days: 7
+          if-no-files-found: error

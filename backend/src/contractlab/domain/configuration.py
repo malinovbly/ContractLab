@@ -9,7 +9,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 
 
 class DTO(BaseModel):
-    model_config = ConfigDict(extra="forbid", str_max_length=2048)
+    model_config = ConfigDict(extra="forbid", str_max_length=2048, allow_inf_nan=False)
 
 
 class Operation(DTO):

@@ -218,3 +218,18 @@ def test_owner_mismatch_or_missing_is_an_access_failure():
             "GET /x", case, response(body), response(body), spec(), spec(), config()
         )
         assert defect and sum(f.rule_id == "owner_assertion" for f in findings) == 2
+
+
+def test_array_order_length_and_comparison_budget_are_explicit():
+    assert changes([1], [1, 2]) == [("", "array_length")]
+    assert changes([1, 2], [2, 1]) == [("/0", "value_difference"), ("/1", "value_difference")]
+    with pytest.raises(InputError, match="Некорректные данные") as error:
+        changes({}, {str(index): index for index in range(201)})
+    assert error.value.code == "comparison_budget"
+    left = right = None
+    for _ in range(42):
+        left = {"child": left}
+        right = {"child": right}
+    with pytest.raises(InputError) as error:
+        changes(left, right)
+    assert error.value.code == "comparison_depth"

@@ -28,7 +28,14 @@ PG = Path(
 NPM = shutil.which("npm.cmd" if os.name == "nt" else "npm")
 
 
+def pg_binary(name: str) -> Path:
+    return PG / (name + (".exe" if os.name == "nt" else ""))
+
+
 def run(argv, *, cwd=ROOT, env=None, check=True, **kwargs):
+    if Path(str(argv[0])).name.lower() in {"npm", "npm.cmd"}:
+        env = (env or os.environ).copy()
+        env["npm_config_cache"] = str(ROOT / ".local/npm-cache")
     return subprocess.run([str(x) for x in argv], cwd=cwd, env=env, check=check, **kwargs)
 
 
@@ -54,6 +61,8 @@ def app_env(name):
     env["CONTRACTLAB_CONFIG"] = str(installation(name) / "config.json")
     env["PYTHONPATH"] = str(ROOT / "backend" / "src") + os.pathsep + str(ROOT)
     env["PYTHONUNBUFFERED"] = "1"
+    env["PYTHONIOENCODING"] = "utf-8"
+    env["PYTHONUTF8"] = "1"
     env["CONTRACTLAB_CLI_CONFIG"] = str(installation(name) / "cli.json")
     env["PIP_CACHE_DIR"] = str(ROOT / ".local" / "pip-cache")
     return env
@@ -135,7 +144,7 @@ def pg_extract():
             if not resolved.is_relative_to(destination.resolve()):
                 raise ValueError("Unsafe archive path")
         bundle.extractall(destination)
-    run([PG / "postgres.exe", "--version"])
+    run([pg_binary("postgres"), "--version"])
 
 
 def db_up(name):
@@ -145,7 +154,7 @@ def db_up(name):
     if not data.exists():
         run(
             [
-                PG / "initdb.exe",
+                pg_binary("initdb"),
                 "-D",
                 data,
                 "-U",
@@ -161,10 +170,10 @@ def db_up(name):
             stream.write(
                 f"\nlisten_addresses = '127.0.0.1'\nport = {cfg['ports']['db']}\nmax_connections = 30\nshared_buffers = '64MB'\n"
             )
-    result = run([PG / "pg_ctl.exe", "-D", data, "status"], check=False, capture_output=True)
+    result = run([pg_binary("pg_ctl"), "-D", data, "status"], check=False, capture_output=True)
     started = bool(result.returncode)
     if started:
-        run([PG / "pg_ctl.exe", "-D", data, "-l", directory / "postgres.log", "-w", "start"])
+        run([pg_binary("pg_ctl"), "-D", data, "-l", directory / "postgres.log", "-w", "start"])
     env = app_env(name)
     run([PYTHON, "-m", "contractlab.adapters.database", "create"], env=env)
     return started
@@ -274,13 +283,25 @@ def down(name):
         record_file.unlink()
     data = directory / "pgdata"
     if data.exists():
-        result = run([PG / "pg_ctl.exe", "-D", data, "status"], check=False, capture_output=True)
+        result = run([pg_binary("pg_ctl"), "-D", data, "status"], check=False, capture_output=True)
         if result.returncode == 0:
-            run([PG / "pg_ctl.exe", "-D", data, "-m", "fast", "-w", "stop"])
+            run([pg_binary("pg_ctl"), "-D", data, "-m", "fast", "-w", "stop"])
     print("Stopped owned installation:", name)
 
 
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] == "cli":
+        forwarded = sys.argv[2:]
+        name = "contractlab-demo"
+        if "--installation" in forwarded:
+            index = forwarded.index("--installation")
+            name = forwarded[index + 1]
+            forwarded = forwarded[:index] + forwarded[index + 2 :]
+        sys.exit(
+            run(
+                [PYTHON, "-m", "contractlab.cli", *forwarded], env=app_env(name), check=False
+            ).returncode
+        )
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "command",
@@ -309,6 +330,8 @@ def main():
             "backup",
             "restore",
             "release",
+            "retention",
+            "ci-token",
         ],
     )
     parser.add_argument("--installation", default="contractlab-demo")
@@ -332,7 +355,7 @@ def main():
                     "node": shutil.which("node"),
                     "npm": NPM,
                     "git": shutil.which("git"),
-                    "project_postgresql": (PG / "postgres.exe").exists(),
+                    "project_postgresql": (pg_binary("postgres")).exists(),
                 },
                 indent=2,
             )
@@ -368,15 +391,22 @@ def main():
         run([NPM, "run", "build"], cwd=ROOT / "frontend")
     elif command == "api-types":
         run([PYTHON, ROOT / "tools/api_types.py", *extra], env=env)
-    elif command in {"backup", "restore"}:
+    elif command == "release":
+        run([PYTHON, ROOT / "tools/release.py"], env=env)
+    elif command in {"backup", "restore", "retention", "ci-token"}:
         started = db_up(name)
         try:
-            run([PYTHON, "-m", "contractlab.application.operations", command, *extra], env=env)
+            module = (
+                "contractlab.application.operations"
+                if command in {"backup", "restore"}
+                else "contractlab.application.admin"
+            )
+            run([PYTHON, "-m", module, command, *extra], env=env)
         finally:
             if started:
                 run(
                     [
-                        PG / "pg_ctl.exe",
+                        pg_binary("pg_ctl"),
                         "-D",
                         installation(name) / "pgdata",
                         "-m",
@@ -406,7 +436,7 @@ def main():
         if command in {"check", "test-unit", "test-api", "test-integration"}:
             scope = {
                 "test-unit": "tests/unit",
-                "test-api": "tests/api",
+                "test-api": "tests/integration/test_release.py",
                 "test-integration": "tests/integration",
             }.get(command, "tests/unit")
             run([PYTHON, "-m", "pytest", scope, *extra], cwd=ROOT / "backend", env=env)

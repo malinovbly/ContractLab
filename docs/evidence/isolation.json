@@ -1,0 +1,10 @@
+{
+  "installations": 3,
+  "test_installations": 2,
+  "alongside_fresh_synthetic_demo": true,
+  "distinct_ports": 12,
+  "distinct_database_names": 3,
+  "independent_project_data": true,
+  "stopping_test_a_preserved_demo_and_test_b": true,
+  "developer_installation_accessed": false
+}

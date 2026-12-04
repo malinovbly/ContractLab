@@ -7,7 +7,7 @@ from datetime import timedelta
 from pathlib import Path
 from uuid import UUID
 
-from sqlalchemy import select
+from sqlalchemy import select, text
 
 from contractlab.adapters.crypto import encrypt, token_hash
 from contractlab.adapters.database import transaction
@@ -161,8 +161,13 @@ def create_demo_project() -> dict:
 def retention() -> dict:
     cfg = settings()
     removed = 0
+    revisions_removed = 0
     with transaction() as db:
         for project_id in db.scalars(select(Project.id)):
+            db.execute(
+                text("SELECT pg_advisory_xact_lock(hashtextextended(:project,452004))"),
+                {"project": str(project_id)},
+            )
             terminal = list(
                 db.scalars(
                     select(Run)
@@ -177,7 +182,52 @@ def retention() -> dict:
                 ):
                     db.delete(run)
                     removed += 1
-    return {"removed": removed}
+            protected_specs: set[UUID] = set()
+            protected_environments: set[UUID] = set()
+            protected_credentials: set[UUID] = set()
+            for configuration in db.scalars(
+                select(ConfigurationRevision).where(ConfigurationRevision.project_id == project_id)
+            ):
+                payload = configuration.payload
+                protected_specs.update(
+                    UUID(payload[side + "_spec"]) for side in ["baseline", "candidate"]
+                )
+                protected_environments.update(
+                    UUID(payload[side + "_environment"]) for side in ["baseline", "candidate"]
+                )
+                protected_credentials.update(
+                    UUID(value)
+                    for actors in payload.get("credentials", {}).values()
+                    for value in actors.values()
+                )
+            cutoff = now() - timedelta(days=cfg.retention_days)
+            for credential in db.scalars(
+                select(CredentialRevision).where(CredentialRevision.project_id == project_id)
+            ):
+                if credential.id not in protected_credentials and credential.created_at < cutoff:
+                    db.delete(credential)
+                    revisions_removed += 1
+                else:
+                    protected_environments.add(credential.environment_id)
+            db.flush()
+            for spec in db.scalars(
+                select(SpecRevision).where(
+                    SpecRevision.project_id == project_id, SpecRevision.created_at < cutoff
+                )
+            ):
+                if spec.id not in protected_specs:
+                    db.delete(spec)
+                    revisions_removed += 1
+            for environment in db.scalars(
+                select(EnvironmentRevision).where(
+                    EnvironmentRevision.project_id == project_id,
+                    EnvironmentRevision.created_at < cutoff,
+                )
+            ):
+                if environment.id not in protected_environments:
+                    db.delete(environment)
+                    revisions_removed += 1
+    return {"removed": removed, "unused_revisions_removed": revisions_removed}
 
 
 def ci_token() -> None:

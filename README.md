@@ -20,7 +20,7 @@ python tools/dev.py up --installation contractlab-demo --hold
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --require-hashes --only-binary=:all: -r backend/requirements-dev.lock
-npm.cmd --prefix frontend ci --ignore-scripts
+npm.cmd --prefix frontend ci --ignore-scripts --cache .local/npm-cache
 ```
 
 PostgreSQL текущего проекта находится в `.local/postgresql/pgsql/bin` (официальный ZIP разрешён владельцем и проверен по SHA-256). Для предоставленных binaries задаётся `CONTRACTLAB_PG_BIN`. Docker/Compose/контейнеры и глобальная установка пакетов не используются. Production profile намеренно закрыт до E13 security/OS gates.

@@ -19,6 +19,10 @@ ROOT = Path(__file__).resolve().parents[4]
 PG = Path(os.environ.get("CONTRACTLAB_PG_BIN", str(ROOT / ".local/postgresql/pgsql/bin")))
 
 
+def pg_binary(name: str) -> Path:
+    return PG / (name + (".exe" if os.name == "nt" else ""))
+
+
 def pg_environment() -> dict[str, str]:
     cfg = settings()
     passfile = cfg.directory / "pgpass"
@@ -70,7 +74,7 @@ def backup(output: Path, key_output: Path) -> dict:
     try:
         subprocess.run(
             [
-                str(PG / "pg_dump.exe"),
+                str(pg_binary("pg_dump")),
                 *connection_args(),
                 "--format=custom",
                 "--no-owner",
@@ -140,7 +144,7 @@ def restore(source: Path, key_source: Path) -> dict:
         raw.write_bytes(plaintext)
         subprocess.run(
             [
-                str(PG / "pg_restore.exe"),
+                str(pg_binary("pg_restore")),
                 *connection_args(),
                 "--exit-on-error",
                 "--no-owner",

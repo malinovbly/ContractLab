@@ -1,0 +1,82 @@
+{
+  "steps": [
+    {
+      "step": 0,
+      "exit_code": 0,
+      "log": "work/pipeline-0.log"
+    },
+    {
+      "step": 1,
+      "exit_code": 0,
+      "log": "work/pipeline-1.log"
+    },
+    {
+      "step": 2,
+      "exit_code": 0,
+      "log": "work/pipeline-2.log"
+    },
+    {
+      "step": 3,
+      "exit_code": 0,
+      "log": "work/pipeline-3.log"
+    },
+    {
+      "step": 4,
+      "exit_code": 0,
+      "log": "work/pipeline-4.log"
+    },
+    {
+      "step": 5,
+      "exit_code": 0,
+      "log": "work/pipeline-5.log"
+    },
+    {
+      "step": 6,
+      "exit_code": 0,
+      "log": "work/pipeline-6.log"
+    },
+    {
+      "step": 7,
+      "exit_code": 0,
+      "log": "work/pipeline-7.log"
+    },
+    {
+      "step": 8,
+      "exit_code": 0,
+      "log": "work/pipeline-8.log"
+    },
+    {
+      "step": 9,
+      "exit_code": 0,
+      "log": "work/pipeline-9.log"
+    },
+    {
+      "step": 10,
+      "exit_code": 0,
+      "log": "work/pipeline-10.log"
+    },
+    {
+      "step": 11,
+      "exit_code": 0,
+      "log": "work/pipeline-11.log"
+    },
+    {
+      "step": 12,
+      "exit_code": 0,
+      "log": "work/pipeline-12.log"
+    },
+    {
+      "step": 13,
+      "exit_code": 0,
+      "log": "work/pipeline-13.log"
+    }
+  ],
+  "quality_gates": {
+    "backend_statements_at_least_75": true,
+    "critical_domain_branches_at_least_85": true
+  },
+  "critical_domain_branch_percent": 87.66666666666667,
+  "backend_statement_percent": 87.72954924874792,
+  "hosted_ci": "not_run",
+  "linux_runtime": "not_verified"
+}

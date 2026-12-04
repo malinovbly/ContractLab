@@ -10,11 +10,19 @@ from dataclasses import asdict
 from typing import Any
 from uuid import UUID, uuid4
 
+from sqlalchemy import select
+
 from contractlab.adapters.crypto import decrypt, redacted_shape
 from contractlab.adapters.database import ready, transaction
 from contractlab.adapters.generation import wire_parameters
 from contractlab.adapters.logging import configure_logging
-from contractlab.adapters.models import CredentialRevision, EnvironmentRevision, Run, SpecRevision
+from contractlab.adapters.models import (
+    CredentialRevision,
+    EnvironmentRevision,
+    FindingRecord,
+    Run,
+    SpecRevision,
+)
 from contractlab.adapters.process_limits import generation_job
 from contractlab.adapters.transport import SafeTransport
 from contractlab.application.configuration import preflight, scoped, target_policies
@@ -267,12 +275,19 @@ async def process_run(run_id: UUID, token: UUID) -> None:
             if row is None:
                 return
             coverage = Coverage(**row.coverage)
+            findings = [
+                Finding(**record.payload)
+                for record in db.scalars(
+                    select(FindingRecord).where(FindingRecord.run_id == run_id)
+                )
+            ]
         coverage.errors += 0 if cancelled else 1
         report = Report(
             mode="release-check",
             status="cancelled" if cancelled else "failed",
             gate="cancelled" if cancelled else "incomplete",
             coverage=coverage,
+            findings=findings,
         ).to_dict()
         report["stop_reason"] = (
             "cancelled"

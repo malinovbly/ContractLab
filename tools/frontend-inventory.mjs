@@ -18,4 +18,14 @@ for (const [location, info] of Object.entries(lock.packages)) {
 fs.mkdirSync(path.join(root, '.local/notices'), { recursive: true });
 fs.writeFileSync(path.join(root, '.local/notices/npm-notices.txt'), notices.join(''));
 fs.writeFileSync(path.join(root, 'docs/evidence/npm-licenses.json'), JSON.stringify(licenses, null, 2));
+fs.writeFileSync(path.join(root, 'docs/evidence/npm-sbom.json'), JSON.stringify({
+  bomFormat: 'CycloneDX', specVersion: '1.6', version: 1,
+  metadata: { component: { type: 'application', name: 'ContractLab UI', version: '0.1.0' } },
+  components: licenses.map(item => ({ type: 'library', name: item.name, version: item.version,
+    purl: `pkg:npm/${item.name}@${item.version}`,
+    scope: item.scope === 'runtime' ? 'required' : 'optional',
+    licenses: [{ expression: item.license }],
+    properties: item.integrity ? [{ name: 'npm:integrity', value: item.integrity }] : [],
+  })),
+}, null, 2));
 console.log(JSON.stringify({ installedNpmPackages: licenses.length, runtime: licenses.filter(x => x.scope === 'runtime').length, unknown: licenses.filter(x => x.license === 'UNKNOWN').map(x => x.name) }));

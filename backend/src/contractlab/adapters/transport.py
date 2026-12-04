@@ -163,78 +163,89 @@ class SafeTransport:
                 if not ips or not ips <= set(policy.ips):
                     raise InputError("dns_not_allowed")
                 ip = sorted(ips)[0]
-                request_headers = {"Accept": "application/json", "Accept-Encoding": "identity"}
-                for key, value in (headers or {}).items():
-                    if (
-                        key.lower() in FORBIDDEN_HEADERS
-                        or not re.fullmatch(r"[A-Za-z0-9-]{1,100}", key)
-                        or "\r" in value
-                        or "\n" in value
-                    ):
-                        raise InputError("unsafe_header")
-                    request_headers[key] = value
-                host = parsed.netloc
-                request_headers["Host"] = host
-                url = httpx.URL(final).copy_with(host=ip)
-                if query and (len(query) > 30 or len(json.dumps(query)) > 8192):
-                    raise InputError("query_limit")
-                async with httpx.AsyncClient(
-                    trust_env=False,
-                    follow_redirects=False,
-                    verify=self.tls_context,
-                    timeout=httpx.Timeout(5.0),
-                    limits=httpx.Limits(max_connections=1),
-                ) as client:
-                    async with client.stream(
-                        "GET",
-                        url,
-                        params=query,
-                        headers=request_headers,
-                        extensions={"sni_hostname": hostname},
-                    ) as response:
-                        stream = response.extensions.get("network_stream")
-                        peer = stream.get_extra_info("server_addr") if stream else None
-                        if not peer or str(ipaddress.ip_address(peer[0])) != ip:
-                            raise InputError("peer_mismatch")
-                        if sum(len(k) + len(v) for k, v in response.headers.raw) > 16384:
-                            raise InputError("header_limit")
-                        if (
-                            response.headers.get("content-encoding", "identity").lower()
-                            != "identity"
-                        ):
-                            raise InputError("content_encoding")
-                        body = bytearray()
-                        async for chunk in response.aiter_raw():
-                            body.extend(chunk)
-                            if len(body) > body_cap:
-                                raise InputError("response_limit")
-                        content_type = (
-                            response.headers.get("content-type", "")
-                            .split(";", 1)[0]
-                            .strip()
-                            .lower()
-                        )
-                        if response.status_code == 204 and not body:
-                            data = None
-                        elif content_type == "application/json":
-                            try:
-                                data = json.loads(
-                                    body,
-                                    parse_constant=lambda _: (_ for _ in ()).throw(
-                                        ValueError("constant")
-                                    ),
-                                )
-                            except (ValueError, UnicodeError, RecursionError) as exc:
-                                raise InputError("invalid_response_json") from exc
-                        else:
-                            raise InputError("response_content_type")
-                        return TargetResponse(
-                            response.status_code,
-                            data,
-                            content_type,
-                            int((time.monotonic() - started) * 1000),
-                        )
+                return await self._exchange(final, ip, query, headers, body_cap, started)
+
         except TimeoutError as exc:
             raise InputError("request_deadline") from exc
         except httpx.HTTPError as exc:
             raise InputError("target_transport") from exc
+
+    async def _exchange(
+        self,
+        final: str,
+        ip: str,
+        query: dict[str, Any] | None,
+        headers: dict[str, str] | None,
+        body_cap: int,
+        started: float,
+    ) -> TargetResponse:
+        """Dial a previously validated pinned address; only get() is the policy entrypoint.
+
+        Kept separate so real Host/SNI/TLS can be tested on an owned loopback TLS server
+        with a DNS certificate, without granting that hostname to the product allowlist.
+        """
+        parsed = urlsplit(final)
+        hostname = parsed.hostname
+        request_headers = {"Accept": "application/json", "Accept-Encoding": "identity"}
+        for key, value in (headers or {}).items():
+            if (
+                key.lower() in FORBIDDEN_HEADERS
+                or not re.fullmatch(r"[A-Za-z0-9-]{1,100}", key)
+                or "\r" in value
+                or "\n" in value
+            ):
+                raise InputError("unsafe_header")
+            request_headers[key] = value
+        host = parsed.netloc
+        request_headers["Host"] = host
+        url = httpx.URL(final).copy_with(host=ip)
+        if query and (len(query) > 30 or len(json.dumps(query)) > 8192):
+            raise InputError("query_limit")
+        async with httpx.AsyncClient(
+            trust_env=False,
+            follow_redirects=False,
+            verify=self.tls_context,
+            timeout=httpx.Timeout(5.0),
+            limits=httpx.Limits(max_connections=1),
+        ) as client:
+            async with client.stream(
+                "GET",
+                url,
+                params=query,
+                headers=request_headers,
+                extensions={"sni_hostname": hostname},
+            ) as response:
+                stream = response.extensions.get("network_stream")
+                peer = stream.get_extra_info("server_addr") if stream else None
+                if not peer or str(ipaddress.ip_address(peer[0])) != ip:
+                    raise InputError("peer_mismatch")
+                if sum(len(k) + len(v) for k, v in response.headers.raw) > 16384:
+                    raise InputError("header_limit")
+                if response.headers.get("content-encoding", "identity").lower() != "identity":
+                    raise InputError("content_encoding")
+                body = bytearray()
+                async for chunk in response.aiter_raw():
+                    body.extend(chunk)
+                    if len(body) > body_cap:
+                        raise InputError("response_limit")
+                content_type = (
+                    response.headers.get("content-type", "").split(";", 1)[0].strip().lower()
+                )
+                if response.status_code == 204 and not body:
+                    data = None
+                elif content_type == "application/json":
+                    try:
+                        data = json.loads(
+                            body,
+                            parse_constant=lambda _: (_ for _ in ()).throw(ValueError("constant")),
+                        )
+                    except (ValueError, UnicodeError, RecursionError) as exc:
+                        raise InputError("invalid_response_json") from exc
+                else:
+                    raise InputError("response_content_type")
+                return TargetResponse(
+                    response.status_code,
+                    data,
+                    content_type,
+                    int((time.monotonic() - started) * 1000),
+                )

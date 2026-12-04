@@ -3,7 +3,7 @@
 from typing import TypeVar
 from uuid import UUID
 
-from sqlalchemy import select
+from sqlalchemy import select, text
 from sqlalchemy.orm import Session
 
 from contractlab.adapters.models import (
@@ -28,6 +28,11 @@ def get_project(db: Session, project_id: UUID, *, mutable: bool = False) -> Proj
         raise ApiError(404, "not_found", "Проект не найден")
     if mutable and project.archived_at:
         raise ApiError(409, "project_archived", "Проект архивирован")
+    if mutable:
+        db.execute(
+            text("SELECT pg_advisory_xact_lock(hashtextextended(:project,452004))"),
+            {"project": str(project_id)},
+        )
     return project
 
 

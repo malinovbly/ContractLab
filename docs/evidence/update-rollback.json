@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-04T17:11:23.211002+00:00",
+  "scope": "Windows synthetic local compatible schema 0001; existing locked venv",
+  "previous_sha256": "2c0d30312589ff523a068e3bdd199461ced30252bdac8232e7361c68d3a0546c",
+  "current_sha256": "d99fefc6843c805d6680de51b7c7675d69e9c205bf7b5d39cda90fce8126ea12",
+  "backup_before_update": true,
+  "failed_migration_kept_api_closed": true,
+  "updated_report_hash_unchanged": true,
+  "rollback_report_hash_unchanged": true,
+  "update_seconds_including_failed_migration": 16.627,
+  "compatible_rollback_rto_seconds": 10.493,
+  "compatible_rollback_lost_runs": 0,
+  "incompatible_schema": "Separate encrypted backup/restore test; no incompatible product migration exists",
+  "external_backup": "not_verified"
+}

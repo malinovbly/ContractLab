@@ -17,6 +17,8 @@ def submit(client, project, config):
         headers={"Idempotency-Key": str(uuid4())},
     )
     assert response.status_code == 202, response.text
+    assert response.headers["Location"].endswith(response.json()["id"])
+    assert "Idempotency-Expires-At" in response.headers
     return response.json()
 
 

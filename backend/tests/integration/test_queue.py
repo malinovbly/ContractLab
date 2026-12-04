@@ -13,7 +13,7 @@ import pytest
 from sqlalchemy import func, select
 
 from contractlab.adapters.database import transaction
-from contractlab.adapters.models import Observation, Run, RunAttempt, now
+from contractlab.adapters.models import FindingRecord, Observation, Run, RunAttempt, now
 from contractlab.application.runs import (
     LostLease,
     claim,
@@ -23,6 +23,97 @@ from contractlab.application.runs import (
     save_pair,
 )
 from contractlab.domain.models import Coverage, Report
+
+
+def test_expired_queue_preserves_saved_evidence(client, demo_project, native_installation):
+    with stopped_worker(native_installation):
+        response = client.post(
+            f"/api/v1/projects/{demo_project['id']}/runs",
+            json={"configuration_id": demo_project["configurations"]["broken"]},
+            headers={"Idempotency-Key": str(uuid4())},
+        )
+        assert response.status_code == 202
+        run_id = response.json()["id"]
+        from uuid import UUID
+
+        from contractlab.domain.models import Finding
+
+        with transaction() as db:
+            row = db.get(Run, UUID(run_id))
+            row.created_at = now() - timedelta(minutes=11)
+            from dataclasses import asdict
+
+            db.add(
+                FindingRecord(
+                    run_id=row.id,
+                    payload=asdict(
+                        Finding("contract", "D02", "GET /orders", "/", "breaking", "Saved")
+                    ),
+                )
+            )
+        reconcile()
+        result = client.get("/api/v1/runs/" + run_id).json()
+        assert result["gate"] == "incomplete"
+        assert result["report"]["stop_reason"] == "queue_expired"
+        assert result["report"]["findings"][0]["rule_id"] == "D02"
+
+
+def test_database_loss_does_not_retry_target_work(client, demo_project, native_installation):
+    import dev
+
+    from contractlab.adapters.database import engine
+
+    response = client.post(
+        f"/api/v1/projects/{demo_project['id']}/runs",
+        json={"configuration_id": demo_project["configurations"]["broken"]},
+        headers={"Idempotency-Key": str(uuid4())},
+    )
+    assert response.status_code == 202
+    run_id = response.json()["id"]
+    deadline = time.monotonic() + 8
+    while time.monotonic() < deadline:
+        row = client.get("/api/v1/runs/" + run_id).json()
+        if row["status"] == "preparing":
+            break
+        time.sleep(0.05)
+    assert row["status"] == "preparing"
+    engine().dispose()
+    try:
+        dev.run(
+            [
+                dev.pg_binary("pg_ctl"),
+                "-D",
+                native_installation["directory"] / "pgdata",
+                "-m",
+                "fast",
+                "-w",
+                "stop",
+            ]
+        )
+        assert client.get("/health/ready").status_code == 503
+        # Give generation time to reach its persistence boundary while DB is down.
+        time.sleep(4)
+    finally:
+        dev.db_up(native_installation["name"])
+    from uuid import UUID
+
+    with transaction() as db:
+        attempt = db.scalar(select(RunAttempt).where(RunAttempt.run_id == UUID(run_id)))
+        attempt.lease_until = now() - timedelta(seconds=1)
+    reconcile()
+    result = client.get("/api/v1/runs/" + run_id).json()
+    assert result["gate"] == "incomplete" and result["status"] == "interrupted"
+    assert result["coverage"]["executed"] == 0
+    with transaction() as db:
+        assert (
+            db.scalar(
+                select(func.count())
+                .select_from(RunAttempt)
+                .where(RunAttempt.run_id == UUID(run_id))
+            )
+            == 1
+        )
+    assert client.get("/health/ready").status_code == 200
 
 
 @contextmanager

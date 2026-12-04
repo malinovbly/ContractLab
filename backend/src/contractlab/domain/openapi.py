@@ -91,10 +91,14 @@ def at(document: Any, pointer: str) -> Any:
 
 def resolve(document: dict[str, Any]) -> dict[str, Any]:
     count = 0
+    expanded_bytes = 0
 
     def expand(value: Any, stack: tuple[str, ...] = (), depth: int = 0) -> Any:
-        nonlocal count
+        nonlocal count, expanded_bytes
         count += 1
+        expanded_bytes += len(value.encode("utf-8")) if isinstance(value, str) else 8
+        if expanded_bytes > 8 * 1024 * 1024:
+            raise InputError("reference_budget", message="Расширенная схема превышает 8 МиБ")
         if count > 5000 or depth > 40:
             raise InputError("reference_budget", message="Превышен бюджет ссылок")
         if isinstance(value, dict):

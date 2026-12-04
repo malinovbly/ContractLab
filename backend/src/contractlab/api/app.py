@@ -86,7 +86,16 @@ def problem(
 
 @app.exception_handler(InputError)
 async def input_error(request: Request, exc: InputError) -> JSONResponse:
-    status = getattr(exc, "status", 413 if exc.code == "upload_limit" else 422)
+    default_status = (
+        413
+        if exc.code == "upload_limit"
+        else 400
+        if exc.code in {"parse_error", "invalid_number", "duplicate_key"}
+        else 503
+        if exc.code == "parser_failed"
+        else 422
+    )
+    status = getattr(exc, "status", default_status)
     return problem(
         request,
         status,

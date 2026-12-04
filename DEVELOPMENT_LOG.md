@@ -1,5 +1,21 @@
 # DEVELOPMENT_LOG.md — фактический журнал работы Codex
 
+## LOG-009 — parser/transport/queue hardening и native supply/release workflow
+
+4 декабря 2026, Asia/Yekaterinburg. Задачи E02-T03/T05–T07, E03-T04/T05, E07-T01/T02/T07, E09-T05/T06, E10, E12, E13, E14-T01. UI checkpoint: `30605f0`. Файлы: backend adapters/importer/generation/transport, application/runs/admin/configuration/operations, worker/routes/domain, новые integration/unit tests; tools bootstrap/pipeline/release/clean_start/check_isolation/update_rehearsal/test_fault/inventory; .github/workflows/ci.yml и docs/evidence.
+
+Полный native pipeline до последних additions:14steps exit0,93backend passed149.39s,87.7295%statements/87.6667%critical-domainbranches,5Vitest,1E2E15.8s,8Mermaid,OpenAPI29schemas drift0,dependency audits0 и secret scan0. Это baseline evidence; финальный regression будет повторён на текущем checkpoint.
+
+Hardening: parser child5s/JobObject/no network/UTF8, ref expanded scalar budget8MiB, known credential scan keys/values, NaN/Inf forbid. Generator binary UTF8 pipes предотвращают Windows mojibake. TLS integration проверяет named certificate+Host/SNI и DNS смену после pin на реальном сервере через внутренний validated exchange; product allowlist не расширялась. DB per-project lock сериализует config mutations/GC; obsolete unreferenced credentials/environments удаляются, все saved config roots защищены. Сохранённые findings теперь остаются в interrupted/failed report. Submit/replay возвращают Location и Idempotency-Expires-At. CLI/CI не изменяет credentials/policies.
+
+Повторные проверки: test_queue5passed83.60s (24concurrent submits→20accepted,2claims→1owner,fencing,killedworker,queue expiry,реальная остановка/перезапуск PostgreSQL); CLI/demo3passed29.55s (process exit3/2/auth/unavailable,session/token expiry,прямые independent demo assertions и2reset без diff/runner). Ранее retention3passed31.39s; importer/generator UTF8 и real TLS tests прошли. Ruff/mypy34files passed. Все suites используют fresh test DB, не developer installation.
+
+Clean-copy offline rehearsal ранее6commands exit0/190.4035s: новый source/.venv/npm/native cluster, cached99Windows wheels, build/check/E2E. Isolation:3fresh installations/12distinctports/3DB, stopA не затрагиваетB/demo. Source archive исключает binaries/caches/.local и содержит built UI/notices/checksum manifest. Linux69runtime wheels hash verified, но Linux runtime не проверен. Native inventory156PG binaries; redistribution native bundle не заявляется разрешённой/полностью аудированной.
+
+Update rehearsal из двух фактических candidate archives, schema0001: backup перед stop, реальная ошибка Alembic missing revision оставляет API закрытым, upgrade и compatible rollback сохраняют hash исторического pass report. Update16.627s including failure; rollback RTO10.493s, lost runs0 на synthetic local workload. Это не operational RPO24h guarantee и не production rehearsal. Первые2попытки выявили backup path outside source-local profile и отсутствие PG path в извлечённом source; исправлены rehearsal paths/CONTRACTLAB_PG_BIN без ослабления product policy. Raw backup/key не вошли в artifacts.
+
+Вмешательства человека: разрешены project-local PG ZIP binaries; Linux host отсутствует (ответ в текущем чате), Docker Desktop не использовался. Native hosted runner/access/external backup не предоставлены. Нет нового системного ПО/служб/global settings/внешней публикации. Коммит этого checkpoint будет указан следующей записью; окончательные PLAN/RTM/report уточняются отдельно.
+
 ## LOG-008 — UI, повторный replay и отрицательные браузерные сценарии
 
 4 декабря 2026, Asia/Yekaterinburg. Задачи E04-T06, E05-T05, E06-T05, E07-T06, E08-T05, E09-T02, E11-T01–T05. Поручение: исходная полная разработка и «продолжай». Предыдущий core checkpoint фактически записан commit `c5d3e0fd35f309df52afcea40681b3ab621bc225`; исходный concept не менялся.

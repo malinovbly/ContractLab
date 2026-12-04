@@ -1,0 +1,790 @@
+{
+  "postgresql": "postgres (PostgreSQL) 17.12",
+  "platform": "nt",
+  "distribution_source": "https://www.enterprisedb.com/download-postgresql-binaries (linked by postgresql.org/download/windows)",
+  "downloaded_bundle_sha256": "6ae2465747d38647b156ad2465b16a3e463e88e4b22bd8e154333144c7b04ef4",
+  "redistributed_in_source_archive": false,
+  "license": "PostgreSQL License; bundled DLL licenses/notices require their own redistribution review",
+  "files": [
+    {
+      "file": "bin/clusterdb.exe",
+      "bytes": 146552,
+      "sha256": "f301ebe06fdabef551c29f570be43c5b673acf36e28340abce3ff8938e73e3a6"
+    },
+    {
+      "file": "bin/createdb.exe",
+      "bytes": 145016,
+      "sha256": "6c3e8dad4c7f36dd4a212fcd80ed08db52bbcbad759f308d55d623c85b6150f6"
+    },
+    {
+      "file": "bin/createuser.exe",
+      "bytes": 149624,
+      "sha256": "e05df4b78be35549ad54e1841b045b3ed8417502cdef5a60ebc87dc8b9ed2ae0"
+    },
+    {
+      "file": "bin/dropdb.exe",
+      "bytes": 143992,
+      "sha256": "576e481a8aab68f890b3b680282e6ff26cb9d57f5215a7caca4efe29933f62b4"
+    },
+    {
+      "file": "bin/dropuser.exe",
+      "bytes": 143480,
+      "sha256": "b2fb706657b8b6b2d3ef351798f073bd2dafb6548b61c5f4f69bbea56eac82f2"
+    },
+    {
+      "file": "bin/ecpg.exe",
+      "bytes": 1019000,
+      "sha256": "2a65fe90180a3a9b22f8bcb70a72e208cf4650a60a0801998ac2529e0e31b6b4"
+    },
+    {
+      "file": "bin/icudt67.dll",
+      "bytes": 28409464,
+      "sha256": "ac3401cc157e7578eb41b8d378005eafc8b6d591d64ed83bca4866bf520b0547"
+    },
+    {
+      "file": "bin/icuin67.dll",
+      "bytes": 2684536,
+      "sha256": "df446bcb95697b772835da9d97a0960f3444a5ee1b86919b3af36a464145f229"
+    },
+    {
+      "file": "bin/icuio67.dll",
+      "bytes": 71800,
+      "sha256": "10ab5445d788acbc38e5c52a2a0ad4249f13f6857712f01c393bab8256079179"
+    },
+    {
+      "file": "bin/icutu67.dll",
+      "bytes": 231032,
+      "sha256": "636fee7cd3fbab1a380438f5d66c2c1588a1e2a44db8bb7448587ef99d4ca047"
+    },
+    {
+      "file": "bin/icuuc67.dll",
+      "bytes": 1917048,
+      "sha256": "92847531531e8be03b2323d31833e65e798a32eef752b3af60f7557988e0d08a"
+    },
+    {
+      "file": "bin/initdb.exe",
+      "bytes": 255608,
+      "sha256": "7a089fe412426a5b0ff8e289e5e996ae57e6d6ce90877b16c89f4f0ebeea0bfd"
+    },
+    {
+      "file": "bin/libcrypto-3-x64.dll",
+      "bytes": 5501560,
+      "sha256": "1bb1057fbef86df48c68f17cd18ed00380c87947155e254121b729ac7639d030"
+    },
+    {
+      "file": "bin/libcurl.dll",
+      "bytes": 773752,
+      "sha256": "cf001b42483d0739bbaea289c95c76096e56afe71df000e1ed009c98c583c8a0"
+    },
+    {
+      "file": "bin/libecpg.dll",
+      "bytes": 112760,
+      "sha256": "698ead9be242eed846c18684b37726f4802190cd9a7cff434e2c93125906c149"
+    },
+    {
+      "file": "bin/libecpg_compat.dll",
+      "bytes": 35448,
+      "sha256": "9ad7100c49a33cfbdedaa1b9601698a53b723952a5d92e2e2ad4de99b393c905"
+    },
+    {
+      "file": "bin/libiconv-2.dll",
+      "bytes": 1430176,
+      "sha256": "c9b3ff359b694c49e5066a3bc8d8eb0d241d539f530c0e6409355638a22c444c"
+    },
+    {
+      "file": "bin/libintl-9.dll",
+      "bytes": 457336,
+      "sha256": "c38528cb77c39d5c72112ec015fcf706856d858dbbcdb3a864c1181bf99e20d1"
+    },
+    {
+      "file": "bin/liblz4.dll",
+      "bytes": 150648,
+      "sha256": "f2af47b3942fc8ec0539e34b0a932bb9edf878edffaa2297d7fdf2ff77e14302"
+    },
+    {
+      "file": "bin/libpgtypes.dll",
+      "bytes": 95352,
+      "sha256": "e19609f703012d5a431fd40cf50a853eb7fea09b832aca824345b49e9b592489"
+    },
+    {
+      "file": "bin/libpq.dll",
+      "bytes": 361592,
+      "sha256": "e8d6295bfa36f2f1cff35e196188bfba79196a5eb5f9596351fb70ccb1e696f7"
+    },
+    {
+      "file": "bin/libssl-3-x64.dll",
+      "bytes": 1306744,
+      "sha256": "57d61f9a73f06504a37638147b827118c732b8a7447a76873d290a5704d9f2d1"
+    },
+    {
+      "file": "bin/libxml2.dll",
+      "bytes": 1224312,
+      "sha256": "5e61b5c43ddbcea816c140bc5a0a940409674493cc9e0b958493c0b44464fd88"
+    },
+    {
+      "file": "bin/libxslt.dll",
+      "bytes": 424568,
+      "sha256": "523de29b0ca3669d7060e260d73b1430d6393e1387ff22413dd4f86bab0eb56f"
+    },
+    {
+      "file": "bin/libzstd.dll",
+      "bytes": 678008,
+      "sha256": "dbb3d3e8703dbd76240e5bcb5859bc32b6bbad9dd5da64ef92a42fb2f73b5caf"
+    },
+    {
+      "file": "bin/oid2name.exe",
+      "bytes": 94840,
+      "sha256": "1870a83d4f77d00821674709d2085b2bd1d242f3247bdf30b6d1bc4d6ddcf371"
+    },
+    {
+      "file": "bin/pgbench.exe",
+      "bytes": 270968,
+      "sha256": "7402a72c3d204f089aca7a610889c6680d7aa8885e0146d571d9aedc2fbca401"
+    },
+    {
+      "file": "bin/pg_amcheck.exe",
+      "bytes": 175736,
+      "sha256": "acf0627f26d135b69406a0a6b0033e695e3348e42553b6a60fceb9fa977b8334"
+    },
+    {
+      "file": "bin/pg_archivecleanup.exe",
+      "bytes": 106104,
+      "sha256": "ca108c29338ad6fb8d47bb23e46730b6d46591f918cc973bf81a5bf64c5da1ed"
+    },
+    {
+      "file": "bin/pg_basebackup.exe",
+      "bytes": 310904,
+      "sha256": "73f31bb2fae5a6f33b64945c723a8a5650cb8117d91c419fdd193b8c1f9f3146"
+    },
+    {
+      "file": "bin/pg_checksums.exe",
+      "bytes": 140920,
+      "sha256": "8f9fe0f67708f532f9094a4c561a65c9728fd6e86dbb7dbb3150a98619bd1381"
+    },
+    {
+      "file": "bin/pg_combinebackup.exe",
+      "bytes": 210040,
+      "sha256": "db491e2342f9fb0a684c3dd6d993aeaeb8228f9fb04ef783b71a16f20945adae"
+    },
+    {
+      "file": "bin/pg_config.exe",
+      "bytes": 101496,
+      "sha256": "2295070a5ae8e33e1e2a43f10cbaf065c159a249dade418feb68963887592220"
+    },
+    {
+      "file": "bin/pg_controldata.exe",
+      "bytes": 117880,
+      "sha256": "44d6b98cd216233587c49ea60f40483de5d55d1cdf8c3aa0ec3772259db173ba"
+    },
+    {
+      "file": "bin/pg_createsubscriber.exe",
+      "bytes": 182904,
+      "sha256": "1ea631a5a350da22708289fa31d8f1ecb04a725a812fe6d167474d9d91342a50"
+    },
+    {
+      "file": "bin/pg_ctl.exe",
+      "bytes": 142456,
+      "sha256": "68ca5bcc5bcd643c4a509e495511437f34c70e9315c3bd6d2c3a934cdcf2ce60"
+    },
+    {
+      "file": "bin/pg_dump.exe",
+      "bytes": 626808,
+      "sha256": "54760dfd4b3cdfce92a1f3dcfd8ac01fe9d1aee8f1480a76684ad1297ecf3aed"
+    },
+    {
+      "file": "bin/pg_dumpall.exe",
+      "bytes": 204920,
+      "sha256": "b18f21089a0382cc30f0d824bb47135efa670799d85d8e31d50572b03e596350"
+    },
+    {
+      "file": "bin/pg_isready.exe",
+      "bytes": 103032,
+      "sha256": "6f2603e3e6b4471aedbeb8ee0323680ff57eeba6aa79550fb3a28ff777979538"
+    },
+    {
+      "file": "bin/pg_receivewal.exe",
+      "bytes": 240248,
+      "sha256": "139759544d190b1452fca7d0a560425543ecda5b6bbccf16c7e82d3a6980afe2"
+    },
+    {
+      "file": "bin/pg_recvlogical.exe",
+      "bytes": 124024,
+      "sha256": "b77e4636572f9bcbeecc9f7905abcdd163c3faecf4caa915fff9f5d1aeb12c26"
+    },
+    {
+      "file": "bin/pg_resetwal.exe",
+      "bytes": 135288,
+      "sha256": "fdaf688e12f6d39e3685f6d67f62a17cd2801ee5d3abd6cbf18515b6a6b39bb0"
+    },
+    {
+      "file": "bin/pg_restore.exe",
+      "bytes": 383608,
+      "sha256": "0b2cc70311888473b30a8b69aeeab8b6166ecd3d771e00551075849aab7b2d43"
+    },
+    {
+      "file": "bin/pg_rewind.exe",
+      "bytes": 240248,
+      "sha256": "a085bb33fb7fdd8a21dd875d2977da7a788a6ba33639d5ff672bae5c3092b279"
+    },
+    {
+      "file": "bin/pg_test_fsync.exe",
+      "bytes": 111224,
+      "sha256": "5604baffe8f57d914de7412d04b0500a15f58155357e5a3e96250636b31fe12e"
+    },
+    {
+      "file": "bin/pg_test_timing.exe",
+      "bytes": 99960,
+      "sha256": "62c44e4ac5ac112847e09c3bba6cbb564a0faf259c8abdf9fb032d8989c0728f"
+    },
+    {
+      "file": "bin/pg_upgrade.exe",
+      "bytes": 262264,
+      "sha256": "c8c27297f339d125eba6827598711ef19b819b579a3d7d8f5a1d46a89c0ece93"
+    },
+    {
+      "file": "bin/pg_verifybackup.exe",
+      "bytes": 168056,
+      "sha256": "bb57d8adb4de1f8a6b2d8fb5a9ba98ad9120d7d791add63d3b62244bc9382c59"
+    },
+    {
+      "file": "bin/pg_waldump.exe",
+      "bytes": 174712,
+      "sha256": "a99a81f6290f3300312df7846cab1230ba27761b23fe1005aca60859ffc6f6c4"
+    },
+    {
+      "file": "bin/pg_walsummary.exe",
+      "bytes": 127608,
+      "sha256": "928cbbd34d59edff6ff4b735460bc105684f9c133ffc28b5ebf7169bca333bcc"
+    },
+    {
+      "file": "bin/postgres.exe",
+      "bytes": 9996920,
+      "sha256": "b928174c4dbf3bd476cdd944d6c6964cc3f8d5315b2b70a452449824ce8cf5c5"
+    },
+    {
+      "file": "bin/psql.exe",
+      "bytes": 645752,
+      "sha256": "596ea73aabf50dac193c7aba92d115b4039728b9b41ea27764ecd7abe0deae08"
+    },
+    {
+      "file": "bin/reindexdb.exe",
+      "bytes": 157304,
+      "sha256": "e777072d811845d707b6b10b674a9c9317d2543da538cf02eb164919fc2810e0"
+    },
+    {
+      "file": "bin/stackbuilder.exe",
+      "bytes": 437880,
+      "sha256": "3b20873db8ddeea856c6e410c92359f5c74cc27554ea17d821e04bec5d551573"
+    },
+    {
+      "file": "bin/testplug.dll",
+      "bytes": 21112,
+      "sha256": "8f5d239a54f3ba6283dc8993a85665ad44c644be3667bd918c0118da4c6bc318"
+    },
+    {
+      "file": "bin/test_cloexec.exe",
+      "bytes": 48760,
+      "sha256": "28f18514ef5499414d355749957daa413097a6f513ddab70f561e1d64944226b"
+    },
+    {
+      "file": "bin/vacuumdb.exe",
+      "bytes": 160376,
+      "sha256": "a96f130fb1da16f4e718f957482fb58d2c6cb36fbf689fd7f0796653b3a749cd"
+    },
+    {
+      "file": "bin/vacuumlo.exe",
+      "bytes": 93816,
+      "sha256": "f02a80fe39e350cdd3e59a974acb1a76a9f20f8c5953a404ca7443da41de07e4"
+    },
+    {
+      "file": "bin/wxbase3212u_net_vc_x64_custom.dll",
+      "bytes": 267384,
+      "sha256": "816cc3eb4ec41d34d8dffe9d2d23fbd17c188be0dd650c81d5fe166e849cc3f6"
+    },
+    {
+      "file": "bin/wxbase3212u_vc_x64_custom.dll",
+      "bytes": 2996856,
+      "sha256": "1e13e20b9020403ee5b918f15a0fac75995c0e2dc6014889c53ee21411403dfe"
+    },
+    {
+      "file": "bin/wxbase3212u_xml_vc_x64_custom.dll",
+      "bytes": 203384,
+      "sha256": "6ac84d31c4a47317359ef03f090f781e292939cf391c75489661cc2e967e7e2e"
+    },
+    {
+      "file": "bin/wxmsw3212u_adv_vc_x64_custom.dll",
+      "bytes": 21624,
+      "sha256": "d6c36e794b49d2c0e199de40b06d592ba6c616c1e74147bdfa9327fb5a48f18d"
+    },
+    {
+      "file": "bin/wxmsw3212u_aui_vc_x64_custom.dll",
+      "bytes": 605304,
+      "sha256": "c98a6d6ca34350faa5ebc1675f5c9c9155fcc87a8196d934aab4fb3a4f6803a5"
+    },
+    {
+      "file": "bin/wxmsw3212u_core_vc_x64_custom.dll",
+      "bytes": 8364664,
+      "sha256": "568f8fb9b58597d9fee104a7457d98bf2b2d5819687044134f1d898f205adfef"
+    },
+    {
+      "file": "bin/wxmsw3212u_html_vc_x64_custom.dll",
+      "bytes": 718456,
+      "sha256": "a2c25c215dc2be22653bddd5a277d8e81aff84900c4f1166cc750682821436a5"
+    },
+    {
+      "file": "bin/wxmsw3212u_xrc_vc_x64_custom.dll",
+      "bytes": 897144,
+      "sha256": "d1ffce352de2657e5377342ed17517cf23114502ba2368ab17977b4a8421a1c1"
+    },
+    {
+      "file": "bin/zlib1.dll",
+      "bytes": 103544,
+      "sha256": "b07bb65b8f1708350502e64ee66ee752766ea00e5a8162bac6d582e86b16720e"
+    },
+    {
+      "file": "lib/amcheck.dll",
+      "bytes": 78456,
+      "sha256": "ab547129296e0783088e3ada6bc1b7ef7f67f596b9acdf2c41926da3d318a081"
+    },
+    {
+      "file": "lib/auth_delay.dll",
+      "bytes": 24696,
+      "sha256": "5fdd5298fdba7328a710767821cc3607585301cda96069ccbf6e62b0a4dfd87a"
+    },
+    {
+      "file": "lib/autoinc.dll",
+      "bytes": 26744,
+      "sha256": "2c3b4bea44cdbb82d9d7aadd8bfc6bae9fcf783dc567e934fabe2deaf9f7d1cd"
+    },
+    {
+      "file": "lib/auto_explain.dll",
+      "bytes": 31352,
+      "sha256": "20fa778f85c240f61080a57d607ccc0926a899bb1642c3aa1c733be5f4549178"
+    },
+    {
+      "file": "lib/basebackup_to_shell.dll",
+      "bytes": 29304,
+      "sha256": "7ff8e6a8f59e663c20cb3f3ebd35b6d823f4733e7dfe5bb992a5f5e8fa199a03"
+    },
+    {
+      "file": "lib/basic_archive.dll",
+      "bytes": 29816,
+      "sha256": "f01c6baa422b39d89a7a69a8e4b16e5fba6219a9c60eeb2f9de4e2ff9ea134bc"
+    },
+    {
+      "file": "lib/bloom.dll",
+      "bytes": 41592,
+      "sha256": "a6df0a36fb611ed02d3db7709ce4188782ddb728938becf973898993c92038e2"
+    },
+    {
+      "file": "lib/bool_plperl.dll",
+      "bytes": 26232,
+      "sha256": "12ad5d50ea49bb4b69637788c5c4b64125edc0ae73ea3dd4d31ca69eedb85a67"
+    },
+    {
+      "file": "lib/btree_gin.dll",
+      "bytes": 39544,
+      "sha256": "660820ff7b67bb64fc2958f8facda62d35aed8a20f38599adb2cc5d2d4b72c19"
+    },
+    {
+      "file": "lib/btree_gist.dll",
+      "bytes": 90744,
+      "sha256": "6dce4a1e01b8941ac3affe70f54c9e87a475a089e7d04e14d1ebf488dda9a8a1"
+    },
+    {
+      "file": "lib/citext.dll",
+      "bytes": 30328,
+      "sha256": "6fef018c5de940270d62c0635ef16803f26ee43890732d1c364227438914b280"
+    },
+    {
+      "file": "lib/cube.dll",
+      "bytes": 67704,
+      "sha256": "288abdb02466170d4fb6ec54df2e21889ecfc6d5e81c6d4609ea02965dd99e9d"
+    },
+    {
+      "file": "lib/cyrillic_and_mic.dll",
+      "bytes": 30840,
+      "sha256": "c46183b5277e2c39b3ddf6b7197697a696c7019597df0212b43e19050fe914f0"
+    },
+    {
+      "file": "lib/dblink.dll",
+      "bytes": 65144,
+      "sha256": "7c975d06b366ff12b979be23392affa8b57041a30c0595a00345285dc7d7fa4d"
+    },
+    {
+      "file": "lib/dict_int.dll",
+      "bytes": 25720,
+      "sha256": "4bd450b2fd0b88a409f599d96fa82a27957efd50715aa8989a4c243761abe1f0"
+    },
+    {
+      "file": "lib/dict_snowball.dll",
+      "bytes": 659064,
+      "sha256": "c9f2f82a51a4b59603480ccd110f5475a1e9689261be364f0b9d77140068ed73"
+    },
+    {
+      "file": "lib/dict_xsyn.dll",
+      "bytes": 28280,
+      "sha256": "ca5835cfd63125b2b872ce4923feb6496c8f44879fde5b185e380f6a47d26211"
+    },
+    {
+      "file": "lib/earthdistance.dll",
+      "bytes": 25208,
+      "sha256": "b639f2d03e6a2a332893549c757e6d1e57c72c61c30314bb84e4740e9ba6706c"
+    },
+    {
+      "file": "lib/euc2004_sjis2004.dll",
+      "bytes": 27256,
+      "sha256": "140a7e023db0656df80650026cb181f14444088082099588f6a149f5af3ed1ac"
+    },
+    {
+      "file": "lib/euc_cn_and_mic.dll",
+      "bytes": 26232,
+      "sha256": "148951bd0ee6727856f02416e7f0b9a0757e92d1cd9aa22f24dc1eebb062e528"
+    },
+    {
+      "file": "lib/euc_jp_and_sjis.dll",
+      "bytes": 33400,
+      "sha256": "cf62f0ed3a785b59faa9c8c4b4c898e53cf430e5d5e9e5352fd4dc630bf138cb"
+    },
+    {
+      "file": "lib/euc_kr_and_mic.dll",
+      "bytes": 26232,
+      "sha256": "148cf7b831ff40138af3ee481a447219c6765c7fe3a0453aa5c81a04a39ea11a"
+    },
+    {
+      "file": "lib/euc_tw_and_big5.dll",
+      "bytes": 32888,
+      "sha256": "b45b54f3597c68f24b29bb14948812cca31b6058dbc860bb4745f6d40805d42d"
+    },
+    {
+      "file": "lib/file_fdw.dll",
+      "bytes": 35960,
+      "sha256": "84b24bf2b0f134c5d5a642184c5518b124d5de459410ead2d65c24a1363b6075"
+    },
+    {
+      "file": "lib/fuzzystrmatch.dll",
+      "bytes": 67192,
+      "sha256": "c4963e5db53762a29abb974828509e13bf227c79c9913e5740d3f6abe5ae852b"
+    },
+    {
+      "file": "lib/hstore.dll",
+      "bytes": 77944,
+      "sha256": "3d22cdc163dd929eb7928b3326e538d2f7d2925610f14daf785a582b1dad360a"
+    },
+    {
+      "file": "lib/hstore_plperl.dll",
+      "bytes": 31352,
+      "sha256": "871b601a4473dcc857549000d9e04fba3961d14c2c7aee83ac486e662a28e2b3"
+    },
+    {
+      "file": "lib/hstore_plpython3.dll",
+      "bytes": 29304,
+      "sha256": "2b29f57e278108b315ec6a876c1647a6c78b39f2f2e232587f8afcd371c3ba09"
+    },
+    {
+      "file": "lib/insert_username.dll",
+      "bytes": 25720,
+      "sha256": "5334dbcdd5aa1287af57cd5abed012046cafffdb0b77feb8a9ad2465e47395f4"
+    },
+    {
+      "file": "lib/isn.dll",
+      "bytes": 80504,
+      "sha256": "6e9b80284ef709a75fc070b85ef739ab9bb34040d5453c8db23c139d2506d23e"
+    },
+    {
+      "file": "lib/jsonb_plperl.dll",
+      "bytes": 34936,
+      "sha256": "18d838192ad2d39c3eeae4374f3657a6faed4c3ab91e0eb66be71eec85c2072a"
+    },
+    {
+      "file": "lib/jsonb_plpython3.dll",
+      "bytes": 33400,
+      "sha256": "0039e2e80f8ed08ce17e9f5a4e92111f1847dce4e3300e1f2adc04fa96273ff3"
+    },
+    {
+      "file": "lib/latin2_and_win1250.dll",
+      "bytes": 26744,
+      "sha256": "20deabf9f5cfcbefa56f5a5bb9a6f38ecfce476fb01aca99ec12ad116984420a"
+    },
+    {
+      "file": "lib/latin_and_mic.dll",
+      "bytes": 26232,
+      "sha256": "ea46a40117b16ec0ef2367f7cc64e1a39aa9d686500420181c32ca70eca67897"
+    },
+    {
+      "file": "lib/libpqwalreceiver.dll",
+      "bytes": 43640,
+      "sha256": "c1c73a8cfc5e91cb2150680ec4d9aa463ea4d043eca5a9f2afa609f61313997c"
+    },
+    {
+      "file": "lib/lo.dll",
+      "bytes": 25720,
+      "sha256": "a1b252a169f6cf53cf8a929f8d537edfb64fcdb08862999b5f3e51646b6dcc8d"
+    },
+    {
+      "file": "lib/ltree.dll",
+      "bytes": 80504,
+      "sha256": "e2f121fe3d70e5df8d20ed623830ecfcde639cd412f3ad413ff410f96f0a6dc8"
+    },
+    {
+      "file": "lib/ltree_plpython3.dll",
+      "bytes": 25720,
+      "sha256": "77c7efd2616f52e7d37fda68a2d16b04c25bd6e6dc5662ad34de580298bbbf00"
+    },
+    {
+      "file": "lib/moddatetime.dll",
+      "bytes": 26744,
+      "sha256": "5fc3e03ec4daf18eb0677cbb482b7cba5dcb8a1496592c9f70f4f0cc9619ab2b"
+    },
+    {
+      "file": "lib/pageinspect.dll",
+      "bytes": 67704,
+      "sha256": "0ae861a4fdc8c8a7799157646aa6b2007c0408d0be23e7fd6ae3f6dce4dd70ae"
+    },
+    {
+      "file": "lib/passwordcheck.dll",
+      "bytes": 25720,
+      "sha256": "6fa2df264994c3aad3a83dd21d66913da814ff5bb3d632769625f09ea8962dce"
+    },
+    {
+      "file": "lib/pgcrypto.dll",
+      "bytes": 207480,
+      "sha256": "0a35743e08e291ef32bbb68d3f96022516884d9ec79e1aa2374295778fc7d15f"
+    },
+    {
+      "file": "lib/pgevent.dll",
+      "bytes": 51320,
+      "sha256": "7293e1fe8e6be22b5dc5305069a3ee314c3bf5acfd3bc05c68a646fe6808f421"
+    },
+    {
+      "file": "lib/pgoutput.dll",
+      "bytes": 44664,
+      "sha256": "2f9dbca6e17ce4d18f08e9545d7ea11726a70f571aa836f0ac2771db272641ef"
+    },
+    {
+      "file": "lib/pgrowlocks.dll",
+      "bytes": 29304,
+      "sha256": "7e9a121afdee85a2b9962b647393e7580b81f510a16e1bfabe9c00aff834e094"
+    },
+    {
+      "file": "lib/pgstattuple.dll",
+      "bytes": 45176,
+      "sha256": "abdabaa961c9d113a4c4158cfc188ff704cd94112d8862e0723ff1cac0a9d314"
+    },
+    {
+      "file": "lib/pgxml.dll",
+      "bytes": 39032,
+      "sha256": "9f820fda8c10e769f99ab93a3990fd44a01f180fc8299571e25b6e15b73eb383"
+    },
+    {
+      "file": "lib/pg_buffercache.dll",
+      "bytes": 30840,
+      "sha256": "793c636d7f52f609e4a36153ff8f60be38f004ca52a8e2993d4c3f3e4887aeb9"
+    },
+    {
+      "file": "lib/pg_freespacemap.dll",
+      "bytes": 25208,
+      "sha256": "67ef65272bf4cbc838ab959b5576c8fe0e8b4e1caaea43d85097b66ce5e5f1ec"
+    },
+    {
+      "file": "lib/pg_prewarm.dll",
+      "bytes": 42104,
+      "sha256": "a5387d1d2abb53ef58658198329d6842db5174b6331ccb39a6dc15968ce86b80"
+    },
+    {
+      "file": "lib/pg_stat_statements.dll",
+      "bytes": 53368,
+      "sha256": "f731af4a12f6fe1d2207d91f099dbf944c5782ca56d68f48267630c719eb9a65"
+    },
+    {
+      "file": "lib/pg_surgery.dll",
+      "bytes": 31864,
+      "sha256": "dcc6ad33cb2e2d6c710ec4a10ee696fad79125d2a4c9205b0b8889d0152bc426"
+    },
+    {
+      "file": "lib/pg_trgm.dll",
+      "bytes": 67192,
+      "sha256": "c01380c76287a5b69730aa6ef5d25a70ec3f683afcaa5fb7fc322d8b24753fb2"
+    },
+    {
+      "file": "lib/pg_visibility.dll",
+      "bytes": 36472,
+      "sha256": "47ee90581c895e7a72e741ddb1a86b293ca43c14b4a2ffa6351d80f1ee31a43c"
+    },
+    {
+      "file": "lib/pg_walinspect.dll",
+      "bytes": 36472,
+      "sha256": "c55da46d3308c05d731f8470925b27562f0266d433bf44a606753d56343e45bb"
+    },
+    {
+      "file": "lib/plperl.dll",
+      "bytes": 121464,
+      "sha256": "190c3807833916025ba9b947fee3056e7e5ee1f778e6fd7ea19139b21d38e216"
+    },
+    {
+      "file": "lib/plpgsql.dll",
+      "bytes": 206456,
+      "sha256": "6ca3e75caa6fce640a44dd864db2056352d26ae50d8b01bfcd871755f03d50df"
+    },
+    {
+      "file": "lib/plpython3.dll",
+      "bytes": 130168,
+      "sha256": "3bb579e0731d002d2cf4b499725547d737ba9861f78020b78cb67c7237f607f2"
+    },
+    {
+      "file": "lib/pltcl.dll",
+      "bytes": 71288,
+      "sha256": "91f751213458ed15acd70ec331123b62e43a14e820976a28ce7387c05aafe25e"
+    },
+    {
+      "file": "lib/plugin_debugger.dll",
+      "bytes": 71800,
+      "sha256": "c145e70701a457b15ad7a84be9feb54d19188f939662451939182b090bfb4f54"
+    },
+    {
+      "file": "lib/postgres_fdw.dll",
+      "bytes": 146040,
+      "sha256": "2eada7eac4b9460e7be7d337cdc6341a3f7fef70efbbda1a4f934a98ef418733"
+    },
+    {
+      "file": "lib/refint.dll",
+      "bytes": 30840,
+      "sha256": "1a7b90ec42107494a588fde48ba9e27709608be8920b55ab5b8f62237ac96718"
+    },
+    {
+      "file": "lib/seg.dll",
+      "bytes": 46200,
+      "sha256": "b1e14399b1f0f408fd8de9eda720529422c41e3792c7d6b69517051383104a1b"
+    },
+    {
+      "file": "lib/sslinfo.dll",
+      "bytes": 31864,
+      "sha256": "eb71d3053b0e5bacafe55de04fdafcb42e4fc7297eb88ca3c6b5fa85d62db508"
+    },
+    {
+      "file": "lib/system_stats.dll",
+      "bytes": 49272,
+      "sha256": "7c911351d8ccfa18263305e1d14e870f0dd1b6e23c96aae62e9eadea5db373d0"
+    },
+    {
+      "file": "lib/tablefunc.dll",
+      "bytes": 41080,
+      "sha256": "fe3448da58abad11a9f1dd9743934a7b91e6c53720d1abac3c07cf3d28b96848"
+    },
+    {
+      "file": "lib/tcn.dll",
+      "bytes": 27256,
+      "sha256": "d1e6d4bcf9d90d2ccff28f1a437ce69243dc8a9eea9c9db0b8993f6b7d1edb13"
+    },
+    {
+      "file": "lib/test_decoding.dll",
+      "bytes": 35960,
+      "sha256": "cb676a9d7cfa44f15a96530f500dbf184d56d2f70b2894d69ca4f2eebccdbcb6"
+    },
+    {
+      "file": "lib/tsm_system_rows.dll",
+      "bytes": 28280,
+      "sha256": "204b67fede78d292d9fb3708203966b4520a57f38b1adf23940ed10dcfd5160b"
+    },
+    {
+      "file": "lib/tsm_system_time.dll",
+      "bytes": 28280,
+      "sha256": "51889333a70dc1dd09aae79545931bb6900b4ec42750967fdb21abebc9ca5a3c"
+    },
+    {
+      "file": "lib/unaccent.dll",
+      "bytes": 30840,
+      "sha256": "5c8baebfb87c3b8c93c435680f34e12ee11ee497ab3867e16bc8b1250d2bd6d8"
+    },
+    {
+      "file": "lib/utf8_and_big5.dll",
+      "bytes": 139384,
+      "sha256": "2ea44390276ce6f6da6dc6532c4f75e572d597a23e82d6d5f6d4ab734afc0250"
+    },
+    {
+      "file": "lib/utf8_and_cyrillic.dll",
+      "bytes": 30840,
+      "sha256": "f8cf7373293a18c32e1ddff49a4bbedd8760c1247ee348fe6d2bee79fb289c7e"
+    },
+    {
+      "file": "lib/utf8_and_euc2004.dll",
+      "bytes": 229496,
+      "sha256": "4f96d9e2a06a5f247ffc4ba0a143e6fa15beeef4168aa53faf980b87f2a6bc7a"
+    },
+    {
+      "file": "lib/utf8_and_euc_cn.dll",
+      "bytes": 99960,
+      "sha256": "3546013814e049556261db7e8ee9d2fc0db905323c472e7055bc4ae2cc593eba"
+    },
+    {
+      "file": "lib/utf8_and_euc_jp.dll",
+      "bytes": 175736,
+      "sha256": "b79a033aeca7f57d0cfc5188f0890d7f9da211277537a910b03505cfd4c6747f"
+    },
+    {
+      "file": "lib/utf8_and_euc_kr.dll",
+      "bytes": 127608,
+      "sha256": "0d8b145d5166327ef9183c7de41abcaafd62d0ce7a07df2968fa64ffc2905c47"
+    },
+    {
+      "file": "lib/utf8_and_euc_tw.dll",
+      "bytes": 224376,
+      "sha256": "9fe099939850833a090876eb47dfb618fbfa25454a024cba0c675a52565fad36"
+    },
+    {
+      "file": "lib/utf8_and_gb18030.dll",
+      "bytes": 285816,
+      "sha256": "5d3e3fa0eba098c8c5db7f7bc6a06df75a3b1638a36f142d1a46c2506e03a6ed"
+    },
+    {
+      "file": "lib/utf8_and_gbk.dll",
+      "bytes": 171128,
+      "sha256": "d46fd5f80f5e814469a9bb84ecb732c99a48c4910a92e397a07f1a1350a3738b"
+    },
+    {
+      "file": "lib/utf8_and_iso8859.dll",
+      "bytes": 47224,
+      "sha256": "76d39ce4451831c7eac0ad6432875e799100a88ec56fde624efa4f7cbb66f528"
+    },
+    {
+      "file": "lib/utf8_and_iso8859_1.dll",
+      "bytes": 25720,
+      "sha256": "c01381d238af6e6f56b8236923072cf9223ee10c6b356fc2c7d32496cadcef81"
+    },
+    {
+      "file": "lib/utf8_and_johab.dll",
+      "bytes": 186488,
+      "sha256": "11fec9a0178b053b333ccf2415a7ebb4c2391d37a5d6f72c76ebe7bab313c6e5"
+    },
+    {
+      "file": "lib/utf8_and_sjis.dll",
+      "bytes": 106104,
+      "sha256": "cee58de5766993c72634e8eb83471fc6baae2e93fdf40f6cba67db6c6261d43f"
+    },
+    {
+      "file": "lib/utf8_and_sjis2004.dll",
+      "bytes": 151160,
+      "sha256": "ab1a54e9ac689d2299623ecdf9bcb40466002566ca7b7fc7d3cc3ca60abebbcb"
+    },
+    {
+      "file": "lib/utf8_and_uhc.dll",
+      "bytes": 192120,
+      "sha256": "1b6f4a202d4c175647f786606a46e88bfa57c70c70fff7c6a87ac0ca9d13f69b"
+    },
+    {
+      "file": "lib/utf8_and_win.dll",
+      "bytes": 50296,
+      "sha256": "9fa82b7a18f9acd13a0c9a8ad497061caaa4d5a1c73858770a3f737eda013ec1"
+    },
+    {
+      "file": "lib/uuid-ossp.dll",
+      "bytes": 60024,
+      "sha256": "1b318b60b943a27cb0dec2cbf4cc9d83632f348a21fe9481e579593f1ac226c5"
+    },
+    {
+      "file": "lib/_int.dll",
+      "bytes": 66168,
+      "sha256": "39c7968bce015980ca7260307ce07a19948ce45e3b30f3fcaaacfd1b4853eda8"
+    }
+  ]
+}

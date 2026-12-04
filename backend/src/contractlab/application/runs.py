@@ -22,7 +22,7 @@ from contractlab.adapters.models import (
 from contractlab.api.auth import ApiError
 from contractlab.application.configuration import get_project, preflight, scoped
 from contractlab.domain.configuration import Configuration
-from contractlab.domain.models import Coverage, Report
+from contractlab.domain.models import Coverage, Finding, Report
 from contractlab.domain.openapi import digest
 
 ACTIVE = {"queued", "preparing", "running"}
@@ -262,7 +262,16 @@ def reconcile() -> None:
             coverage = Coverage(**run.coverage)
             coverage.errors += 1
             report = Report(
-                mode="release-check", status="interrupted", gate="incomplete", coverage=coverage
+                mode="release-check",
+                status="interrupted",
+                gate="incomplete",
+                coverage=coverage,
+                findings=[
+                    Finding(**record.payload)
+                    for record in db.scalars(
+                        select(FindingRecord).where(FindingRecord.run_id == run.id)
+                    )
+                ],
             ).to_dict()
             report["stop_reason"] = reason
             run.status, run.gate, run.report, run.finished_at = (

@@ -1,8 +1,10 @@
 """Check selected public artifacts against actual private installation secrets; no values printed."""
 
 import json
+import os
 from pathlib import Path
 import subprocess
+import re
 
 ROOT=Path(__file__).resolve().parents[1]
 NAMES={'master-key','operator-password','db-password','demo-alice','demo-bob','demo-admin','cli-token','test-ci-token'}
@@ -10,6 +12,9 @@ NAMES={'master-key','operator-password','db-password','demo-alice','demo-bob','d
 
 def main() -> None:
     secrets=set()
+    for key, value in os.environ.items():
+        if re.search(r"(?:TOKEN|SECRET|PASSWORD|API_KEY)$", key, re.I) and len(value) >= 16:
+            secrets.add(value.encode())
     for directory in (ROOT/'.local').glob('contractlab-*'):
         if directory.is_dir():
             for file in directory.iterdir():

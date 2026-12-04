@@ -10,11 +10,13 @@ from sqlalchemy import func, select
 
 from contractlab.adapters.crypto import decrypt, encrypt
 from contractlab.adapters.database import transaction
+from contractlab.adapters.importer import parse_upload
 from contractlab.adapters.models import (
     ConfigurationRevision,
     CredentialRevision,
     EnvironmentRevision,
     FindingRecord,
+    IdempotencyRecord,
     Observation,
     Project,
     Run,
@@ -37,7 +39,7 @@ from contractlab.application.configuration import check_environment, get_project
 from contractlab.application.runs import ACTIVE, cancel, submit
 from contractlab.domain.configuration import DTO, Configuration
 from contractlab.domain.diff import contract_diff
-from contractlab.domain.openapi import MAX_UPLOAD, InputError, digest, import_spec, resolve
+from contractlab.domain.openapi import MAX_UPLOAD, InputError, digest, resolve
 from contractlab.settings import settings
 
 router = APIRouter(prefix="/api/v1", dependencies=[Depends(identity)])
@@ -178,7 +180,7 @@ async def upload_spec(project_id: UUID, file: Annotated[UploadFile, File()]) -> 
             )
         )
     try:
-        parsed = import_spec(
+        parsed = await parse_upload(
             raw,
             secrets=known_credentials
             + tuple(
@@ -426,8 +428,16 @@ def create_run(
     idempotency_key: str = Header(alias="Idempotency-Key"),
 ) -> dict:
     run, _ = submit(project_id, payload.configuration_id, idempotency_key)
-    response.headers["Location"] = "/api/v1/runs/" + str(run.id)
+    submission_headers(response, project_id, idempotency_key, run.id)
     return run_dto(run)
+
+
+def submission_headers(response: Response, project_id: UUID, key: str, run_id: UUID) -> None:
+    with transaction() as db:
+        record = db.get(IdempotencyRecord, (project_id, key))
+        if record is not None:
+            response.headers["Idempotency-Expires-At"] = record.expires_at.isoformat()
+    response.headers["Location"] = "/api/v1/runs/" + str(run_id)
 
 
 @router.get("/projects/{project_id}/runs", response_model=Page[RunOut])
@@ -543,6 +553,7 @@ class ReplayInput(DTO):
 def replay(
     run_id: UUID,
     payload: ReplayInput,
+    response: Response,
     user: Annotated[dict, Depends(identity)],
     idempotency_key: str = Header(alias="Idempotency-Key"),
 ) -> dict:
@@ -585,6 +596,7 @@ def replay(
     result, _ = submit(
         project_id, config_id, idempotency_key, parent=run_id, replay_changes=changes
     )
+    submission_headers(response, project_id, idempotency_key, result.id)
     return run_dto(result)
 
 

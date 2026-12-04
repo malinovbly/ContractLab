@@ -25,7 +25,8 @@ def norm(name):
 
 
 def main():
-    releases = json.loads((ROOT / "work/locked-metadata.json").read_text(encoding="utf-8"))
+    lock_text = (ROOT / "backend/requirements-dev.lock").read_text(encoding="utf-8")
+    releases = {name: {} for name in re.findall(r"(?m)^([A-Za-z0-9_.-]+)==", lock_text)}
     extras = {}
     queue = []
     for line in (ROOT / "backend/requirements.in").read_text().splitlines():
@@ -149,6 +150,8 @@ def main():
         "PostgreSQL 17.12-3 Windows ZIP получен с официального EDB по ссылке postgresql.org; SHA-256 подтверждён. PGADMIN/StackBuilder и другие ненужные бинарники не запускаются и не поставляются как runtime приложения. PostgreSQL License и вложенные сторонние notices должны сохраняться при распространении native bundle.",
         "",
         "Python 3.14/Node 24/Git и браузер используются как заранее доступные инструменты, не копируются в исходный release. Playwright использует существующий Chromium headless shell 156.0.8078.4; браузер не включается в исходники. npm tree фиксируется frontend/package-lock.json; его notices/SBOM формируются отдельно. Окончательное лицензирование собственного кода (A-10), native distribution review и production release gate остаются открытыми.",
+        "",
+        "npm inventory/SBOM: docs/evidence/npm-licenses.json и npm-sbom.json, фактически установленное дерево (optional binaries других OS не поставляются). .local/notices/npm-notices.txt включается в source release как LICENSES/npm-notices.txt. React MIT, Swagger UI Apache-2.0, Mermaid MIT. MPL-2.0 pathspec — file-level copyleft для модификаций этого компонента, изменений upstream нет. Полные wheel license files сохранены для записей без SPDX metadata. Нет обязательного paid runtime; права на собственный код и юридическая готовность продукта не подразумеваются лицензиями зависимостей.",
     ]
     (ROOT / "THIRD_PARTY.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(
