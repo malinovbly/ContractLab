@@ -1,8 +1,8 @@
 # ContractLab — рабочий план создания приложения
 
-Дата: **4 декабря 2026 года**. Версия плана: **1.5 — реализация без Docker**. Язык продукта и документации MVP: русский; идентификаторы кода и API — английские. Статус: **локальный функциональный кандидат реализован; аудит продолжается (LOG-007). PostgreSQL/migrations/queue, broken/fixed/replay/CLI/export/UI и restore реально проверены. E02 закрыт частично; machine/clean-start и полная release traceability уточняются. Внешний production/Linux/hosted CI не подтверждены.**.
+Дата: **4 декабря 2026 года**. Версия плана: **1.6 — проверенный Windows candidate, внешние gates открыты**. Язык продукта и документации MVP: русский; идентификаторы кода и API — английские. Статус: **78/88 task DoD закрыты; все FR реализованы, Windows regression 98 backend +5 component +2 browser passed. Linux/production/A-06/native distribution/hosted CI gates открыты; полный проект не объявлен завершённым (LOG-010).**
 
-Исходная идея: `ContractLab.md` в этом каталоге. Продуктовая концепция сохраняется; в ревизии 1.4 по поручению владельца изменены только связанные технические ограничения. Этот документ задаёт будущую последовательность работ, а не утверждает существование приложения, тестов или инфраструктуры.
+Исходная идея: `ContractLab.md` в этом каталоге. Продуктовая концепция сохраняется; в ревизии 1.4 по поручению владельца изменены только связанные технические ограничения. Постановки задач сохраняют согласованный scope; текущие checkbox/checkpoint и связанное evidence фиксируют фактическое исполнение.
 
 ## Оглавление
 
@@ -901,11 +901,11 @@ flowchart LR
 
 - [x] **E02-T01:** проверить существующие runtime/paths/версии без контейнерных команд. Создать stdlib tools/dev.py doctor/init и installation config, .gitignore, project venv и directories; init не скачивает ПО, не требует DB для генерации synthetic secrets и не перезаписывает ключи. Выполнить план B-ENV-02: найти разрешённый native PostgreSQL/endpoint, иначе зафиксировать DB gate и продолжить независимые T02/T03/T05/T07.
 - [x] **E02-T02:** при поручении на реализацию подготовить Python/Node зависимости только в venv/node_modules, exact/hash locks и package-lock; проверить wheels на имеющемся Python 3.14/Windows и целевой Linux. Зафиксировать OAS/Schemathesis/Hypothesis/Node/Vite/Playwright matrix; отсутствие совместимого пакета/сети → альтернативы и B-ENV-03, без системных установок.
-- [ ] **E02-T03:** выполнить bounded spike OAS validator + Schemathesis/Hypothesis: позитивный/негативный GET, manifest roundtrip, no generation network. Проверить transport на контролируемом test target: pinned peer при смене DNS, Host/SNI/TLS verify, redirect off, raw streaming/body cap, slow-drip с chunk чаще read timeout, прекращённый общим deadline. MockTransport не доказывает корректность соединения. Зафиксировать public APIs/версии и результаты; неподтверждённые origins не открывать до T-SSRF.
+- [x] **E02-T03:** выполнить bounded spike OAS validator + Schemathesis/Hypothesis: позитивный/негативный GET, manifest roundtrip, no generation network. Проверить transport на контролируемом test target: pinned peer при смене DNS, Host/SNI/TLS verify, redirect off, raw streaming/body cap, slow-drip с chunk чаще read timeout, прекращённый общим deadline. MockTransport не доказывает корректность соединения. Зафиксировать public APIs/версии и результаты; неподтверждённые origins не открывать до T-SSRF.
 - [x] **E02-T04:** после доступа к PostgreSQL создать health/live/ready, DB connection и первую Alembic migration; UI shell и запрос ready. Singleton migration до API/worker, schema mismatch fail closed; JSON logs/request_id с canary-проверкой. Без DB эта задача и K1 не закрываются.
-- [ ] **E02-T05:** завершить native dispatcher help/check/format/lint/typecheck/test-unit/migrate/up/down/probe и .env.example; проверить clean first-run, repeat init, ACL, process ownership/cleanup и secret-safe logs. Имеющимся Git проверить ignore, создать repo/commits только при известной identity; отсутствие identity не блокирует независимые проверки.
-- [ ] **E02-T06:** на реальных native процессах выполнить backend↔PostgreSQL и UI↔API smoke, отложенные render Mermaid/report-schema checks E01, миграции/stop-start persistence и два test installations рядом с demo. Записать команды/exit codes/версии; DB prerequisites обязательны, несовместимость исправить с ADR/PLAN и повтором проверки.
-- [ ] **E02-T07:** собрать начальный SBOM/license inventory/THIRD_PARTY по locks/wheels/npm/browser/native artifacts; выбрать project-local audit tools без новой системной установки. Непроверенное дерево не считать commercial-ready.
+- [x] **E02-T05:** завершить native dispatcher help/check/format/lint/typecheck/test-unit/migrate/up/down/probe и .env.example; проверить clean first-run, repeat init, ACL, process ownership/cleanup и secret-safe logs. Имеющимся Git проверить ignore, создать repo/commits только при известной identity; отсутствие identity не блокирует независимые проверки.
+- [x] **E02-T06:** на реальных native процессах выполнить backend↔PostgreSQL и UI↔API smoke, отложенные render Mermaid/report-schema checks E01, миграции/stop-start persistence и два test installations рядом с demo. Записать команды/exit codes/версии; DB prerequisites обязательны, несовместимость исправить с ADR/PLAN и повтором проверки.
+- [x] **E02-T07:** собрать начальный SBOM/license inventory/THIRD_PARTY по locks/wheels/npm/browser/native artifacts; выбрать project-local audit tools без новой системной установки. Непроверенное дерево не считать commercial-ready.
 
 **Результат/артефакты:** native dispatcher/config, locks, skeleton, migrations, compatibility/license evidence. **Проверка:** doctor/init/build/check, реальный T-GEN/transport spike, PostgreSQL smoke/migrations/stop-start, T-CLEAN isolation. **DoD K1:** живой shell/API↔DB, реальные tests, все команды без Docker, locks и ограничения подтверждены. **Риски:** Python 3.14 wheels, PostgreSQL/browser/network availability, Windows ACL/process limits. Blocked DB не закрывается mock/SQLite.
 
@@ -913,11 +913,11 @@ flowchart LR
 
 **Цель:** обеспечить управляемые входы и известные дефекты. **P0, 3 SP; зависимости: E02.**
 
-- [ ] **E03-T01:** создать Orders API с GET health/order/list, Bearer identities Alice/Bob/admin, раздельными v1/v2; fixture seed/reset только локальными административными demo-командами. Target methods с записью не реализовывать для MVP.
-- [ ] **E03-T02:** создать resettable fixtures со стабильными logical IDs и разными physical IDs; запретить reset вне demo mode.
-- [ ] **E03-T03:** добавить broken/fixed режимы: required field, status/type, BOLA; добавить динамические timestamp/UUID и контрактно совместимое расширение.
-- [ ] **E03-T04:** сохранить baseline/candidate OAS в поддерживаемом поднаборе, oracle `expected-findings.json` и положительные/отрицательные fixture tests, вручную сопоставив ожидания описанию дефектов.
-- [ ] **E03-T05:** запустить оба demo API отдельными процессами только на назначенных loopback ports; дважды выполнить reset и проверить логическую эквивалентность. Точные origins/ports разрешены только demo/test policy; обычная политика по-прежнему запрещает loopback.
+- [x] **E03-T01:** создать Orders API с GET health/order/list, Bearer identities Alice/Bob/admin, раздельными v1/v2; fixture seed/reset только локальными административными demo-командами. Target methods с записью не реализовывать для MVP.
+- [x] **E03-T02:** создать resettable fixtures со стабильными logical IDs и разными physical IDs; запретить reset вне demo mode.
+- [x] **E03-T03:** добавить broken/fixed режимы: required field, status/type, BOLA; добавить динамические timestamp/UUID и контрактно совместимое расширение.
+- [x] **E03-T04:** сохранить baseline/candidate OAS в поддерживаемом поднаборе, oracle `expected-findings.json` и положительные/отрицательные fixture tests, вручную сопоставив ожидания описанию дефектов.
+- [x] **E03-T05:** запустить оба demo API отдельными процессами только на назначенных loopback ports; дважды выполнить reset и проверить логическую эквивалентность. Точные origins/ports разрешены только demo/test policy; обычная политика по-прежнему запрещает loopback.
 
 **Результат/артефакты:** demo API/specs/fixtures/oracle, T-DEMO/T-STATE. **Проверка:** API tests непосредственно на обеих версиях, без движка ContractLab. **DoD:** каждый дефект имеет отдельный ожидаемый факт; fixed действительно исправлен, не маскируется исключением. **Риски:** oracle, полученный тем же diff-кодом; независимость проверяется review fixture file.
 
@@ -925,12 +925,12 @@ flowchart LR
 
 **Цель:** хранить конфигурацию без утечки токенов и произвольных целей. **P0, 8 SP; зависимости: E03.**
 
-- [ ] **E04-T01:** добавить models/migrations Operator, Session, ApiToken, Project, EnvironmentRevision/CredentialRevision; ограничения FK/project и timestamps.
-- [ ] **E04-T02:** реализовать bootstrap operator, login/logout/session expiry, Argon2id, CSRF/Origin checks, CI token scope/revoke и rate limiting; написать T-AUTH до открытия business routes.
-- [ ] **E04-T03:** реализовать create/list/rename/archive project и API DTO, не возвращающие ciphertext/password hashes; запретить mutation CI-клиенту.
-- [ ] **E04-T04:** реализовать encryption/key_id и write-only credentials, operator-only revoke по §5.8; проверить идемпотентность revoke, CI deny и offline preflight revoked ref. Добавить redactor headers/JSON/query и log filter, проверить canary tokens/PII во всех выходах. Запрет отправки после revoke проверяется при интеграции E07-T03.
-- [ ] **E04-T05:** реализовать валидатор environment URL и admin target allowlist, безопасный transport с pinning/redirect off/TLS verify; проверить SSRF corpus до разрешения runtime requests.
-- [ ] **E04-T06:** подключить UI login/projects/environments/actors к API, отобразить disabled/invalid/secret present состояния; добавить формы и компонентные проверки.
+- [x] **E04-T01:** добавить models/migrations Operator, Session, ApiToken, Project, EnvironmentRevision/CredentialRevision; ограничения FK/project и timestamps.
+- [x] **E04-T02:** реализовать bootstrap operator, login/logout/session expiry, Argon2id, CSRF/Origin checks, CI token scope/revoke и rate limiting; написать T-AUTH до открытия business routes.
+- [x] **E04-T03:** реализовать create/list/rename/archive project и API DTO, не возвращающие ciphertext/password hashes; запретить mutation CI-клиенту.
+- [x] **E04-T04:** реализовать encryption/key_id и write-only credentials, operator-only revoke по §5.8; проверить идемпотентность revoke, CI deny и offline preflight revoked ref. Добавить redactor headers/JSON/query и log filter, проверить canary tokens/PII во всех выходах. Запрет отправки после revoke проверяется при интеграции E07-T03.
+- [x] **E04-T05:** реализовать валидатор environment URL и admin target allowlist, безопасный transport с pinning/redirect off/TLS verify; проверить SSRF corpus до разрешения runtime requests.
+- [x] **E04-T06:** подключить UI login/projects/environments/actors к API, отобразить disabled/invalid/secret present состояния; добавить формы и компонентные проверки.
 
 **Результат/артефакты:** identity/config API/UI, migrations, crypto/transport adapters, T-AUTH/T-PROJECT/T-SSRF/T-LEAK. **Проверка:** unauthenticated/CI forbidden access, token revoke, private target и injection cases; DB dump не содержит plaintext canary credential. **DoD K2:** пользователь создаёт проект/среды; ни один бизнес-route не открыт без auth, секрет невозможно прочитать через DTO. **Риски:** путаница ролей platform/target, SSRF через path; тестировать обе границы.
 
@@ -938,12 +938,12 @@ flowchart LR
 
 **Цель:** рабочий contract-only вертикальный срез. **P0, 8 SP; зависимости: E04.**
 
-- [ ] **E05-T01:** добавить immutable SpecRevision, bounded JSON/YAML parser, duplicate-key rejection, no aliases/tags/external refs; внутренние refs разрешать с graph/depth/time limits.
-- [ ] **E05-T02:** реализовать OpenAPI-aware validation и support walker по операциям; указатели ошибок и явный список blocked/unsupported операций.
-- [ ] **E05-T03:** реализовать canonical operation matching и правила D01–D04, golden tests с request/response направлениями и compatible counterexamples.
-- [ ] **E05-T04:** реализовать D05–D08, uncertain/needs-review, fingerprints и unknown coverage; исключить выдачу unsupported как compatible.
-- [ ] **E05-T05:** добавить endpoint bounded contract-diff, UI двух загрузок и список findings с pointers/expected/observed; показать contract-only mode и непроверенное поведение. Использовать чистые finding/report DTO из E01; не требовать Run/Finding ORM/историю до E07-T01, не добавлять временные DB models.
-- [ ] **E05-T06:** прогнать corpus T-IMPORT/T-SUBSET/T-DIFF, включая 2 МиБ±1 байт, cyclic refs, enum/bounds/nullability, удаление optional/required, path/operationId rename.
+- [x] **E05-T01:** добавить immutable SpecRevision, bounded JSON/YAML parser, duplicate-key rejection, no aliases/tags/external refs; внутренние refs разрешать с graph/depth/time limits.
+- [x] **E05-T02:** реализовать OpenAPI-aware validation и support walker по операциям; указатели ошибок и явный список blocked/unsupported операций.
+- [x] **E05-T03:** реализовать canonical operation matching и правила D01–D04, golden tests с request/response направлениями и compatible counterexamples.
+- [x] **E05-T04:** реализовать D05–D08, uncertain/needs-review, fingerprints и unknown coverage; исключить выдачу unsupported как compatible.
+- [x] **E05-T05:** добавить endpoint bounded contract-diff, UI двух загрузок и список findings с pointers/expected/observed; показать contract-only mode и непроверенное поведение. Использовать чистые finding/report DTO из E01; не требовать Run/Finding ORM/историю до E07-T01, не добавлять временные DB models.
+- [x] **E05-T06:** прогнать corpus T-IMPORT/T-SUBSET/T-DIFF, включая 2 МиБ±1 байт, cyclic refs, enum/bounds/nullability, удаление optional/required, path/operationId rename.
 
 **Результат/артефакты:** parser/diff module/UI, corpus, support docs. **Проверка:** AC-02, oracle и совместимые fixtures; upload ошибки без сетевых запросов. **DoD K3:** браузер даёт полезный diff на demo, каждый unsupported виден, fixtures проходят. **Риски:** неверная семантика направлений и экспоненциальный ref expansion; отдельные tests/лимиты.
 
@@ -951,12 +951,12 @@ flowchart LR
 
 **Цель:** отделить генерацию от HTTP и сделать повторяемость измеримой. **P0, 8 SP; зависимости: E05.**
 
-- [ ] **E06-T01:** реализовать ConfigurationRevision с выбранными specs/env/actors, JSON Pointer rules, fixtures, access matrix, budget; validate все ссылки в одном проекте.
-- [ ] **E06-T02:** добавить декларативные ручные GET cases без тела, placeholders logical IDs, точные status/owner assertions; запретить другие methods, scripts/eval/произвольные reset URLs. Physical IDs не сравнивать как бизнес-значения без явно заданного правила.
-- [ ] **E06-T03:** реализовать Schemathesis adapter и isolated bounded generation, positive/negative metadata, dedup и manifest serialization/encryption; сохранить engine/library version. Manifest — чистый DTO/serialization artifact по §5.8; DB persistence и HTTP подключаются в E07-T03.
-- [ ] **E06-T04:** реализовать preflight: missing fixtures/tokens, unsupported operation/method, zero case, invalid normalization, budget overflow; вернуть preview без исполнения target calls.
-- [ ] **E06-T05:** создать UI сценариев/матрицы/лимитов и launch preview; показать GET-only scope, actors, fixtures и общее число запросов.
-- [ ] **E06-T06:** проверить T-GEN/T-STATE/T-COVERAGE: roundtrip manifest идентичен, secret refs не становятся plaintext export; после mapping/serialization у negative остаётся хотя бы одно подтверждённое нарушение, все фактические violations записаны по §5.4. Проверку «ровно одно» требовать только от явно построенного single-fault corpus. Preview не выполняет DNS/target calls.
+- [x] **E06-T01:** реализовать ConfigurationRevision с выбранными specs/env/actors, JSON Pointer rules, fixtures, access matrix, budget; validate все ссылки в одном проекте.
+- [x] **E06-T02:** добавить декларативные ручные GET cases без тела, placeholders logical IDs, точные status/owner assertions; запретить другие methods, scripts/eval/произвольные reset URLs. Physical IDs не сравнивать как бизнес-значения без явно заданного правила.
+- [x] **E06-T03:** реализовать Schemathesis adapter и isolated bounded generation, positive/negative metadata, dedup и manifest serialization/encryption; сохранить engine/library version. Manifest — чистый DTO/serialization artifact по §5.8; DB persistence и HTTP подключаются в E07-T03.
+- [x] **E06-T04:** реализовать preflight: missing fixtures/tokens, unsupported operation/method, zero case, invalid normalization, budget overflow; вернуть preview без исполнения target calls.
+- [x] **E06-T05:** создать UI сценариев/матрицы/лимитов и launch preview; показать GET-only scope, actors, fixtures и общее число запросов.
+- [x] **E06-T06:** проверить T-GEN/T-STATE/T-COVERAGE: roundtrip manifest идентичен, secret refs не становятся plaintext export; после mapping/serialization у negative остаётся хотя бы одно подтверждённое нарушение, все фактические violations записаны по §5.4. Проверку «ровно одно» требовать только от явно построенного single-fault corpus. Preview не выполняет DNS/target calls.
 
 **Результат/артефакты:** config schema, generation adapter, fixture resolver, forms, manifest DTO и serialization tests. **Проверка:** preview без DNS/target requests, caps enforced на границах, конфигурация immutable; decrypted roundtrip даёт тот же логический manifest. **DoD:** план материализован с двумя side mappings без новой генерации; сохранение TestCase в DB и реальное выполнение явно проверяются в E07-T03, не считаются выполненными E06. **Риски:** генератор создаёт несуществующие IDs; реальные owner cases только через explicit fixtures.
 
@@ -964,13 +964,13 @@ flowchart LR
 
 **Цель:** полный path от UI до двух ответов и сохранённого gate. **P0, 13 SP; зависимости: E06.**
 
-- [ ] **E07-T01:** добавить Run/RunAttempt/TestCase/Observation/Finding/IdempotencyRecord migrations, индексы и check constraints по §5.3/5.6; реализовать idempotent submit с 24-часовым окном, атомарный pending cap/queue expiry и list/status API.
-- [ ] **E07-T02:** реализовать worker claim/lease/heartbeat/fencing и API-lifespan reconciler для stale lease/queue expiry; interrupted без retry сохраняется даже при смерти единственного worker. Conditional updates допускают несколько API processes; HTTP не держит transaction locks.
-- [ ] **E07-T03:** интегрировать DB persistence manifest до первой отправки (deferred E06), safe transport, logical→physical inputs, budgets/rate/concurrency, stream byte cap/deadline. Проверять revoked credentials перед каждым новым запросом; runtime revoke → incomplete и нет новых отправок этой revision. Не использовать transport генератора.
-- [ ] **E07-T04:** реализовать per-side status/content-type/schema validation и raw in-memory comparison core; отличать target failure, baseline defect, negative test и infrastructure error.
-- [ ] **E07-T05:** реализовать cancel API/flag, stop between calls и terminal state transitions; finalize только с актуальной attempt token.
-- [ ] **E07-T06:** связать UI запуска/progress/history с API, polling 2 с и восстановление после reload; показать gate/coverage без успешности при zero/incomplete.
-- [ ] **E07-T07:** запустить T-QUEUE с двумя workers, kill worker, потерей DB и поздним completion; T-CANCEL/T-PAIR с timeout/slow-drip/large body/429/invalid JSON; T-STATE с runtime revoke. Для каждого отказа проверить очищенные logs с run_id/attempt_id и причину terminal state. Исправить и повторить затронутые проверки.
+- [x] **E07-T01:** добавить Run/RunAttempt/TestCase/Observation/Finding/IdempotencyRecord migrations, индексы и check constraints по §5.3/5.6; реализовать idempotent submit с 24-часовым окном, атомарный pending cap/queue expiry и list/status API.
+- [x] **E07-T02:** реализовать worker claim/lease/heartbeat/fencing и API-lifespan reconciler для stale lease/queue expiry; interrupted без retry сохраняется даже при смерти единственного worker. Conditional updates допускают несколько API processes; HTTP не держит transaction locks.
+- [x] **E07-T03:** интегрировать DB persistence manifest до первой отправки (deferred E06), safe transport, logical→physical inputs, budgets/rate/concurrency, stream byte cap/deadline. Проверять revoked credentials перед каждым новым запросом; runtime revoke → incomplete и нет новых отправок этой revision. Не использовать transport генератора.
+- [x] **E07-T04:** реализовать per-side status/content-type/schema validation и raw in-memory comparison core; отличать target failure, baseline defect, negative test и infrastructure error.
+- [x] **E07-T05:** реализовать cancel API/flag, stop between calls и terminal state transitions; finalize только с актуальной attempt token.
+- [x] **E07-T06:** связать UI запуска/progress/history с API, polling 2 с и восстановление после reload; показать gate/coverage без успешности при zero/incomplete.
+- [x] **E07-T07:** запустить T-QUEUE с двумя workers, kill worker, потерей DB и поздним completion; T-CANCEL/T-PAIR с timeout/slow-drip/large body/429/invalid JSON; T-STATE с runtime revoke. Для каждого отказа проверить очищенные logs с run_id/attempt_id и причину terminal state. Исправить и повторить затронутые проверки.
 
 **Результат/артефакты:** durable runner, state/gate engine, UI history/progress, failure injection tests. **Проверка:** AC-05, unique observation/side, stale token не может записать observation или finalize, target/queue caps не превышены. **DoD K4:** известный дефект обнаружен парным run; потеря worker/сети отображается честно; retry не скрыт. **Риски:** самый сложный этап, гонки cancel/lease/finalize и повторные GET с возможными побочными эффектами; target methods записи остаются вне MVP.
 
@@ -978,12 +978,12 @@ flowchart LR
 
 **Цель:** уменьшить шум, сохранив строгие инварианты. **P0, 8 SP; зависимости: E07.**
 
-- [ ] **E08-T01:** реализовать validate-before-normalize: status, required existence/type и schema не подавляются ignored value; JSON Pointer parsing/escaping детерминирован.
-- [ ] **E08-T02:** реализовать ignore value и sort-array-by-unique-key; отсутствующий/duplicate key даёт configuration error; root wildcard и regex запрещены.
-- [ ] **E08-T03:** реализовать actors/access matrix execution, owner checks и обе стороны observations; differentiated 401/403/404 — только по явному ожиданию.
-- [ ] **E08-T04:** реализовать точные expiring exceptions с причиной/автором/операцией/rule/pointer; accepted finding сохраняется, access/assertion и execution errors исключением не скрываются.
-- [ ] **E08-T05:** обновить UI rules/matrix и report filters, показывать применённые правила и последствия для gate.
-- [ ] **E08-T06:** выполнить T-NORM/T-ACCESS: timestamp change без false positive, missing field всё ещё fail, Bob 200 fail, fixed 403 pass, истёкшее исключение снова блокирует.
+- [x] **E08-T01:** реализовать validate-before-normalize: status, required existence/type и schema не подавляются ignored value; JSON Pointer parsing/escaping детерминирован.
+- [x] **E08-T02:** реализовать ignore value и sort-array-by-unique-key; отсутствующий/duplicate key даёт configuration error; root wildcard и regex запрещены.
+- [x] **E08-T03:** реализовать actors/access matrix execution, owner checks и обе стороны observations; differentiated 401/403/404 — только по явному ожиданию.
+- [x] **E08-T04:** реализовать точные expiring exceptions с причиной/автором/операцией/rule/pointer; accepted finding сохраняется, access/assertion и execution errors исключением не скрываются.
+- [x] **E08-T05:** обновить UI rules/matrix и report filters, показывать применённые правила и последствия для gate.
+- [x] **E08-T06:** выполнить T-NORM/T-ACCESS: timestamp change без false positive, missing field всё ещё fail, Bob 200 fail, fixed 403 pass, истёкшее исключение снова блокирует.
 
 **Результат/артефакты:** comparison policies/access evaluator, fixtures/tests/UI. **Проверка:** AC-03/AC-04 и отсутствие false negatives в oracle. **DoD:** три уровня demo объединены в одном run, правило не скрывает security defect. **Риски:** чрезмерная нормализация; ограничить expressive power вместо сложного DSL.
 
@@ -991,12 +991,12 @@ flowchart LR
 
 **Цель:** пользователь может объяснить, повторить и безопасно передать результат. **P0, 8 SP; зависимости: E08.**
 
-- [ ] **E09-T01:** сформировать canonical report model/version/schema, summary/categories/coverage/config hashes/versions; ссылки findings→case→observations.
-- [ ] **E09-T02:** реализовать finding detail UI с expected/observed и side-by-side bounded JSON, redaction markers, безопасным replay template без секретов.
-- [ ] **E09-T03:** реализовать JSON и автономный HTML export с autoescape, CSP/attachment headers, без remote assets и raw active HTML из spec/response.
-- [ ] **E09-T04:** реализовать replay с неизменяемым manifest/baseline/actors/fixtures и parent ID; только явно разрешённые candidate/policy/credential revisions по §5.6, без новой генерации inputs. Проверять revoked secrets/current network policy и expiry исключений нового run; исторический отчёт/gate неизменен.
-- [ ] **E09-T05:** реализовать retention sweep и controlled cascade delete, запрет активного удаления, GC неиспользуемых revisions; отображать срок истории.
-- [ ] **E09-T06:** выполнить T-REPORT/T-EXPORT/T-REPLAY/T-RETENTION, schema validation, malicious HTML и canary scan всех exports; повторить oracle на reset fixed.
+- [x] **E09-T01:** сформировать canonical report model/version/schema, summary/categories/coverage/config hashes/versions; ссылки findings→case→observations.
+- [x] **E09-T02:** реализовать finding detail UI с expected/observed и side-by-side bounded JSON, redaction markers, безопасным replay template без секретов.
+- [x] **E09-T03:** реализовать JSON и автономный HTML export с autoescape, CSP/attachment headers, без remote assets и raw active HTML из spec/response.
+- [x] **E09-T04:** реализовать replay с неизменяемым manifest/baseline/actors/fixtures и parent ID; только явно разрешённые candidate/policy/credential revisions по §5.6, без новой генерации inputs. Проверять revoked secrets/current network policy и expiry исключений нового run; исторический отчёт/gate неизменен.
+- [x] **E09-T05:** реализовать retention sweep и controlled cascade delete, запрет активного удаления, GC неиспользуемых revisions; отображать срок истории.
+- [x] **E09-T06:** выполнить T-REPORT/T-EXPORT/T-REPLAY/T-RETENTION, schema validation, malicious HTML и canary scan всех exports; повторить oracle на reset fixed.
 
 **Результат/артефакты:** export/report/replay/retention, report schema и tests. **Проверка:** AC-01/AC-05/AC-06, old report hash неизменен после редактирования config. **DoD:** отчёт объясним без исходного UI; восстановление закрытых inputs только внутри worker; нет confidential data в exports. **Риски:** отличие redaction и normalization; pipeline и тесты держать раздельными.
 
@@ -1004,10 +1004,10 @@ flowchart LR
 
 **Цель:** одинаковый gate в UI, CLI и pipeline. **P0, 5 SP; зависимости: E09.**
 
-- [ ] **E10-T01:** реализовать CLI `run/wait/report/replay`, server URL/token из secret file, bounded polling/deadline, идемпотентный submit и documented codes 0/1/2/3.
-- [ ] **E10-T02:** написать T-CLI для fixed/broken/incomplete/cancelled, bad credentials и unavailable ContractLab; проверять process exit code, не строку stdout.
-- [ ] **E10-T03:** создать native CI workflow без Docker actions/job/service containers, с test DB/roles/ports/secrets/process isolation и finally cleanup. Использовать только provisioned runtime/DB/browser, actions pinned SHA/read-only/no fork secrets; missing prerequisites возвращают blocker.
-- [ ] **E10-T04:** подключить reports junit/coverage/Playwright screenshots/SBOM/security scan summaries как очищенные artifacts, сроки хранения и links в журнал.
+- [x] **E10-T01:** реализовать CLI `run/wait/report/replay`, server URL/token из secret file, bounded polling/deadline, идемпотентный submit и documented codes 0/1/2/3.
+- [x] **E10-T02:** написать T-CLI для fixed/broken/incomplete/cancelled, bad credentials и unavailable ContractLab; проверять process exit code, не строку stdout.
+- [x] **E10-T03:** создать native CI workflow без Docker actions/job/service containers, с test DB/roles/ports/secrets/process isolation и finally cleanup. Использовать только provisioned runtime/DB/browser, actions pinned SHA/read-only/no fork secrets; missing prerequisites возвращают blocker.
+- [x] **E10-T04:** подключить reports junit/coverage/Playwright screenshots/SBOM/security scan summaries как очищенные artifacts, сроки хранения и links в журнал.
 - [ ] **E10-T05:** реализовать release build/manifest/SBOM/notices как локальный workflow; при предоставленном доступе запустить hosted CI и сохранить run URL+commit SHA; без доступа записать blocker отдельно.
 
 **Результат/артефакты:** CLI, workflow, release scripts и реальные evidence. **Проверка:** запуск CLI в проектном venv против demo broken/fixed и local pipeline; hosted CI проверяется отдельно. **DoD:** CLI code соответствует API gate; локальный путь не требует сервиса GitHub. **Риски:** swallowed exit codes и платные квоты; не использовать `|| true` для gate, не включать платные runners.
@@ -1016,12 +1016,12 @@ flowchart LR
 
 **Цель:** продуктовый основной путь и готовность к demo. **P0, 8 SP; зависимости: E10.**
 
-- [ ] **E11-T01:** применить согласованные visual tokens ко всем экранам, убрать placeholder counters, проверить смысл текстов и категории report.
-- [ ] **E11-T02:** реализовать все empty/loading/error/expired-session/long-running states, сохранение несекретной формы, confirmation destructive actions.
-- [ ] **E11-T03:** реализовать responsive layout 360/768/1440, keyboard focus, labels/aria/live region/reduced motion; исправить axe serious/critical.
-- [ ] **E11-T04:** написать T-E2E на реальных изолированных процессах и PostgreSQL: login→demo→import→broken→details→normalization→fixed replay→export, без mocks core API.
-- [ ] **E11-T05:** выполнить negative E2E: unsupported spec, forbidden goal, unavailable target, cancel, token revoke и browser reload; API/UI gate совпадают.
-- [ ] **E11-T06:** выполнить AC-01–AC-08, записать defects с причиной и regression test, исправить blocking ошибки и повторить затронутый набор; сформировать MVP summary без рекламной оценки готовности.
+- [x] **E11-T01:** применить согласованные visual tokens ко всем экранам, убрать placeholder counters, проверить смысл текстов и категории report.
+- [x] **E11-T02:** реализовать все empty/loading/error/expired-session/long-running states, сохранение несекретной формы, confirmation destructive actions.
+- [x] **E11-T03:** реализовать responsive layout 360/768/1440, keyboard focus, labels/aria/live region/reduced motion; исправить axe serious/critical.
+- [x] **E11-T04:** написать T-E2E на реальных изолированных процессах и PostgreSQL: login→demo→import→broken→details→normalization→fixed replay→export, без mocks core API.
+- [x] **E11-T05:** выполнить negative E2E: unsupported spec, forbidden goal, unavailable target, cancel, token revoke и browser reload; API/UI gate совпадают.
+- [x] **E11-T06:** выполнить AC-01–AC-08, записать defects с причиной и regression test, исправить blocking ошибки и повторить затронутый набор; сформировать MVP summary без рекламной оценки готовности.
 
 **Результат/артефакты:** законченный UI, E2E suite, screenshots, defect log. **Проверка:** T-E2E/T-UIA11Y/T-DEMO, keyboard walkthrough, no leaked canaries. **DoD K5:** все обязательные функции работают вместе; нет P0/P1 дефектов основного пути. **Риски:** screenshots могут выглядеть правильно при сломанной логике; assert server findings/coverage/exit codes.
 
@@ -1029,12 +1029,12 @@ flowchart LR
 
 **Цель:** закрыть release quality gates по фактам. **P1, 8 SP; зависимости: E11.**
 
-- [ ] **E12-T01:** пройти OWASP matrix §10 и threat model; автоматизировать SSRF обходы, XSS exports, CSRF, injection, cross-project refs, YAML bombs, canary leaks; фиксировать scope, не заявлять полный pentest.
+- [x] **E12-T01:** пройти OWASP matrix §10 и threat model; автоматизировать SSRF обходы, XSS exports, CSRF, injection, cross-project refs, YAML bombs, canary leaks; фиксировать scope, не заявлять полный pentest.
 - [ ] **E12-T02:** запустить dependency/secret scans доступными project-local tools и сформировать SBOM для locked Python/npm/native distributions; разобрать findings, обновить безопасные версии и notices. Отсутствие scanner не заменять поиском строк как полным audit; зафиксировать blocker/подходящий эквивалент.
-- [ ] **E12-T03:** проверить logs/health/heartbeat с E02/E07, добавить probe из venv и rotation/size caps средствами приложения/доступного supervisor, повторить canary scan; без новых системных служб.
+- [x] **E12-T03:** проверить logs/health/heartbeat с E02/E07, добавить probe из venv и rotation/size caps средствами приложения/доступного supervisor, повторить canary scan; без новых системных служб.
 - [ ] **E12-T04:** измерить NFR-02/03 на A-06 по §9.4: idle/run memory, API p95, wall time фиксированного 20-case manifest, DB/history size; отдельно проверить max/max+1 caps. Сохранить workload, hardware, raw summary и checksums release artifacts.
 - [ ] **E12-T05:** при нарушении бюджета найти конкретный bottleneck (запрос/индекс/payload/concurrency), исправить, повторить тот же benchmark; не добавлять кеш без измерения.
-- [ ] **E12-T06:** прогнать release regression один раз после последних исправлений; оформить TESTING/SECURITY release summary, unresolved risks с владельцем/сроком и go/no-go по §9.
+- [x] **E12-T06:** прогнать release regression один раз после последних исправлений; оформить TESTING/SECURITY release summary, unresolved risks с владельцем/сроком и go/no-go по §9.
 
 **Результат/артефакты:** security/perf reports, SBOM/notices, наблюдаемость. **Проверка:** SEC-01–06, NFR-02/03/09/12; все измерения реальные. **DoD:** нет неразобранных применимых high/critical уязвимостей; safety tests и ресурсные лимиты проходят. **Риски:** DB/runner network trust не решается одним scanner; ручной анализ схемы и сетевых фактов обязателен.
 
@@ -1047,7 +1047,7 @@ flowchart LR
 - [ ] **E13-T03:** реализовать backup pg_dump + отдельный backup key/config, integrity check и restore в отдельную installation; не хранить единственную копию на том же диске/host.
 - [ ] **E13-T04:** выполнить update по §14: stop intake/drain, backup, singleton migration, start новых native artifacts, health/smoke; failed migration не открывает traffic.
 - [ ] **E13-T05:** выполнить rollback rehearsal на предыдущий совместимый release, для несовместимой migration — restore backup; измерить RPO/RTO и последствия потери данных после backup.
-- [ ] **E13-T06:** оформить `docs/operations.md` с local demo vs production, TLS/egress/secrets и вариантами размещения; внешнее развёртывание выполнять только при наличии доступа/разрешений.
+- [x] **E13-T06:** оформить `docs/operations.md` с local demo vs production, TLS/egress/secrets и вариантами размещения; внешнее развёртывание выполнять только при наличии доступа/разрешений.
 
 **Результат/артефакты:** prod config, release bundle, backup/restore evidence, operations. **Проверка:** NFR-11, T-RESTORE/T-DEPLOY, no external SaaS calls. **DoD:** новый экземпляр восстановлен и проходит smoke; откат реально проверен. **Риски:** откат БД не равен откату пакета приложения, утерянный ключ делает ciphertext нечитаемым.
 
@@ -1055,10 +1055,10 @@ flowchart LR
 
 **Цель:** воспроизводимая защита учебного результата. **P0, 3 SP; зависимости: E13.**
 
-- [ ] **E14-T01:** из release archive в новом каталоге/venv, отдельной native DB и process installation выполнить инструкции без Docker. Зафиксировать заранее доступные runtime/версии/browser/network, чистоту и реальный OS; Linux/пустую OS не считать проверенными по Windows rehearsal.
-- [ ] **E14-T02:** сверить README/AGENTS/REQUIREMENTS/ARCHITECTURE/TESTING/SECURITY/DEMO с действующим кодом и командами, устранить дубли/устаревшие обещания, проверить ссылки.
-- [ ] **E14-T03:** заполнить итоговую traceability требований→задачи→tests→evidence→commits; незавершённое оставить пустым с причиной, не скрывать blocker hosted CI.
-- [ ] **E14-T04:** создать DEMO по §15, прогнать репетицию broken→fixed с резервными очищенными artifacts, замерить время; подготовить краткие материалы о рынке/архитектуре/ИИ без выдуманного спроса.
+- [x] **E14-T01:** из release archive в новом каталоге/venv, отдельной native DB и process installation выполнить инструкции без Docker. Зафиксировать заранее доступные runtime/версии/browser/network, чистоту и реальный OS; Linux/пустую OS не считать проверенными по Windows rehearsal.
+- [x] **E14-T02:** сверить README/AGENTS/REQUIREMENTS/ARCHITECTURE/TESTING/SECURITY/DEMO с действующим кодом и командами, устранить дубли/устаревшие обещания, проверить ссылки.
+- [x] **E14-T03:** заполнить итоговую traceability требований→задачи→tests→evidence→commits; незавершённое оставить пустым с причиной, не скрывать blocker hosted CI.
+- [x] **E14-T04:** создать DEMO по §15, прогнать репетицию broken→fixed с резервными очищенными artifacts, замерить время; подготовить краткие материалы о рынке/архитектуре/ИИ без выдуманного спроса.
 - [ ] **E14-T05:** проверить финальные чек-листы §16, записать пределы автономности/ручные решения и release tag; tag/push/publication только в пределах предоставленного разрешения.
 
 **Результат/артефакты:** release, актуальные docs, DEMO, evidence index, итоговый журнал. **Проверка:** AC-07/08, clean-start и timed rehearsal. **DoD:** преподаватель может повторить основной путь, результаты имеют SHA/checksums артефактов, исходная идея сохранена. **Риски:** нет чистой машины или внешнего CI; обозначить ограничение и не подменять доказательства.
@@ -1076,7 +1076,7 @@ Unit: чистые domain-правила diff/gate/normalization, pointer parsin
 
 ### 9.2. Каталог проверок и трассировка
 
-Это test IDs будущих suites; все результаты на текущей стадии **не запускались**.
+Каталог test IDs реализован в suites; актуальные исходы и ограничения — TESTING.md, docs/traceability.md и docs/evidence. Исторические checkpoints ниже сохранены как история.
 
 | Test ID | Уровень и сценарии | Связь с требованиями |
 | --- | --- | --- |
@@ -1377,45 +1377,45 @@ JSON stdout/stderr с route/request/run/attempt IDs без secrets, rotation/siz
 
 ### 16.1. Готовность MVP
 
-- [ ] **G-M01:** FR-01–FR-22 реализованы и прошли соответствующие suites; scope OpenAPI явно указан, unsupported не скрыт.
-- [ ] **G-M02:** contract diff, paired behavior и access matrix связаны в одном отчёте; D01–D08/positive/negative/compatible corpus совпадает с oracle.
-- [ ] **G-M03:** broken даёт ожидаемые findings, fixed — pass с непустым обязательным покрытием; normalizations не скрывают required/type/status defects.
-- [ ] **G-M04:** manifest/revisions сохранены, replay воспроизводим на reset средах, старый run immutable.
-- [ ] **G-M05:** cancel/timeout/worker crash/zero/skip не дают pass, gate API/UI/CLI согласован.
-- [ ] **G-M06:** authentication, safe transport, secret protection и retention работают; нет P0/P1 дефектов.
-- [ ] **G-M07:** обязательные checks выполнены без Docker в разрешённых проектных окружениях, app не зависит от платного API/LLM; отсутствующие prerequisites не помечены pass.
+- [x] **G-M01:** FR-01–FR-22 реализованы и прошли соответствующие suites; scope OpenAPI явно указан, unsupported не скрыт.
+- [x] **G-M02:** contract diff, paired behavior и access matrix связаны в одном отчёте; D01–D08/positive/negative/compatible corpus совпадает с oracle.
+- [x] **G-M03:** broken даёт ожидаемые findings, fixed — pass с непустым обязательным покрытием; normalizations не скрывают required/type/status defects.
+- [x] **G-M04:** manifest/revisions сохранены, replay воспроизводим на reset средах, старый run immutable.
+- [x] **G-M05:** cancel/timeout/worker crash/zero/skip не дают pass, gate API/UI/CLI согласован.
+- [x] **G-M06:** authentication, safe transport, secret protection и retention работают; нет P0/P1 дефектов.
+- [x] **G-M07:** обязательные checks выполнены без Docker в разрешённых проектных окружениях, app не зависит от платного API/LLM; отсутствующие prerequisites не помечены pass.
 
 ### 16.2. Готовность к демонстрации
 
-- [ ] **G-D01:** K1–K5 пройдены, clean-start задокументирован с честным описанием чистоты окружения.
+- [x] **G-D01:** K1–K5 пройдены, clean-start задокументирован с честным описанием чистоты окружения.
 - [ ] **G-D02:** DEMO исполнен за отведённое время; синтетические fixtures/reset и broken/fixed переключение работают.
 - [ ] **G-D03:** live UI/CLI/test suite показывают действительные результаты; резервные artifacts имеют дату/SHA.
-- [ ] **G-D04:** CI workflow и локальный pipeline воспроизводимы; фактический hosted status отдельно указан.
-- [ ] **G-D05:** есть Mermaid architecture/ER/sequence, test/security/perf summaries и Codex history.
-- [ ] **G-D06:** ошибки/ограничения/вмешательства человека представлены честно, market hypotheses отделены от фактов.
+- [x] **G-D04:** CI workflow и локальный pipeline воспроизводимы; фактический hosted status отдельно указан.
+- [x] **G-D05:** есть Mermaid architecture/ER/sequence, test/security/perf summaries и Codex history.
+- [x] **G-D06:** ошибки/ограничения/вмешательства человека представлены честно, market hypotheses отделены от фактов.
 
 ### 16.3. Готовность к потенциальному коммерческому использованию
 
 Это **отдельный gate**, не автоматическое следствие G-M/G-D. Single-operator self-hosted пилот возможен раньше SaaS, но условия ниже всё равно проверяются.
 
-- [ ] **G-C01:** выбран конкретный сегмент и сценарий; проведены реальные пилоты/интервью либо явно отсутствует подтверждение спроса и продажи не прогнозируются.
+- [x] **G-C01:** выбран конкретный сегмент и сценарий; проведены реальные пилоты/интервью либо явно отсутствует подтверждение спроса и продажи не прогнозируются.
 - [ ] **G-C02:** лицензионный аудит locked dependency/artifact tree закрыт, notices/SBOM приложены, модель распространения и лицензия собственного кода приняты владельцем.
 - [ ] **G-C03:** проверены бренд/название, правила обработки данных и условия договора с учётом реальной юрисдикции/заказчика; до этого не заявлять юридическую готовность.
 - [ ] **G-C04:** production TLS/egress/secrets/backup/restore/update/rollback реально проверены, цели RPO/RTO измерены.
 - [ ] **G-C05:** нет неразобранных применимых high/critical уязвимостей, есть процесс обновления и приватного сообщения о проблемах.
 - [ ] **G-C06:** известны эксплуатационные расходы/ответственный за поддержку, лимиты продукта и ограничения обработки реальных данных доведены до заказчика.
-- [ ] **G-C07:** публичный multi-tenant или командный запуск не выполняется без дополнительных memberships/tenant isolation/scoped credentials/security tests из F-backlog.
+- [x] **G-C07:** публичный multi-tenant или командный запуск не выполняется без дополнительных memberships/tenant isolation/scoped credentials/security tests из F-backlog.
 
 ### 16.4. Соответствие курсу, документация и воспроизводимость
 
-- [ ] **G-Q01:** backend Python, frontend web; development/test/migrate/format/build/native runtime без Docker/Compose/других container tools и системной установки ПО без разрешения.
-- [ ] **G-Q02:** нет обязательных paid subscriptions/API; условия hosted CI/аренды/Codex и опциональной поставки описаны отдельно.
-- [ ] **G-Q03:** продуктовая концепция ContractLab.md сохранена; изменены только разрешённые технические положения, diff/reason/hash зафиксированы; PLAN ID/status отражают факты.
-- [ ] **G-Q04:** README/AGENTS/REQUIREMENTS/ARCHITECTURE/CHANGELOG/TESTING/SECURITY/ADR/DEVELOPMENT_LOG/DEMO содержат действующие сведения без лишнего дублирования.
-- [ ] **G-Q05:** requirements→tasks→tests→evidence→commit прослеживаются; проваленные/пропущенные проверки видны, unknown не переименован в pass.
+- [x] **G-Q01:** backend Python, frontend web; development/test/migrate/format/build/native runtime без Docker/Compose/других container tools и системной установки ПО без разрешения.
+- [x] **G-Q02:** нет обязательных paid subscriptions/API; условия hosted CI/аренды/Codex и опциональной поставки описаны отдельно.
+- [x] **G-Q03:** продуктовая концепция ContractLab.md сохранена; изменены только разрешённые технические положения, diff/reason/hash зафиксированы; PLAN ID/status отражают факты.
+- [x] **G-Q04:** README/AGENTS/REQUIREMENTS/ARCHITECTURE/CHANGELOG/TESTING/SECURITY/ADR/DEVELOPMENT_LOG/DEMO содержат действующие сведения без лишнего дублирования.
+- [x] **G-Q05:** requirements→tasks→tests→evidence→commit прослеживаются; проваленные/пропущенные проверки видны, unknown не переименован в pass.
 - [ ] **G-Q06:** lint/typechecks/build и обязательные regression suites прошли на финальном commit; artifact versions/checksums известны.
-- [ ] **G-Q07:** данные/секреты не попали в Git/log/export/evidence, есть проверенный retention и backup process.
-- [ ] **G-Q08:** доля выполненных Codex задач и вмешательства человека посчитаны по фактическому журналу, без недоказанной экономии времени.
+- [x] **G-Q07:** данные/секреты не попали в Git/log/export/evidence, есть проверенный retention и backup process.
+- [x] **G-Q08:** доля выполненных Codex задач и вмешательства человека посчитаны по фактическому журналу, без недоказанной экономии времени.
 
 ### 16.5. Проверка полноты самого плана и граница текущей работы
 
@@ -1441,3 +1441,24 @@ E00/E01: документы/контракты созданы, статичес�
 ### Checkpoint реализации — LOG-007
 
 E02-T01/T02/T04 закрыты по реальным init/ACL/doctor, hash-locked Windows install + Linux runtime wheel download, PostgreSQL 17.12/migration/ready/schema/log checks. E02-T03/T05/T06/T07 остаются открыты: требуется полный scope transport spike, clean first-run/две test installations рядом с demo, итоговый inventory/closure. Поздние этапы имеют реализованные функции и suites, но не закрываются одним green happy path или вопреки stage dependencies. Подробный статус/остаток — PROGRESS.md и LOG-007. Согласованный объём 88 задач/FR не сокращён; исходный ContractLab.md не менялся.
+
+## Checkpoint LOG-010 — 4 декабря 2026
+
+Закрыто 78 из88задач; это task count, не процент коммерческой/production готовности. Связь каждой закрытой задачи с файлами/командой/evidence/commit — карточки LOG-010 и docs/traceability.md. Последняя проверенная реализация core27ee0ba/UI30605f0; финальный doc commit указан в следующем checkpoint.
+
+| Открытая задача | Факт/зависимость |
+| --- | --- |
+| E10-T05 | Частично: source/release/SBOM/notices/local pipeline работают; hosted run URL отсутствует, runner/access не предоставлены. |
+| E12-T02 | Частично: Python/npm audits0, SBOM/notices и native hash inventory; полный vendor-native CVE/redistribution review остаётся открытым. |
+| E12-T04 | Частично: реальный benchmark на Windows12CPU/>20GB; A-06 4vCPU/8GB недоступен, результаты другого hardware не заменяют цель. |
+| E12-T05 | Открыто: на доступном host нарушения не наблюдались; решение об оптимизации A-06 зависит от его измерения T04. |
+| E13-T01 | Заблокировано: нет разрешённого native production host/account/TLS/egress/DB-role controls; production fail-closed. |
+| E13-T02 | Частично: Windows source/build/new-venv smoke пройдены; Linux host отсутствует по ответу владельца, NFR-10 открыт. |
+| E13-T03 | Частично: encrypted pg_dump/restore в отдельную DB/installation пройден; внешний носитель/host и периодический RPO не проверены. |
+| E13-T04 | Частично: local compatible update и failed-migration/no-traffic пройдены; production lifecycle не проверен. |
+| E13-T05 | Частично: compatible rollback RTO10.493s/lost runs0 и отдельный restore пройдены; production RPO24h/RTO60m не подтверждены. |
+| E14-T05 | Открыто: общий release gate запрещает объявлять полный проект завершённым; external prerequisites отсутствуют, public tag/push не выполнялись. |
+
+Следующий доступный шаг: проверить архив текущего checkpoint из новой venv/DB и сохранить checksum. После этого работа по внешним gates зависит от предоставленного native окружения; Docker и неподтверждённое OS-переустройство не являются альтернативой.
+
+Локальные MVP gates G-M01–07 пройдены по pipeline/test evidence; это не закрытие E13 или NFR-10. G-D02 остаётся открытым: автоматическая репетиция действий прошла, устное выступление не измерялось. G-D03/G-Q06 закрываются после final artifact/commit verification; commercial gates со своими prerequisites остаются открытыми.

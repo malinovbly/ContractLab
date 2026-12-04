@@ -76,7 +76,7 @@
     "critical_domain_branches_at_least_85": true
   },
   "critical_domain_branch_percent": 87.66666666666667,
-  "backend_statement_percent": 87.72954924874792,
+  "backend_statement_percent": 87.85862785862786,
   "hosted_ci": "not_run",
   "linux_runtime": "not_verified"
 }

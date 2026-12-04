@@ -2,7 +2,7 @@
 
 Self-hosted web-инструмент проверки релизов API. Сравнивает OpenAPI-контракт, выполняет одинаковые GET-запросы на baseline/candidate и проверяет явно заданную матрицу доступа. Backend Python, отдельный durable worker и PostgreSQL; React UI; без Docker, внешнего AI и обязательных платных сервисов.
 
-Статус: **локальный функциональный кандидат, разработка/аудит продолжаются**. Broken/fixed/replay/экспорт/CLI, реальные PostgreSQL queue tests и backup/restore проверены. Полный PLAN E00–E14 ещё не закрыт; Linux runtime, внешний production, update/rollback между releases и дополнительные quality gates остаются открытыми. Последние результаты — TESTING.md, DEVELOPMENT_LOG.md и PROGRESS.md.
+Статус: **проверенный Windows demo/test candidate, 78/88 задач**. Все22FR реализованы; regression 98backend/5component/2browser passed. Linux/production/hosted CI/A-06/native distribution gates открыты; полный проект не объявлен завершённым. Итог — FINAL_REPORT.md; сценарий защиты — DEMO.md; трассировка — docs/traceability.md. Последние результаты — TESTING.md, DEVELOPMENT_LOG.md и PROGRESS.md.
 
 ## Быстрый запуск в подготовленном проекте
 

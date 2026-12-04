@@ -41,3 +41,14 @@ Windows sandbox Codex изолирует процессы/loopback между о
 Точные последние результаты и исправленные failures — DEVELOPMENT_LOG.md и docs/evidence. Большие JUnit/coverage/Playwright/audit artifacts находятся в gitignored work/. История не выдаёт предыдущий успешный прогон за проверку последующих изменений. Coverage subprocess собирается штатным завершением server wrapper/worker; аварийно убитый процесс может не выгрузить свои counters.
 
 Измеренный benchmark: Windows 11, 12 логических CPU, более 20 GB available RAM в конце. Это фактический host, **не** подтверждение A-06 на 4 vCPU/8 GB. Повтор на ограниченном A-06 и native Linux остаются отдельными release gates. Hosted CI не запускался без предоставленного runner/access. Полный pentest и сертификация WCAG не заявляются.
+
+
+## Проверенный checkpoint LOG-010 — 4 декабря 2026
+
+`python tools/pipeline.py`:14steps exit0; backend **98passed**, Vitest5passed, Playwright2passed (retries0). Ruff/format/mypy34sources/tsc/ESLint/Prettier/build/API29schemas drift passed. Backend statement coverage **87.86%**, critical domain branch **87.67%**; пороги75/85 выполнены. Native real tests включают PostgreSQL loss/restart, queue expiry/24concurrent, stale writes, killed worker, encrypted restore, retention/revocation, CLI codes0/1/2/3, session/token expiry и direct demo oracle/reset.
+
+Browser проверяет broken→fixed→cancel→unavailable/repeated replay/reload/export, negative import/target/JSON/credential revoke/archive. Axe serious/critical0 в проверенных overview/report views на1440/768/360; это не полная accessibility сертификация.
+
+pip-audit OSV/npm audit0known vulnerabilities в проверенных package ecosystems; known-secret scan0violations. Генератор/parser isolated offline children; real TLS/SNI/DNS pin, raw caps/deadline проверены отдельными tests. Vendor native DLL vulnerability/legal redistribution review отдельно открыт.
+
+Windows clean-start и3installation isolation пройдены; update/compatible rollback report hash сохранён,RTO10.493s/lost runs0. Исходные archive hashes/даты в evidence, новый final source archive получает отдельный manifest. Linux host отсутствует; hosted CI не запускался. Benchmark~5.5s/20cases,p95~61.66ms,RSS~615MiB на12CPU/>20GB, **A-06 не подтверждён**. Финальный исход: GO для локальной синтетической демонстрации; NO-GO для внешнего production/full release.

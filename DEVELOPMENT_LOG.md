@@ -407,3 +407,11 @@ E02 подготовка (не закрыта): Python 3.14.0, Node 24.16.0/npm 
 Файлы: backend/src/tests/migrations/locks/pyproject; frontend/src/tests/e2e/package-lock/configs; demo/api/specs/fixtures/oracle; tools; .env.example/.gitignore; TESTING/operations/THIRD_PARTY и generated docs/evidence/API. Все новые app artifacts — текущая реализация; существующий ContractLab.md hash сохранён `4f986642471d3ef736cb2e7658304e29f6f7e5fd860aaedb772b9a440ccde93c`.
 
 Статусы: E02-T01/T02/T04 подтверждены; E02 целиком и поздние этапы не закрываются частичным evidence. Реальные функции позже E02 выполнялись как разрешённая независимая подготовка. Следующий шаг — source checkpoint/commits, clean archive startup, итоговая coverage/negative security regression, документы защиты/RTM и честное закрытие task DoD. Linux/hosted CI/production OS egress/TLS/external backup — не подтверждены, не заменены mock/SQLite/Docker.
+
+## LOG-010 — финальный доступный Windows regression и трассировка
+
+4декабря2026, Asia/Yekaterinburg. Core hardening commit27ee0ba/UI30605f0. Финальный pipeline14steps exit0: 98backend tests,5Vitest,2Playwright; statements87.8586%,critical-domainbranches87.6667%. Known-secret scan/audits0. Детальные commands/raw logs work/pipeline-0..13.log, docs/evidence/pipeline.json. Код после этого прогона не менялся; docs/evidence будут отдельным commit.
+
+Сверены AGENTS/README/REQUIREMENTS/ARCHITECTURE/SECURITY/TESTING/DEMO/CHANGELOG/operations/DTO; созданы FINAL_REPORT/traceability, обновлены PLAN/PROGRESS. Карточки каждого из78закрытых taskID с files→check→commit находятся docs/traceability.md; открытые10tasks не закрыты общим happy-path. Исторические планы/failed attempts оставлены в журнале. Demo narrative рассчитан на10мин, автоматическая репетиция действий проверена browser tests; устное выступление не измерялось. Финальный clean-copy повтор/manifest — следующий checkpoint.
+
+Ручные решения: разрешениеPGZIP и отсутствиеLinuxhost, подтверждённые в чате. Пользовательский DockerDesktop не использовался. Нетданныхо ручномкоде/тестах,невыдуманаисториядоLOG001. Внешниегейтыостаютсяобязательными; итог GOlocaldemo/NO-GOproduction.

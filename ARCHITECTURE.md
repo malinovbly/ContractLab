@@ -1,6 +1,8 @@
 # Архитектура ContractLab
 
-Решения ADR-001–003 сохраняют PLAN 1.4/AUD-25–30. Статус: контракт реализации, а не свидетельство готовности.
+Решения ADR-001–003 сохраняют PLAN 1.4/AUD-25–30. Описанный модульный монолит реализован; доказательства и границы проверки находятся в TESTING/docs/evidence. Production/Linux gates открыты.
+
+Фактические уточнения: import выполняется в offline subprocess с 5s wall deadline/Windows Job Object; generation — отдельный bounded subprocess с UTF8 protocol. Ref expansion ограничен также 8MiB scalar budget. API-lifespan reconciler работает независимо от worker. Native server wrapper завершает owned процессы по private stop request, чтобы сохранить coverage. Per-project advisory lock сериализует config mutations и orphan GC. Partial findings сохраняются при прерывании. Runtime demo DB role — cluster owner; production profile fail-closed до минимальных OS/DB privileges и egress controls.
 
 Модульный монолит: один Python-пакет, один дистрибутив API/worker/CLI с разными entrypoints. API управляет конфигурацией и заданиями, worker выполняет прогоны, PostgreSQL — источник состояния. В MVP результаты небольшие и хранятся в БД, HTML формируется по запросу; отдельный object storage и каталог для сырых ответов не нужны.
 

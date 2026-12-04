@@ -50,3 +50,16 @@ Manifest содержит только необходимые inputs и secret r
 Проходит T-AUTH/T-SSRF/T-LEAK/T-WEBSEC/T-SUPPLY; нет default production password, secret в Git или открытой DB. High/critical применимые findings исправлены; ложные positives имеют evidence. Отказной тест проверяет, что небезопасная конфигурация не стартует. Результаты scanner не равны юридическому заключению или полному pentest.
 
 При обнаружении утечки: остановить runner/intake, отозвать credentials и sessions, не разносить secret по новым логам, исправить redaction и добавить canary regression, определить затронутые exports/backups/artifacts, подготовить перечень действий владельцу. Публичное уведомление и контакт с третьими лицами выполняются только с разрешения владельца. SECURITY содержит способ приватно сообщить о проблеме после появления реального контактного адреса; вымышленный адрес не указывать.
+
+
+## Фактический security checkpoint LOG-010 — 4 декабря 2026
+
+`python tools/pipeline.py`:14steps exit0; backend **98passed**, Vitest5passed, Playwright2passed (retries0). Ruff/format/mypy34sources/tsc/ESLint/Prettier/build/API29schemas drift passed. Backend statement coverage **87.86%**, critical domain branch **87.67%**; пороги75/85 выполнены. Native real tests включают PostgreSQL loss/restart, queue expiry/24concurrent, stale writes, killed worker, encrypted restore, retention/revocation, CLI codes0/1/2/3, session/token expiry и direct demo oracle/reset.
+
+Browser проверяет broken→fixed→cancel→unavailable/repeated replay/reload/export, negative import/target/JSON/credential revoke/archive. Axe serious/critical0 в проверенных overview/report views на1440/768/360; это не полная accessibility сертификация.
+
+pip-audit OSV/npm audit0known vulnerabilities в проверенных package ecosystems; known-secret scan0violations. Генератор/parser isolated offline children; real TLS/SNI/DNS pin, raw caps/deadline проверены отдельными tests. Vendor native DLL vulnerability/legal redistribution review отдельно открыт.
+
+Windows clean-start и3installation isolation пройдены; update/compatible rollback report hash сохранён,RTO10.493s/lost runs0. Исходные archive hashes/даты в evidence, новый final source archive получает отдельный manifest. Linux host отсутствует; hosted CI не запускался. Benchmark~5.5s/20cases,p95~61.66ms,RSS~615MiB на12CPU/>20GB, **A-06 не подтверждён**. Финальный исход: GO для локальной синтетической демонстрации; NO-GO для внешнего production/full release.
+
+Открытые риски: native vendor CVE/лицензии — до поставки binary bundle; Linux/least-privilege/TLS/egress — до внешнего размещения; external backup/RPO — до реальных данных; owner own-code license и private reporting contact — до публикации. Сроки выражены deployment gates, календарные обещания не выдумываются. Ответственный за проверку при предоставленном доступе — Codex; решение о ресурсах/лицензии — владелец. Сейчас production settings отказывают в старте.
