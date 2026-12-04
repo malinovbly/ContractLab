@@ -1,5 +1,11 @@
 # DEVELOPMENT_LOG.md — фактический журнал работы Codex
 
+## LOG-012 — полное создание конфигурации через UI без seed
+
+4 декабря 2026, Asia/Yekaterinburg. Дополнение E11-T04/AC-01 после финальной сверки: основной release E2E использовал authenticated demo seed как fixture и не доказывал целиком valid import/configuration save через UI. Создан frontend/e2e/configuration.spec.ts: login→create project→два настоящих valid JSON imports→contract diff→две environment revisions с no-auth→declarative config form→preflight→save revision→launch→finding details→JSON download. Ни setup API calls, ни mocks в новом сценарии нет; read-only response metadata используется для выбора UUID созданных ревизий. Synthetic health candidate contract намеренно ожидает другое enum, фактический ответ вызывает regression при1/1executed.
+
+Targeted test: `python tools/dev.py test-e2e -- --grep 'configure through UI'` exit0,1passed8.0s (8.8s suite), отдельные native PG/API/worker/targets. npm format/check: exit0,tsc/ESLint/Prettier/Vitest5passed. Это расширение тестов, runtime source не менялся. Полный набор3browser tests будет выполнен из нового clean source archive; старый archive ca339cf с2browser tests сохранён как исторический, не подменён новым hash. Далее повторная упаковка/clean-start с новой test revision и final evidence-only commit.
+
 ## LOG-011 — проверенный source archive и материалы передачи
 
 4 декабря 2026, Asia/Yekaterinburg. E14-T01/T02/T03/T04 и artifact gates G-D03/G-Q06. Doc/source checkpoint `ca339cf792b052fb1a89412c219c1e34d2faf273` собран при clean working tree. Финальный source archive: 1444961 байт, SHA-256 `2804fff50ffa3aa100e357c131b846dc4b18baf63e75020e46e2e567bafbbe06`. Архив содержит исходники, built UI и license notices; не содержит PG/browser/venv/node_modules/private data.
