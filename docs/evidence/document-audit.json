@@ -1,0 +1,10 @@
+{
+  "markdown_files": 21,
+  "local_file_links_checked": 0,
+  "broken_local_links": [],
+  "missing_required_documents": [],
+  "requirements_and_acceptance_ids": 59,
+  "unmapped_ids": [],
+  "concept_sha256": "4f986642471d3ef736cb2e7658304e29f6f7e5fd860aaedb772b9a440ccde93c",
+  "scope": "Structural local-document audit; not proof of unverified Linux/production requirements"
+}

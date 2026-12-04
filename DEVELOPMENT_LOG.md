@@ -1,5 +1,15 @@
 # DEVELOPMENT_LOG.md — фактический журнал работы Codex
 
+## LOG-011 — проверенный source archive и материалы передачи
+
+4 декабря 2026, Asia/Yekaterinburg. E14-T01/T02/T03/T04 и artifact gates G-D03/G-Q06. Doc/source checkpoint `ca339cf792b052fb1a89412c219c1e34d2faf273` собран при clean working tree. Финальный source archive: 1444961 байт, SHA-256 `2804fff50ffa3aa100e357c131b846dc4b18baf63e75020e46e2e567bafbbe06`. Архив содержит исходники, built UI и license notices; не содержит PG/browser/venv/node_modules/private data.
+
+`python tools/clean_start.py`: exit0, 6 commands exit0, 205.7472 с, fresh source/venv/npm/native test DB, offline wheels/cache, build/check и два Playwright сценария passed (27.5s suite). Это Windows на заранее имеющихся runtimes, не пустая OS/Linux. Evidence docs/evidence/clean-start.json. Git tree hashes backend/frontend/demo/tools между tested core27ee0ba и sourceca339cf совпадают; поведение финального source соответствует regression98/5/2, повтор полного suite ради doc-only изменений не выполнялся.
+
+Структурная сверка work/audit_docs.py: 21Markdown, все14required documents присутствуют,59requirements/AC IDs сопоставлены, невалидных local file links нет (Markdown file links в исходных документах отсутствуют — не заявляется проверка всех bare-path упоминаний). Concept hash исходного ContractLab.md прежний. Визуально просмотрены реальные broken1440/fixed360 screenshots: тексты/действия читаемы, clipping/overflow не обнаружен. Browser assertions и axe отражены отдельно, визуальный просмотр не заменяет их.
+
+Материалы outputs/ContractLab: проверенный ZIP и manifest, итоговый отчёт, DEMO/CHANGELOG, synthetic screenshots/HTML и очищенные JUnit/coverage/browser/pipeline/performance/update summaries. Packaging проверяет SHA, отсутствие private/cache directories и actual-known secrets в распакованных entries/публичных artifacts. Итог упаковки записывается DELIVERY.json. Исходный архив не пересобирается после evidence-only commit, чтобы сохранить проверенный hash; текущая документация передачи отражает новый clean-start отдельно. Никакой внешней публикации/tag/push не было. Остаются10open/partial задач PLAN и внешние blockers; полный проект не объявлен завершённым.
+
 ## LOG-009 — parser/transport/queue hardening и native supply/release workflow
 
 4 декабря 2026, Asia/Yekaterinburg. Задачи E02-T03/T05–T07, E03-T04/T05, E07-T01/T02/T07, E09-T05/T06, E10, E12, E13, E14-T01. UI checkpoint: `30605f0`. Файлы: backend adapters/importer/generation/transport, application/runs/admin/configuration/operations, worker/routes/domain, новые integration/unit tests; tools bootstrap/pipeline/release/clean_start/check_isolation/update_rehearsal/test_fault/inventory; .github/workflows/ci.yml и docs/evidence.

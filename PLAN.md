@@ -1389,7 +1389,7 @@ JSON stdout/stderr с route/request/run/attempt IDs без secrets, rotation/siz
 
 - [x] **G-D01:** K1–K5 пройдены, clean-start задокументирован с честным описанием чистоты окружения.
 - [ ] **G-D02:** DEMO исполнен за отведённое время; синтетические fixtures/reset и broken/fixed переключение работают.
-- [ ] **G-D03:** live UI/CLI/test suite показывают действительные результаты; резервные artifacts имеют дату/SHA.
+- [x] **G-D03:** live UI/CLI/test suite показывают действительные результаты; резервные artifacts имеют дату/SHA.
 - [x] **G-D04:** CI workflow и локальный pipeline воспроизводимы; фактический hosted status отдельно указан.
 - [x] **G-D05:** есть Mermaid architecture/ER/sequence, test/security/perf summaries и Codex history.
 - [x] **G-D06:** ошибки/ограничения/вмешательства человека представлены честно, market hypotheses отделены от фактов.
@@ -1413,7 +1413,7 @@ JSON stdout/stderr с route/request/run/attempt IDs без secrets, rotation/siz
 - [x] **G-Q03:** продуктовая концепция ContractLab.md сохранена; изменены только разрешённые технические положения, diff/reason/hash зафиксированы; PLAN ID/status отражают факты.
 - [x] **G-Q04:** README/AGENTS/REQUIREMENTS/ARCHITECTURE/CHANGELOG/TESTING/SECURITY/ADR/DEVELOPMENT_LOG/DEMO содержат действующие сведения без лишнего дублирования.
 - [x] **G-Q05:** requirements→tasks→tests→evidence→commit прослеживаются; проваленные/пропущенные проверки видны, unknown не переименован в pass.
-- [ ] **G-Q06:** lint/typechecks/build и обязательные regression suites прошли на финальном commit; artifact versions/checksums известны.
+- [x] **G-Q06:** lint/typechecks/build и обязательные regression suites прошли на финальном commit; artifact versions/checksums известны.
 - [x] **G-Q07:** данные/секреты не попали в Git/log/export/evidence, есть проверенный retention и backup process.
 - [x] **G-Q08:** доля выполненных Codex задач и вмешательства человека посчитаны по фактическому журналу, без недоказанной экономии времени.
 
@@ -1461,4 +1461,4 @@ E02-T01/T02/T04 закрыты по реальным init/ACL/doctor, hash-locke
 
 Следующий доступный шаг: проверить архив текущего checkpoint из новой venv/DB и сохранить checksum. После этого работа по внешним gates зависит от предоставленного native окружения; Docker и неподтверждённое OS-переустройство не являются альтернативой.
 
-Локальные MVP gates G-M01–07 пройдены по pipeline/test evidence; это не закрытие E13 или NFR-10. G-D02 остаётся открытым: автоматическая репетиция действий прошла, устное выступление не измерялось. G-D03/G-Q06 закрываются после final artifact/commit verification; commercial gates со своими prerequisites остаются открытыми.
+Локальные MVP gates G-M01–07 пройдены по pipeline/test evidence; это не закрытие E13 или NFR-10. G-D02 остаётся открытым: автоматическая репетиция действий прошла, устное выступление не измерялось. G-D03/G-Q06 закрыты после final artifact/commit verification LOG-011; commercial gates со своими prerequisites остаются открытыми. Финальный source ca339cf прошёл clean-start6commands/205.75s; backend/frontend/demo/tools trees совпадают с regression-tested27ee0ba. Следующая обязательная работа требует внешних prerequisites из10open/partial task cards; архив и документы сохранены.

@@ -4,7 +4,7 @@
 
 Проверенная реализация: core `27ee0ba`, UI `30605f0`. Итоговый native pipeline: 14 шагов exit0, 98 backend / 5 component / 2 browser passed; statements 87,86%, domain branches 87,67%. Python/npm audits и known-secret scan — 0 findings. Большие artifacts находятся в work, очищенные summaries — docs/evidence. Три установки изолированы; restore и compatible update/rollback проверены, rollback RTO 10,493 с без потери runs.
 
-Созданы FINAL_REPORT, DEMO, CHANGELOG и docs/traceability; README/PLAN/AGENTS/ARCHITECTURE/TESTING/SECURITY/operations актуализированы. Финальный clean-start из архива повторяется после doc checkpoint. После него сохранить checksum/evidence и отдельный doc commit, скопировать очищенные deliverables в outputs текущего чата.
+Созданы FINAL_REPORT, DEMO, CHANGELOG и docs/traceability; README/PLAN/AGENTS/ARCHITECTURE/TESTING/SECURITY/operations актуализированы. Source commit `ca339cf792b052fb1a89412c219c1e34d2faf273` собран из чистого Git tree. Финальный clean-start: 6 commands exit0, 205,75 с, новая source/venv/npm/DB офлайн, оба browser tests прошли. ZIP SHA-256 `2804fff50ffa3aa100e357c131b846dc4b18baf63e75020e46e2e567bafbbe06`. Backend/frontend/demo/tools trees совпадают с tested core commit. Очищенные deliverables подготовлены в outputs/ContractLab текущего чата; checksum/commit manifest приложен. В work остаются scratch audits и большие test artifacts; пользовательские данные не удалялись.
 
 Внешние блокеры: Linux host отсутствует по ответу владельца. Docker Desktop использовать запрещено. Нет production account/TLS/egress/least-privilege DB, внешнего backup host и hosted runner. A-06 hardware и vendor-native CVE/redistribution review не подтверждены; own-code license и рынок не проверены. Production mode fail-closed.
 
