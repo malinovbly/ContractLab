@@ -1,5 +1,17 @@
 # DEVELOPMENT_LOG.md — фактический журнал работы Codex
 
+## LOG-008 — UI, повторный replay и отрицательные браузерные сценарии
+
+4 декабря 2026, Asia/Yekaterinburg. Задачи E04-T06, E05-T05, E06-T05, E07-T06, E08-T05, E09-T02, E11-T01–T05. Поручение: исходная полная разработка и «продолжай». Предыдущий core checkpoint фактически записан commit `c5d3e0fd35f309df52afcea40681b3ab621bc225`; исходный concept не менялся.
+
+Созданы frontend/src (React/TS/CSS), forms/router/API client, component tests, real-process Playwright tests, locks/configs. Все экраны подключены к API: проекты, контракты, среды/actors, сценарии, preflight, прогоны, отчёты/replay, settings/CI. Декларативные advanced fields сохранены вместо нового DSL. На 360/768/1440 нет горизонтального overflow; axe serious/critical=0 в проверенных overview/report views, не полная WCAG сертификация.
+
+Исправлено: useLoad связывает результат с URL; closed mobile drawer не перекрывает контент; replay key теперь обновляется при смене parent run, но сохраняется для повтора потерянного ответа на том же parent. Регрессия воспроизводится browser replay цепочкой broken→fixed→cancelled→unavailable. Gate unavailable=incomplete, cancelled=cancelled; предыдущий fixed pass не перерисовывается как результат нового run.
+
+Команды: npm run format/check/build — exit0; Vitest5passed; tsc/ESLint/Prettier passed. Реальный E2E полный сценарий с cancel/repeated replay —1passed22.3s. Negative E2E отдельно —1passed2.3s (3.1s suite), invalid OAS3.1/forbidden metadata URL/form preservation/write-only credential clearing/revoke/invalid JSON/archive. Первая negative попытка завершилась timeout на exact label: Playwright сравнивал полный текст wrapping label с options; исправлен role/name locator, бизнес-ответ API не подменялся. Ранее mode-reset failure отражён LOG-007. Retry=0, traces/videos/password screenshots выключены; все данные синтетические.
+
+Вне этого UI commit остаются текущие backend hardening, native release/CI helpers и docs evidence; они будут отдельным атомарным checkpoint. SHA текущего UI commit будет записан следующей записью. Пользователь не писал код/тесты. Пользователь отдельно сообщил, что Linux host/runner отсутствует, Docker Desktop доступен только ему. Docker не использовался, NFR-10 остаётся открытым; это не изменение требований на Windows-only.
+
 Назначение: связать поручения, изменения, решения, проверки и Git-историю так, чтобы можно было показать преподавателю реальный вклад Codex. Этот журнал не является заменой PLAN, требованиям, тестам или исходному коду.
 
 ## Правила ведения

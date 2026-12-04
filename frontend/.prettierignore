@@ -1,0 +1,5 @@
+src/generated/
+public/docs-assets/
+dist/
+node_modules/
+test-results/
