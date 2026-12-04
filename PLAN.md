@@ -1,6 +1,6 @@
 # ContractLab — рабочий план создания приложения
 
-Дата: **4 декабря 2026 года**. Версия плана: **1.5 — реализация без Docker**. Язык продукта и документации MVP: русский; идентификаторы кода и API — английские. Статус: **реализация начата; E00/E01 завершены в документальном scope (LOG-006); E02 выполняется. PostgreSQL 17.12 ZIP разрешён владельцем и проверен по SHA-256, binaries запускаются; DB/migrations/queue ещё не проверены.**.
+Дата: **4 декабря 2026 года**. Версия плана: **1.5 — реализация без Docker**. Язык продукта и документации MVP: русский; идентификаторы кода и API — английские. Статус: **локальный функциональный кандидат реализован; аудит продолжается (LOG-007). PostgreSQL/migrations/queue, broken/fixed/replay/CLI/export/UI и restore реально проверены. E02 закрыт частично; machine/clean-start и полная release traceability уточняются. Внешний production/Linux/hosted CI не подтверждены.**.
 
 Исходная идея: `ContractLab.md` в этом каталоге. Продуктовая концепция сохраняется; в ревизии 1.4 по поручению владельца изменены только связанные технические ограничения. Этот документ задаёт будущую последовательность работ, а не утверждает существование приложения, тестов или инфраструктуры.
 
@@ -899,10 +899,10 @@ flowchart LR
 
 **Цель:** доказать техническую совместимость до написания движка. **P0, 8 SP; зависимости: E01.**
 
-- [ ] **E02-T01:** проверить существующие runtime/paths/версии без контейнерных команд. Создать stdlib tools/dev.py doctor/init и installation config, .gitignore, project venv и directories; init не скачивает ПО, не требует DB для генерации synthetic secrets и не перезаписывает ключи. Выполнить план B-ENV-02: найти разрешённый native PostgreSQL/endpoint, иначе зафиксировать DB gate и продолжить независимые T02/T03/T05/T07.
-- [ ] **E02-T02:** при поручении на реализацию подготовить Python/Node зависимости только в venv/node_modules, exact/hash locks и package-lock; проверить wheels на имеющемся Python 3.14/Windows и целевой Linux. Зафиксировать OAS/Schemathesis/Hypothesis/Node/Vite/Playwright matrix; отсутствие совместимого пакета/сети → альтернативы и B-ENV-03, без системных установок.
+- [x] **E02-T01:** проверить существующие runtime/paths/версии без контейнерных команд. Создать stdlib tools/dev.py doctor/init и installation config, .gitignore, project venv и directories; init не скачивает ПО, не требует DB для генерации synthetic secrets и не перезаписывает ключи. Выполнить план B-ENV-02: найти разрешённый native PostgreSQL/endpoint, иначе зафиксировать DB gate и продолжить независимые T02/T03/T05/T07.
+- [x] **E02-T02:** при поручении на реализацию подготовить Python/Node зависимости только в venv/node_modules, exact/hash locks и package-lock; проверить wheels на имеющемся Python 3.14/Windows и целевой Linux. Зафиксировать OAS/Schemathesis/Hypothesis/Node/Vite/Playwright matrix; отсутствие совместимого пакета/сети → альтернативы и B-ENV-03, без системных установок.
 - [ ] **E02-T03:** выполнить bounded spike OAS validator + Schemathesis/Hypothesis: позитивный/негативный GET, manifest roundtrip, no generation network. Проверить transport на контролируемом test target: pinned peer при смене DNS, Host/SNI/TLS verify, redirect off, raw streaming/body cap, slow-drip с chunk чаще read timeout, прекращённый общим deadline. MockTransport не доказывает корректность соединения. Зафиксировать public APIs/версии и результаты; неподтверждённые origins не открывать до T-SSRF.
-- [ ] **E02-T04:** после доступа к PostgreSQL создать health/live/ready, DB connection и первую Alembic migration; UI shell и запрос ready. Singleton migration до API/worker, schema mismatch fail closed; JSON logs/request_id с canary-проверкой. Без DB эта задача и K1 не закрываются.
+- [x] **E02-T04:** после доступа к PostgreSQL создать health/live/ready, DB connection и первую Alembic migration; UI shell и запрос ready. Singleton migration до API/worker, schema mismatch fail closed; JSON logs/request_id с canary-проверкой. Без DB эта задача и K1 не закрываются.
 - [ ] **E02-T05:** завершить native dispatcher help/check/format/lint/typecheck/test-unit/migrate/up/down/probe и .env.example; проверить clean first-run, repeat init, ACL, process ownership/cleanup и secret-safe logs. Имеющимся Git проверить ignore, создать repo/commits только при известной identity; отсутствие identity не блокирует независимые проверки.
 - [ ] **E02-T06:** на реальных native процессах выполнить backend↔PostgreSQL и UI↔API smoke, отложенные render Mermaid/report-schema checks E01, миграции/stop-start persistence и два test installations рядом с demo. Записать команды/exit codes/версии; DB prerequisites обязательны, несовместимость исправить с ADR/PLAN и повтором проверки.
 - [ ] **E02-T07:** собрать начальный SBOM/license inventory/THIRD_PARTY по locks/wheels/npm/browser/native artifacts; выбрать project-local audit tools без новой системной установки. Непроверенное дерево не считать commercial-ready.
@@ -1436,3 +1436,8 @@ JSON stdout/stderr с route/request/run/attempt IDs без secrets, rotation/siz
 ### Checkpoint реализации 2026-12-04 (LOG-006)
 
 E00/E01: документы/контракты созданы, статическая сверка выполнена; machine schema/Mermaid checks E02-T06 открыты. User prompt текущего чата разрешает полную реализацию, проектные зависимости и локальные commits. Владелец отдельно разрешил PostgreSQL ZIP в проекте без службы/PATH. E02-T01/T02/T05 частичны; pipeline и runtime ещё не pass. Исходный ContractLab.md не изменён. Новое ПО за пределами проекта не устанавливалось.
+
+
+### Checkpoint реализации — LOG-007
+
+E02-T01/T02/T04 закрыты по реальным init/ACL/doctor, hash-locked Windows install + Linux runtime wheel download, PostgreSQL 17.12/migration/ready/schema/log checks. E02-T03/T05/T06/T07 остаются открыты: требуется полный scope transport spike, clean first-run/две test installations рядом с demo, итоговый inventory/closure. Поздние этапы имеют реализованные функции и suites, но не закрываются одним green happy path или вопреки stage dependencies. Подробный статус/остаток — PROGRESS.md и LOG-007. Согласованный объём 88 задач/FR не сокращён; исходный ContractLab.md не менялся.

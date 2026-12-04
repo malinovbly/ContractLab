@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "fixture": "order-owned-by-alice",
+  "owner": "alice",
+  "baseline": "b-100",
+  "candidate": "c-900",
+  "actors": {"alice": "owner", "bob": "other", "admin": "administrator"},
+  "expected_access": {"alice": 200, "bob": 403, "admin": 200}
+}

@@ -1,0 +1,15 @@
+{
+  "source": "Independent assertions from the deliberate demo defects; not computed with ContractLab diff",
+  "broken": {
+    "static_required_rules": ["D02", "D03", "D04", "D06"],
+    "candidate_access": {"actor": "bob", "expected": 403, "observed": 200},
+    "candidate_owner_status": {"expected": 200, "observed": 202},
+    "candidate_missing_property": "currency",
+    "candidate_type_property": "total",
+    "candidate_list_status": {"expected": 200, "observed": 422},
+    "gate": "regression"
+  },
+  "fixed": {"gate": "pass", "blocking_findings": 0},
+  "baseline_invalid": {"gate": "incomplete"},
+  "candidate_unavailable": {"gate": "incomplete"}
+}

@@ -24,9 +24,11 @@ reports/
 test-results/
 playwright-report/
 frontend/dist/
+frontend/public/docs-assets/
 backend/build/
 backend/dist/
 *.log
 *.pid
+*.tsbuildinfo
 *.zip
 !.github/

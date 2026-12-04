@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-04T16:08:50.575678+00:00",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.0",
+  "logical_cpus": 12,
+  "available_memory_at_end": 20100493312,
+  "workload_digest": "4ee86b24311e5a04dd4073e6b9829c5406e31867c15b68c09c112253a24d521f",
+  "logical_cases": 20,
+  "requests_per_run": 40,
+  "history_fixtures": 100,
+  "clients": 5,
+  "runs_seconds": [
+    5.756939,
+    5.57338,
+    5.485456
+  ],
+  "api_samples": 425,
+  "api_p95_ms": 61.66479999956209,
+  "runtime_peak_rss_bytes": 644550656,
+  "database_bytes": 9500339,
+  "checks": {
+    "wall_time_under_30s": true,
+    "api_p95_under_500ms": true,
+    "runtime_under_6GiB": true
+  },
+  "limits": "one active run; two parallel requests; per-origin delay >=200ms after prior response; generator tested separately"
+}
