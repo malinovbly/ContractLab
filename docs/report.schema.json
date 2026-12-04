@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contractlab.local/report/v1",
+  "title": "ContractLab report v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "mode",
+    "status",
+    "gate",
+    "coverage",
+    "findings"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "mode": {
+      "enum": [
+        "contract-only",
+        "release-check"
+      ]
+    },
+    "status": {
+      "enum": [
+        "queued",
+        "preparing",
+        "running",
+        "completed",
+        "cancelled",
+        "failed",
+        "interrupted"
+      ]
+    },
+    "gate": {
+      "enum": [
+        "pass",
+        "regression",
+        "incomplete",
+        "cancelled"
+      ]
+    },
+    "coverage": {
+      "type": "object",
+      "required": [
+        "selected",
+        "executed",
+        "skipped",
+        "errors"
+      ],
+      "properties": {
+        "selected": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "executed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "skipped": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "errors": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "category",
+          "rule_id",
+          "operation",
+          "pointer",
+          "severity",
+          "message"
+        ],
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "rule_id": {
+            "type": "string"
+          },
+          "operation": {
+            "type": "string"
+          },
+          "pointer": {
+            "type": "string"
+          },
+          "severity": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

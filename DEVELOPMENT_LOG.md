@@ -332,3 +332,20 @@ Hashes финальных документов (журнал в себя не х
 **Остаточные риски:** native PostgreSQL, Python 3.14 wheels/full dependency matrix, package fetch, browser launch, Windows resource/ACL controls, Linux runtime и production egress/HTTPS не доказаны. Нет app-tests/build/migrations/CI/security scans/performance/restore. Полная rubric курса и спрос отсутствуют; commercial готовность не заявлена.
 
 **Готовность:** документация подготовлена для начала независимых E00/E01 и последующей реализации после отдельного поручения. Полный app skeleton K1 и DB-dependent gates пока условны из-за B-ENV-02. Следующий шаг E00-T02/.gitignore, затем требования/E01/E02; Codex сам выполняет всю техническую работу в разрешённом scope. В этой задаче реализация не начата, implementation статусы не закрывались.
+
+
+### LOG-006 — начало реализации, E00/E01 и проектное окружение
+
+Дата: 4 декабря 2026, Asia/Yekaterinburg. Поручение: полная разработка ContractLab по существующим документам, текст в текущем чате; URL сообщения недоступен. Baseline commit `8cece70` сохраняет четыре исходных документа без правок. Git identity уже настроена (не выдумывалась); публикация не выполнялась.
+
+E00-T02/03/04/05: сохранён AGENTS; создан .gitignore; REQUIREMENTS перенесены из PLAN §2–3 с теми же ID/критериями/M/F; README показывает фактическую неготовность и ссылается на assumptions/risks. E01-T01/02/03/04/05/06: ADR-001–003 с AUD-25–30, ARCHITECTURE (компоненты/ER/sequence/state/queue/API/secrets), supported-openapi/D01–D08, DTO/report schema, статический HTML wireframe с broken/incomplete/empty/mobile и keyboard DOM order, SECURITY threat model/test IDs. Источники — существующий PLAN; архитектура не переизобреталась.
+
+Проверки: `python work/check_contracts.py` exit 0: требования и критерии перенесены, fences/UTF-8/JSON корректны; результат work/contracts-check.json. `git check-ignore .venv/probe frontend/node_modules/probe .local/secret work/temp reports/results.xml .env` exit 0: все private paths игнорируются. Это document checks, не app-tests. Walkthrough AC-01–06 сверён с архитектурой и wireframe; browser/машинный Mermaid render и JSON Schema validation отложены в E02-T06, которая открыта.
+
+E02 подготовка (не закрыта): Python 3.14.0, Node 24.16.0/npm 11.13.0, Git 2.52.0 доступны. `python -m venv .venv` и pip-tools bootstrap exit 0; resolver/hash locks выполняются. npm первая попытка exit 1: TypeScript 7.0.2 не входит в peer range typescript-eslint. Выбран существующий 5.9.3, plugin-react исключён как ненужный для Vite JSX; повторная установка ещё выполняется. Никаких --force/legacy-peer-deps. Реальные app checks ещё не запускались.
+
+Человек: предоставил постановку и отдельно ответил «Разрешаю проектные PostgreSQL ZIP-бинарники». Codex получил network permission, скачал официальный EDB архив PostgreSQL 17.12-3 Windows x64 по ссылке с postgresql.org/download/windows → EDB. SHA-256 `6ae2465747d38647b156ad2465b16a3e463e88e4b22bd8e154333144c7b04ef4` совпал с vendor .sha256, размер 386250119 байт. `python tools/dev.py pg-extract` и `postgres --version` exit 0: 17.12. Archive/binaries только .local, без службы/PATH/системных изменений. Собственные DB cluster/миграции пока не подтверждены; B-ENV-02 не объявлен полностью снятым.
+
+`tools/dev.py init --installation contractlab-demo` exit 0: отдельные порты, private ACL через icacls (exit 0), synthetic secret files; значения не выводились. `doctor` exit 0 — показывает executable paths и наличие binaries, не runtime readiness. Созданы domain/transport/models как незавершённая независимая подготовка E04–E08; это не закрывает stage dependencies. Полная compatibility/license матрица ещё не подтверждена.
+
+Файлы: перечисленные docs, .gitignore, requirements inputs/pyproject, tools/dev.py, backend/src domain/adapters/settings, frontend/package.json. App code не включается в документальный commit. Следующий шаг: дождаться resolver/install, выполнить миграции и transport/generation spikes, исправить проверки. Commit E00/E01: ожидается. Нет app-tests/build/DB/e2e/security/perf/restore pass; внешние CI/Linux/deploy gates открыты.
