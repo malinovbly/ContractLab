@@ -1,0 +1,34 @@
+# Allowlist: private state, Windows environments and test artifacts never enter context.
+**
+!Dockerfile
+!backend/
+!backend/src/
+!backend/src/**
+!backend/migrations/
+!backend/migrations/**
+!backend/alembic.ini
+!backend/requirements.lock
+!frontend/
+!frontend/src/
+!frontend/src/**
+!frontend/package.json
+!frontend/package-lock.json
+!frontend/tsconfig.json
+!frontend/vite.config.ts
+!frontend/index.html
+!tools/
+!tools/frontend-assets.mjs
+!demo/
+!demo/api/
+!demo/api/**
+!demo/specs/
+!demo/specs/**
+!demo/fixtures/
+!demo/fixtures/**
+!demo/expected-findings.json
+!deploy/
+!deploy/docker/
+!deploy/docker/runtime.py
+# Parent allow-rules must not reinclude interpreter caches.
+**/__pycache__/
+**/*.pyc

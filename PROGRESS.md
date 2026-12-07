@@ -1,5 +1,7 @@
 # ContractLab — checkpoint 4 декабря 2026
 
+Дополнение7декабря: по просьбе владельца подготовлен optional Docker demo для его самостоятельного запуска (Dockerfile/compose.yaml, docs/docker-demo.md, ADR-004). Codex Docker commands не выполнял.3новых init/config tests и static checks passed; контейнеры не собирались/не запускались. Старая поставка4декабря не пересобиралась и не выдаётся за Docker-совместимый проверенный release. Подробности D-20261207-01/LOG-015. Native sources не менялись, production/Linux gates открыты.
+
 Рабочий Windows demo/test candidate. Закрыто 78 из 88 задач PLAN; десять открытых/частичных задач перечислены в checkpoint LOG-010. Все 22 FR реализованы и проверены в локальном scope. Полный проект не объявлен завершённым. ContractLab.md не менялся.
 
 Проверенная реализация: core `27ee0ba`, UI `30605f0`. Итоговый native pipeline: 14 шагов exit0, 98 backend / 5 component / 3 browser passed; statements 87,86%, domain branches 87,67%. Python/npm audits и known-secret scan — 0 findings. Большие artifacts находятся в work, очищенные summaries — docs/evidence. Три установки изолированы; restore и compatible update/rollback проверены, rollback RTO 10,493 с без потери runs.

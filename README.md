@@ -6,6 +6,8 @@ Self-hosted web-инструмент проверки релизов API. Сра
 
 ## Быстрый запуск в подготовленном проекте
 
+По запросу владельца добавлен отдельный **Docker demo для самостоятельного запуска**: `docker compose up --build -d`, затем http://127.0.0.1:8000. Пароль/остановка/подробности — docs/docker-demo.md. Codex контейнеры не собирал и не запускал; ниже остаётся проверенный native путь.
+
 ```powershell
 python tools/dev.py doctor
 python tools/dev.py init --mode demo --installation contractlab-demo

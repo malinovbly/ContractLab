@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-07",
+  "services": 7,
+  "yaml_and_references": "passed",
+  "dependency_cycles": 0,
+  "host_publication": "127.0.0.1:8000 only",
+  "required_copy_paths_present": true,
+  "initialization_tests_passed": 3,
+  "docker_commands_executed": false,
+  "container_build": "not_run",
+  "container_runtime": "not_run",
+  "official_json_schema": "not_validated: shell DNS unavailable"
+}

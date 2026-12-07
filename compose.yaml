@@ -1,0 +1,119 @@
+name: contractlab-docker-demo
+
+x-app: &app
+  image: contractlab-demo:local
+  build:
+    context: .
+    dockerfile: Dockerfile
+  platform: linux/amd64
+  user: "999:999"
+  init: true
+  volumes:
+    - application_data:/app/.local
+  security_opt:
+    - no-new-privileges:true
+  cap_drop:
+    - ALL
+  pids_limit: 256
+  mem_limit: 2g
+  stop_grace_period: 25s
+
+services:
+  initialize:
+    <<: *app
+    command: ["python", "deploy/docker/runtime.py", "initialize"]
+    restart: "no"
+
+  db:
+    image: postgres:17-bookworm
+    platform: linux/amd64
+    environment:
+      POSTGRES_USER: contractlab
+      POSTGRES_DB: postgres
+      POSTGRES_PASSWORD_FILE: /app/.local/contractlab-container/db-password
+    depends_on:
+      initialize:
+        condition: service_completed_successfully
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - application_data:/app/.local:ro
+    # API joins this network namespace; only its UI/API port is published.
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "contractlab", "-d", "postgres"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+      start_period: 10s
+    mem_limit: 512m
+    restart: unless-stopped
+    stop_grace_period: 25s
+
+  migrate:
+    <<: *app
+    network_mode: service:db
+    depends_on:
+      db:
+        condition: service_healthy
+    command: ["python", "deploy/docker/runtime.py", "migrate"]
+    restart: "no"
+
+  api:
+    <<: *app
+    network_mode: service:db
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/ready', timeout=2).close()"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+      start_period: 10s
+    restart: unless-stopped
+
+  baseline:
+    <<: *app
+    network_mode: service:db
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    command: ["python", "-m", "contractlab.application.server", "baseline"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=2).close()"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  candidate:
+    <<: *app
+    network_mode: service:db
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    command: ["python", "-m", "contractlab.application.server", "candidate"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8002/health', timeout=2).close()"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  worker:
+    <<: *app
+    network_mode: service:db
+    depends_on:
+      api:
+        condition: service_healthy
+      baseline:
+        condition: service_healthy
+      candidate:
+        condition: service_healthy
+    command: ["python", "-m", "contractlab.worker"]
+    restart: unless-stopped
+
+volumes:
+  application_data:
+  postgres_data:
