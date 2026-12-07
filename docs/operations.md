@@ -4,6 +4,8 @@
 
 ## Запуск и остановка
 
+Требования: уже доступные Python 3.14, Node 24/npm и PostgreSQL 17 binaries. В текущем проекте PostgreSQL находится в `.local/postgresql/pgsql/bin`; другой путь задаётся через `CONTRACTLAB_PG_BIN`. Перед первым запуском `python tools/bootstrap.py` устанавливает зависимости только в проектные `.venv` и `frontend/node_modules`, сохраняя locks. Системные runtimes автоматически не устанавливаются.
+
 ```powershell
 python tools/dev.py doctor
 python tools/dev.py init --mode demo --installation contractlab-demo
