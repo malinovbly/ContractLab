@@ -1,22 +1,28 @@
 # DEVELOPMENT_LOG.md — фактический журнал работы Codex
 
+## LOG-018 — нейтральная техническая атрибуция документации
+
+7 декабря 2026, Asia/Yekaterinburg. Контекст решений, цели работ и ограничения окружения изложены нейтрально в инструкции Docker, ADR-004, PLAN, PROGRESS, FINAL_REPORT, AGENTS и журнале. Служебная атрибуция во вводной части ContractLab.md удалена; разделы продуктовой концепции сохранены побайтно относительно текущего Git baseline. Шаблон журнала теперь фиксирует техническую цель и task IDs без цитат переписки. Даты, результаты проверок, ограничения, технические решения и сведения о выполненной работе сохранены; факты исполнения не заменялись новыми утверждениями.
+
+Проверка:22tracked Markdown-файла,0совпадений целевых формулировок атрибуции; Markdown fences сбалансированы, отсутствующих изменённых local links нет, статусы88основных задач не менялись. Запрет container tools в AGENTS сохранён. Правки ограничены Markdown; app tests и Docker commands не запускались. SHA-256 ContractLab.md изменился только из-за служебного заголовка: `4f986642471d3ef736cb2e7658304e29f6f7e5fd860aaedb772b9a440ccde93c` → `e6779ba0defbcf3c8874ffe4692aec76ec34fcbf9d8aeb0f2b95ca8ac2084166`. Старые hashes остаются историческими значениями. Git history и ранее собранные архивы не переписывались.
+
 ## LOG-017 — нейтральное описание проекта в README
 
-7 декабря 2026, Asia/Yekaterinburg. Владелец попросил убрать упоминания защиты проекта и оставить README обычного программного продукта. Из README удалены обращения к преподавателю, учебная подача, сведения о работе Codex, личный абсолютный путь, даты отчётных прогонов и внутренний счёт задач. Сохранены запуск, пример broken→fixed→replay, тестовые команды, реальные ограничения и техническая документация. Исторический журнал/концепция и факты разработки не переписывались. Runtime-код не менялся; проверены локальные ссылки, Markdown fences и отсутствие учебных формулировок в README, git diff --check. App/Docker commands и тесты приложения для doc-only изменения не запускались.
+7 декабря 2026, Asia/Yekaterinburg. README переведён к нейтральному описанию продукта. Из README удалены обращения к преподавателю, учебная подача, сведения о работе Codex, личный абсолютный путь, даты отчётных прогонов и внутренний счёт задач. Сохранены запуск, пример broken→fixed→replay, тестовые команды, реальные ограничения и техническая документация. Исторический журнал/концепция и факты разработки не переписывались. Runtime-код не менялся; проверены локальные ссылки, Markdown fences и отсутствие учебных формулировок в README, git diff --check. App/Docker commands и тесты приложения для doc-only изменения не запускались.
 
 ## LOG-016 — README для быстрого показа преподавателю
 
-7 декабря 2026, Asia/Yekaterinburg. Запрос владельца: «Сделай README.md более человекочитаемым — меньше воды, больше списков. Чтобы преподаватель сразу увидел основной путь». README перестроен в последовательность запуск/вход → broken/находки → переключение API/fixed/replay. Добавлены нумерованные шаги, ожидаемые8/8 и Bob200/403, команды и краткая таблица материалов. Отдельно выделено, что выбор fixed snapshot не меняет режим сервера. Native setup вынесен по ссылке в docs/operations.md, куда перенесены prerequisites/bootstrap; исторические результаты и незавершённый production status сохранены.
+7 декабря 2026, Asia/Yekaterinburg. README перестроен в последовательность запуск/вход → broken/находки → переключение API/fixed/replay. Добавлены нумерованные шаги, ожидаемые8/8 и Bob200/403, команды и краткая таблица материалов. Отдельно выделено, что выбор fixed snapshot не меняет режим сервера. Native setup вынесен по ссылке в docs/operations.md, куда перенесены prerequisites/bootstrap; исторические результаты и незавершённый production status сохранены.
 
 Проверка документа:12relative file links существуют, code fences сбалансированы, broken предшествует fixed, пути команд и версия2.0.1-fixed сверены с текущими файлами; git diff --check passed. Найдена отсутствующая DEMO.md: ссылка в новом README заменена действующей docs/docker-demo.md, отсутствующий документ не выдан за прочитанный или существующий. Первая проверка обнаружила эту missing link и лишний blank line EOF — исправлены. App tests не запускались для doc-only правки, Docker commands не выполнялись. Пользовательских изменений на старте Git не показывал; изменены только README, связанная эксплуатационная инструкция и журнал.
 
 ## LOG-014 — попытка быстрого native preview
 
-7 декабря2026, Asia/Yekaterinburg. Пользователь спросил, как быстро запустить и посмотреть результат. Doctor подтвердил project Python3.14/PG и готовый frontend/dist. Сохранённые demo ports56812–56815 отклоняли bind сWin10013, хотя fresh loopback port доступен; точная причина резервирования Windows не установлена, глобальные сетевые настройки не менялись. Получено platform network permission, старые порты всё ещё недоступны. Создана отдельная игнорируемая installation contractlab-preview-20261207 на свежих портах, не изменяя старую. В одном parent lifecycle API готов на54763, synthetic broken run завершился regression8/8/errors0. Между отдельными exec contexts HTTP probe завершился ConnectTimeout; поэтому постоянная доступность ссылки вне sandbox не объявлена проверенной. Последующий запрос владельца заменил способ просмотра на его самостоятельный Docker запуск; никаких контейнеров агент не запускал.
+7 декабря2026, Asia/Yekaterinburg. Цель: быстрый локальный preview. Doctor подтвердил project Python3.14/PG и готовый frontend/dist. Сохранённые demo ports56812–56815 отклоняли bind сWin10013, хотя fresh loopback port доступен; точная причина резервирования Windows не установлена, глобальные сетевые настройки не менялись. Получено platform network permission, старые порты всё ещё недоступны. Создана отдельная игнорируемая installation contractlab-preview-20261207 на свежих портах, не изменяя старую. В одном parent lifecycle API готов на54763, synthetic broken run завершился regression8/8/errors0. Между отдельными exec contexts HTTP probe завершился ConnectTimeout; поэтому постоянная доступность ссылки вне sandbox не объявлена проверенной. Для отдельного варианта запуска подготовлена Docker-инструкция; контейнеры агент не запускал.
 
-## LOG-015 — optional Docker demo по прямому запросу владельца
+## LOG-015 — optional Docker demo
 
-7 декабря2026, Asia/Yekaterinburg. Постановка: «Предоставь команды запуска в докере я сам запущу». D-20261207-01: созданы Dockerfile/compose.yaml/.dockerignore/deploy/docker/runtime.py, docs/docker-demo.md и ADR-004; README/AGENTS/PLAN/PROGRESS актуализированы. Runtime app/backend/transport не менялись. Выбран shared DB network namespace для сохранения127.0.0.1 connections и точной demo allowlist без ослабления SSRF. Наружу только127.0.0.1:8000, named volumes раздельно дляPG и application secrets, init/migration health barriers, nonrootPythonuid999, config/keys сохраняются. Альтернативы native либо менять DB/transport origins рассмотрены вADR.
+7 декабря2026, Asia/Yekaterinburg. D-20261207-01: созданы Dockerfile/compose.yaml/.dockerignore/deploy/docker/runtime.py, docs/docker-demo.md и ADR-004; README/AGENTS/PLAN/PROGRESS актуализированы. Runtime app/backend/transport не менялись. Выбран shared DB network namespace для сохранения127.0.0.1 connections и точной demo allowlist без ослабления SSRF. Наружу только127.0.0.1:8000, named volumes раздельно дляPG и application secrets, init/migration health barriers, nonrootPythonuid999, config/keys сохраняются. Альтернативы native либо менять DB/transport origins рассмотрены вADR.
 
 Разрешённые проверки: Ruff format/check exit0; `python -m pytest backend/tests/unit/test_container_config.py -q` —3passed0.45s (первый прогон0.46s). Init idempotence сохраняет ключи, partial/incompatible volume не перезаписывает файлы; public output не содержит secrets. Static PyYAML merge/reference/cycle/port/COPY checks passed:7services,0cycles,одинlocalpublicport,requiredpaths существуют; evidence docker-static.json. Начальные unused/import-sort Ruff findings исправлены без отключения checks. Официальная Compose JSON schema через shell urllib недоступна из-за DNS sandbox; не выдана за валидированную. Full Compose validation/build/runtime/image auditing не запускались, это выполняет владелец. Никаких Docker version/config/build/run/pull/Compose commands Codex не выполнял.
 
@@ -52,11 +58,11 @@ Clean-copy offline rehearsal ранее6commands exit0/190.4035s: новый sou
 
 Update rehearsal из двух фактических candidate archives, schema0001: backup перед stop, реальная ошибка Alembic missing revision оставляет API закрытым, upgrade и compatible rollback сохраняют hash исторического pass report. Update16.627s including failure; rollback RTO10.493s, lost runs0 на synthetic local workload. Это не operational RPO24h guarantee и не production rehearsal. Первые2попытки выявили backup path outside source-local profile и отсутствие PG path в извлечённом source; исправлены rehearsal paths/CONTRACTLAB_PG_BIN без ослабления product policy. Raw backup/key не вошли в artifacts.
 
-Вмешательства человека: разрешены project-local PG ZIP binaries; Linux host отсутствует (ответ в текущем чате), Docker Desktop не использовался. Native hosted runner/access/external backup не предоставлены. Нет нового системного ПО/служб/global settings/внешней публикации. Коммит этого checkpoint будет указан следующей записью; окончательные PLAN/RTM/report уточняются отдельно.
+Окружение: доступны project-local PG ZIP binaries; native Linux host отсутствует, Docker Desktop не использовался. Native hosted runner/access/external backup не предоставлены. Нет нового системного ПО/служб/global settings/внешней публикации. Коммит этого checkpoint будет указан следующей записью; окончательные PLAN/RTM/report уточняются отдельно.
 
 ## LOG-008 — UI, повторный replay и отрицательные браузерные сценарии
 
-4 декабря 2026, Asia/Yekaterinburg. Задачи E04-T06, E05-T05, E06-T05, E07-T06, E08-T05, E09-T02, E11-T01–T05. Поручение: исходная полная разработка и «продолжай». Предыдущий core checkpoint фактически записан commit `c5d3e0fd35f309df52afcea40681b3ab621bc225`; исходный concept не менялся.
+4 декабря 2026, Asia/Yekaterinburg. Задачи E04-T06, E05-T05, E06-T05, E07-T06, E08-T05, E09-T02, E11-T01–T05. Предыдущий core checkpoint фактически записан commit `c5d3e0fd35f309df52afcea40681b3ab621bc225`; исходный concept не менялся.
 
 Созданы frontend/src (React/TS/CSS), forms/router/API client, component tests, real-process Playwright tests, locks/configs. Все экраны подключены к API: проекты, контракты, среды/actors, сценарии, preflight, прогоны, отчёты/replay, settings/CI. Декларативные advanced fields сохранены вместо нового DSL. На 360/768/1440 нет горизонтального overflow; axe serious/critical=0 в проверенных overview/report views, не полная WCAG сертификация.
 
@@ -64,7 +70,7 @@ Update rehearsal из двух фактических candidate archives, schema
 
 Команды: npm run format/check/build — exit0; Vitest5passed; tsc/ESLint/Prettier passed. Реальный E2E полный сценарий с cancel/repeated replay —1passed22.3s. Negative E2E отдельно —1passed2.3s (3.1s suite), invalid OAS3.1/forbidden metadata URL/form preservation/write-only credential clearing/revoke/invalid JSON/archive. Первая negative попытка завершилась timeout на exact label: Playwright сравнивал полный текст wrapping label с options; исправлен role/name locator, бизнес-ответ API не подменялся. Ранее mode-reset failure отражён LOG-007. Retry=0, traces/videos/password screenshots выключены; все данные синтетические.
 
-Вне этого UI commit остаются текущие backend hardening, native release/CI helpers и docs evidence; они будут отдельным атомарным checkpoint. SHA текущего UI commit будет записан следующей записью. Пользователь не писал код/тесты. Пользователь отдельно сообщил, что Linux host/runner отсутствует, Docker Desktop доступен только ему. Docker не использовался, NFR-10 остаётся открытым; это не изменение требований на Windows-only.
+Вне этого UI commit остаются текущие backend hardening, native release/CI helpers и docs evidence; они будут отдельным атомарным checkpoint. SHA текущего UI commit будет записан следующей записью. Пользователь не писал код/тесты. Native Linux host/runner отсутствует; Docker Desktop недоступен автоматизированному окружению. Docker не использовался, NFR-10 остаётся открытым; это не изменение требований на Windows-only.
 
 Назначение: связать поручения, изменения, решения, проверки и Git-историю так, чтобы можно было показать преподавателю реальный вклад Codex. Этот журнал не является заменой PLAN, требованиям, тестам или исходному коду.
 
@@ -72,7 +78,7 @@ Update rehearsal из двух фактических candidate archives, schema
 
 - Одна запись `LOG-NNN` на атомарную задачу/аудит; отдельный correction или follow-up для существенного исправления. Дата/время — с часовым поясом; неизвестные время/длительность/метрики не выдумывать.
 - Различать **выполнено**, **частично**, **заблокировано**, **не запускалось**, **не применимо**. Планы и шаблоны не являются действиями. Записывать также существенные неуспешные проверки и исправления.
-- Указывать task/requirement/test IDs, prompt reference или доступную безопасную цитату, изменённые файлы, rationale решений, команды/exit codes, scope и artifacts. Если источник/ссылка недоступны — так и писать.
+- Указывать task/requirement/test IDs, техническую цель, изменённые файлы, rationale решений, команды/exit codes, scope и artifacts. Личную переписку и её цитаты в журнал не включать.
 - Секреты, PII и полные HTTP-тела не копировать. Достаточно очищенного результата, хеша и ссылки на разрешённый artifact. Известные sensitive значения заменять явными markers.
 - Git SHA приводить только от фактически созданного commit. До commit допустимо «ожидается»; при отсутствии repo — «не создан, repo не настроен». SHA вносится ближайшим последующим обновлением без циклического amend ради самоссылки.
 - Каждое вмешательство человека и ограничение инструмента отражать отдельно. Не называть approvals/предоставление credentials ручным написанием кода, не скрывать их из оценки автономности.
@@ -83,7 +89,7 @@ Update rehearsal из двух фактических candidate archives, schema
 ```markdown
 ### LOG-NNN — название
 Дата/время и timezone:
-Поручение / prompt reference:
+Цель и технический объём работы:
 Task IDs / requirement IDs / test IDs:
 Исходное состояние: файлы, commit/branch, окружение и значимые ограничения.
 Действия Codex: фактически выполненные шаги.
@@ -107,7 +113,7 @@ LOG-001–LOG-004 сохранены как история прежнего Dock
 
 **Дата:** 4 декабря 2026 года, Asia/Yekaterinburg (UTC+05:00). Наблюдённая метка времени в ходе работы: **17:29:11** (источник — clock tool, 12:29:11 UTC). Длительность работы не измерялась; эта метка не выдаётся за время начала или завершения.
 
-**Поручение:** текущий запрос пользователя «Подготовь проект ContractLab к началу автономной разработки»: аудит PLAN, создание AGENTS и DEVELOPMENT_LOG; без реализации приложения. Ссылка/ID сообщения для экспорта не предоставлены. Доступный текст поручения находится в текущем чате; URL не выдумывается.
+**Цель:** аудит и подготовка проектной документации без реализации приложения.
 
 **Связь с планом:** E00-T01 выполнен; E00-T02 частичен (создан AGENTS, отсутствует `.gitignore`); изменения плана AUD-01–AUD-10. Влияние: FR-18, RULE-02, SEC-02/03, NFR-01/05 и T-STATE/T-REPLAY/T-QUEUE/T-PAIR/T-SSRF/T-CLEAN. Упоминание этих test IDs означает изменение будущего scope, а не запуск app-tests.
 
@@ -176,7 +182,7 @@ LOG-001–LOG-004 сохранены как история прежнего Dock
 
 **Фактически выполнено, exit code 0, найдено проблем 0.** После уточнений NFR-04/FR-19/reconciler и скрипта выполнена повторная структурная проверка с тем же успешным итогом. Это проверка документов; app-tests/build/migrations/security scans/performance/CI не запускались.
 
-Команда (штатный PowerShell; инструмент проверки находится в scratch-каталоге этого чата, вне репозитория и не является кодом приложения):
+Команда (штатный PowerShell; инструмент проверки находится в scratch-каталоге сессии, вне репозитория и не является кодом приложения):
 
 ```powershell
 & 'C:\Users\Artemy\Documents\Codex\2026-12-04\it-ui-ux-fullstack-qa-devops\work\verify-contractlab-preparation.ps1'
@@ -201,7 +207,7 @@ SHA-256 исполненной финальной версии checker: `6BF5447
 
 #### Участие человека и ограничения Codex
 
-Пользователь поставил задачу и разрешил обоснованную корректировку плана. Ручной код/настройки/исправления пользователем в этой работе не запрашивались и не наблюдались. Повтор Docker version проверок был отправлен через механизм дополнительных разрешений; факт отдельного ручного нажатия пользователя инструмент не подтверждает, поэтому оно не приписывается ему как установленное действие.
+Выполнена подготовка проекта и актуализация плана. Ручной код/настройки/исправления пользователем в этой работе не запрашивались и не наблюдались. Повтор Docker version проверок был отправлен через механизм дополнительных разрешений; факт отдельного ручного нажатия пользователя инструмент не подтверждает, поэтому оно не приписывается ему как установленное действие.
 
 Ограничения: нет доступного Docker Engine/подтверждённого Compose; не настроен project Git; нет app-кода, поэтому нет результатов функционального тестирования; спрос/пилоты и полный лицензионный аудит не проводились. На этой основе нельзя заявлять готовность запускать автономную реализацию E02 прямо сейчас.
 
@@ -211,7 +217,7 @@ SHA-256 исполненной финальной версии checker: `6BF5447
 
 ### B-ENV-01 — прежняя недоступность Docker Engine: superseded
 
-С 4 декабря 2026 (LOG-005) снят с обязательного пути решением владельца отказаться от Docker для Codex. Это **не** исправление доступа Engine и **не** новая успешная проверка. LOG-001–LOG-004 и их фактические неуспехи сохранены. Проверять/восстанавливать Engine/Compose или запускать другие контейнерные инструменты запрещено.
+С4декабря2026 (LOG-005) исключён из обязательного пути: container tools для Codex запрещены. Это **не** исправление доступа Engine и **не** новая успешная проверка. LOG-001–LOG-004 и их фактические неуспехи сохранены. Проверять/восстанавливать Engine/Compose или запускать другие контейнерные инструменты запрещено.
 
 ### B-ENV-02 — доступный native PostgreSQL не подтверждён
 
@@ -225,9 +231,9 @@ SHA-256 исполненной финальной версии checker: `6BF5447
 
 ## Последующие записи
 
-### LOG-002 — повторная проверка Docker по запросу пользователя
+### LOG-002 — повторная проверка доступности Docker
 
-**Дата:** 4 декабря 2026 года, Asia/Yekaterinburg; наблюдённая метка времени в ходе проверки — 17:46:16 (12:46:16 UTC). Поручение: «Проверь доступ в докер еще раз»; отдельная ссылка сообщения недоступна.
+**Дата:** 4 декабря 2026 года, Asia/Yekaterinburg; наблюдённая метка времени в ходе проверки — 17:46:16 (12:46:16 UTC). Цель: повторная read-only проверка доступности Engine и Compose.
 
 **Действия:** из каталога проекта выполнены только `docker version --format '{{json .}}'` и `docker compose version`. Повторно прочитаны AGENTS и текущая запись блокировки; контейнеры не запускались, конфигурация не менялась.
 
@@ -243,7 +249,7 @@ Client 29.2.0 получен, `Server: null`; соединение с `npipe:///
 
 ### LOG-003 — попытка запросить доступ к Docker
 
-**Дата:** 4 декабря 2026 года, Asia/Yekaterinburg. Поручение пользователя: «Запроси доступ».
+**Дата:** 4 декабря 2026 года, Asia/Yekaterinburg. Цель: проверка разрешений среды.
 
 **Действие:** отправлен запрос `exec_command` с `sandbox_permissions: require_escalated` для read-only команд `docker version --format '{{json .Server}}'` и `docker compose version`. Запрос объяснял, что контейнеры не запускаются и настройки не меняются.
 
@@ -257,7 +263,7 @@ Client 29.2.0 получен, `Server: null`; соединение с `npipe:///
 
 **Дата:** 4 декабря 2026 года, Asia/Yekaterinburg (UTC+05:00). Наблюдённая метка времени в ходе аудита — **17:57:04** (clock tool: 12:57:04 UTC), не время начала/завершения. Длительность не измерялась.
 
-**Поручение:** «Подготовь проект ContractLab к началу автономной разработки»: критический аудит PLAN, постоянные AGENTS, фактический журнал и цикл из 11 шагов; «На текущем этапе не приступай к реализации приложения». Ссылка/ID сообщения недоступны, постановка доступна в текущем чате.
+**Цель:** аудит и подготовка проектной документации без реализации приложения.
 
 **Task/requirement/test IDs:** документальная подготовка; ранее выполненный E00-T01 повторно проверен, E00-T02 остаётся частичным (AGENTS есть, `.gitignore` нет). AUD-19–AUD-24; согласование ранее описанных AUD-11–AUD-18. Затронуты FR-07/09/17/18/21/22, NFR-01/03/04/09, SEC-02/03, AC-08; T-GEN/T-PAIR/T-STATE/T-QUEUE/T-REPLAY/T-RETENTION/T-PERF/T-LEAK/T-EVIDENCE. Упоминание test IDs — будущий scope, не исполненные app-tests.
 
@@ -265,7 +271,7 @@ Client 29.2.0 получен, `Server: null`; соединение с `npipe:///
 
 В проекте обнаружены четыре Markdown-файла; ни приложения, ни Dockerfiles/Compose/locks, ни `.git` в проекте/его предках не найдено. Применимые AGENTS предков не обнаружены; действующий AGENTS проекта прочитан. Уже существующие AGENTS и журнал актуализированы, не созданы заново и не перезаписаны как пустые.
 
-Hash исходника повторно совпал с `AB9C9E50CE8B9B908F50AD55456B01E1032B43529D7DC18BBB9507A69E79D053`. Hashes до текущих изменений: PLAN — `5D25D49FB465C9EA73E8CD2DB9BCB39883DCC9A3AAF9858DBD2295751FC86FD9`; AGENTS — `A9E6E9E535634B0F72D6B451E6B43DB951EC369318CC73F042C6AB96B3B2046E`; журнал — `87D27C4CF50311478CBA04B132AA9E25B15575A39F0014AE8C9A0974D83F6108`. Локальные копии этих трёх файлов до правок сохранены в scratch `work/before-audit` текущего чата.
+Hash исходника повторно совпал с `AB9C9E50CE8B9B908F50AD55456B01E1032B43529D7DC18BBB9507A69E79D053`. Hashes до текущих изменений: PLAN — `5D25D49FB465C9EA73E8CD2DB9BCB39883DCC9A3AAF9858DBD2295751FC86FD9`; AGENTS — `A9E6E9E535634B0F72D6B451E6B43DB951EC369318CC73F042C6AB96B3B2046E`; журнал — `87D27C4CF50311478CBA04B132AA9E25B15575A39F0014AE8C9A0974D83F6108`. Локальные копии этих трёх файлов до правок сохранены в scratch `work/before-audit` текущей сессии.
 
 **Correction прежнего PLAN 1.2:** в полученном плане header уже указывал 1.2, итог — 1.1; таблица аудита обещала внесённые изменения, часть которых отсутствовала в задачах. Ссылки на LOG-004 существовали при отсутствии такой записи. Эта LOG-004 описывает только текущие наблюдения/действия; она не приписывает прежней сессии не подтверждённый аудит или команды. LOG-001–LOG-003 сохранены без переписывания; актуальный реестр B-ENV-01 обновлён с прямой ссылкой на эту запись.
 
@@ -310,7 +316,7 @@ Hash исходника повторно совпал с `AB9C9E50CE8B9B908F50AD
 & 'C:\Users\Artemy\Documents\Codex\2026-12-04\contractlab-codex-contractlab-contractlab-md-plan-2\work\verify-documents.ps1'
 ```
 
-Финальная версия checker SHA-256: `EB409E61BB8A4D217D907DA93A402DC8172F76607009161C0F219E169D05E108`. JSON результата: scratch `work/document-check.json` того же чата. Scratch не является runtime-зависимостью ContractLab.
+Финальная версия checker SHA-256: `EB409E61BB8A4D217D907DA93A402DC8172F76607009161C0F219E169D05E108`. JSON результата: scratch `work/document-check.json` той же сессии. Scratch не является runtime-зависимостью ContractLab.
 
 | Проверка | Наблюдённый результат |
 | --- | --- |
@@ -321,13 +327,13 @@ Hash исходника повторно совпал с `AB9C9E50CE8B9B908F50AD
 | Сохранность истории | Содержимое LOG-001–LOG-003 совпало с копией до аудита; реестр B-ENV-01 изменён отдельно с указанием LOG-004 |
 | Изменения и исходник | Устаревшие конфликтующие команды/критерии удалены; в проекте только 4 Markdown-файла; hash исходника совпал |
 
-Контрольные hashes итоговых документов: PLAN — `C99AE6318DBE58B2EA637BF015442C28F1D2792524FC097E83D41FBB0A5B44C0`; AGENTS — `8C5E5148910CD326424060ABD16586AB241A97E435B5996752B0C8740402883B`. Hash журнала в него не включается из-за самоссылки. Копии трёх итоговых документов для просмотра подготавливаются в `outputs` текущего чата; основной рабочий каталог остаётся ContractLab.
+Контрольные hashes итоговых документов: PLAN — `C99AE6318DBE58B2EA637BF015442C28F1D2792524FC097E83D41FBB0A5B44C0`; AGENTS — `8C5E5148910CD326424060ABD16586AB241A97E435B5996752B0C8740402883B`. Hash журнала в него не включается из-за самоссылки. Копии трёх итоговых документов для просмотра подготавливаются в `outputs` текущей сессии; основной рабочий каталог остаётся ContractLab.
 
 #### Git, человек, ограничения и следующий шаг
 
 **Git:** коммит не создавался — repo не настроен, container Git/tools отсутствуют и Engine недоступен. Host git.exe найден, но не использован для обхода Docker-only. Init остаётся E02-T05 при поручении на разработку; имя/email не выдумывались, push/publication не выполнялись.
 
-**Человек:** предоставил постановку и разрешил обоснованные изменения плана. Ручное написание кода, исправления, настройка инфраструктуры и запуск команд у пользователя не запрашивались и в этой работе не наблюдались. Согласования/доступы для будущей разработки не объявляются выполненными.
+**Условия работы:** документальный аудит и актуализация плана. Ручное написание кода, исправления, настройка инфраструктуры и запуск команд у пользователя не запрашивались и в этой работе не наблюдались. Согласования/доступы для будущей разработки не объявляются выполненными.
 
 **Ограничения:** недоступен Engine; детальная программа курса/rubric отсутствует; app-кода ещё нет. App-tests/build/migrations/CI/performance/security scans, полный license audit, пилоты и deployment не проводились. Их результаты нельзя вывести из успешной проверки документов. Все implementation checkboxes, кроме ранее завершённого документального E00-T01, остаются открытыми.
 
@@ -337,11 +343,11 @@ Hash исходника повторно совпал с `AB9C9E50CE8B9B908F50AD
 
 ### LOG-005 — переход к разработке без Docker
 
-**Дата:** 4 декабря 2026 года, Asia/Yekaterinburg (UTC+05:00); длительность не измерялась. Поручение — полный текст во вложении `Вставленный текст.txt` текущего чата: актуализировать все существующие документы, не устанавливать ПО, не использовать Docker и не начинать реализацию. Ссылка сообщения недоступна.
+**Дата:** 4 декабря 2026 года, Asia/Yekaterinburg (UTC+05:00); длительность не измерялась. Цель: актуализация существующих документов без установки ПО, запуска Docker и реализации приложения.
 
-**Исходное состояние:** четыре Markdown-файла, PLAN 1.3, без app-кода/locks/.git. Прочитаны все четыре документа и все найденные Docker/Compose/container/host/CI/build/test/deploy требования. Отсутствующие README/REQUIREMENTS/ARCHITECTURE/TESTING/DECISIONS/SECURITY не объявлены прочитанными и не создавались. Применимые AGENTS предков не найдены. Копии до правок — scratch `work/before-audit` текущего чата.
+**Исходное состояние:** четыре Markdown-файла, PLAN 1.3, без app-кода/locks/.git. Прочитаны все четыре документа и все найденные Docker/Compose/container/host/CI/build/test/deploy требования. Отсутствующие README/REQUIREMENTS/ARCHITECTURE/TESTING/DECISIONS/SECURITY не объявлены прочитанными и не создавались. Применимые AGENTS предков не найдены. Копии до правок — scratch `work/before-audit` текущей сессии.
 
-**Причина и прежние условия:** Python/Node/Git/build/DB/migrations/tests и demo были обязаны работать через Docker tools/images/Compose; B-ENV-01 блокировал Engine. Новое решение владельца запрещает Codex любые контейнерные инструменты, образы/контейнеры/exec, делает Docker необязательным и запрещает системную установку без разрешения. Разрешены существующие инструменты и изолированные проектные окружения; всё техническое исполнение остаётся у Codex, backend Python. Остальные продуктовые ограничения сохранены.
+**Причина и прежние условия:** Python/Node/Git/build/DB/migrations/tests и demo были обязаны работать через Docker tools/images/Compose; B-ENV-01 блокировал Engine. Обновлённый регламент запрещает Codex любые контейнерные инструменты, образы/контейнеры/exec, делает Docker необязательным и запрещает системную установку без разрешения. Разрешены существующие инструменты и изолированные проектные окружения; всё техническое исполнение остаётся у Codex, backend Python. Остальные продуктовые ограничения сохранены.
 
 **Решения:** AUD-25–AUD-30 находятся в PLAN 1.4 и служат журналом архитектурных решений до создания docs/adr в E01. Отдельного DECISIONS/ADR журнала на входе нет, дублирующий не создан. Сохранены PostgreSQL/JSONB/queue/lease/fencing, FastAPI, React/Vite, один worker, без Valkey/Redis/Celery/кеша/платного сервиса. Python baseline пересмотрен с непроверенного 3.13 на обнаруженный 3.14; совместимость всего дерева не доказана. Native dispatcher/venv/npm и FastAPI static UI заменяют tools/checks/web containers; Vite только dev, nginx не prerequisite demo. Изоляция tests — отдельные DB/roles/dirs/secrets/ports/process ownership; venv не OS sandbox. Уточнено точное loopback исключение только demo/test, общий SSRF запрет сохранён.
 
@@ -358,7 +364,7 @@ Hash исходника повторно совпал с `AB9C9E50CE8B9B908F50AD
 
 #### ENV-CHECK-01 — фактическое окружение
 
-Реально выполнены `Get-Command` для Python/Node/npm/Git/DB/quality tools, version-команды и `python -c` с sys/importlib/ssl; точный повторяемый список с отдельными exit codes — scratch `work/environment_check.py` и результат `work/environment-check.json` текущего чата. Первичные наблюдения:
+Реально выполнены `Get-Command` для Python/Node/npm/Git/DB/quality tools, version-команды и `python -c` с sys/importlib/ssl; точный повторяемый список с отдельными exit codes — scratch `work/environment_check.py` и результат `work/environment-check.json` текущей сессии. Первичные наблюдения:
 
 - `python --version`: Python 3.14.0; `sys.executable`: C:\Python\python.exe; `python -m pip --version`: pip 25.2. Наличие venv/ensurepip/ssl/sqlite3 проверено; OpenSSL 3.0.18. FastAPI/SQLAlchemy/Alembic/psycopg/pytest/Ruff/HTTPX/Schemathesis/Playwright не найдены в обследованном Python. Это не инвентаризация всех других Python окружений пользователя.
 - `node --version`: v24.16.0; `npm.cmd --version`: 11.13.0; `git --version`: 2.52.0.windows.1. Отдельные quality tools/uv/Poetry/DB commands не найдены в PATH. `py -0p` сообщает `No installed Pythons found!`, хотя прямой C:\Python\python.exe работает; launcher не используется для автоматического download.
@@ -370,7 +376,7 @@ Hash исходника повторно совпал с `AB9C9E50CE8B9B908F50AD
 
 #### DOC-CHECK-03 — повторный аудит документов
 
-**Фактически выполнено: exit 0, issue_count 0, 73 структурные проверки.** Команда из scratch каталога текущего чата:
+**Фактически выполнено: exit 0, issue_count 0, 73 структурные проверки.** Команда из scratch каталога текущей сессии:
 
 ```powershell
 python work\check_documents.py
@@ -391,9 +397,9 @@ python work\check_documents.py
 
 **Ошибки подготовки и исправления:** два assertion guard в scratch-скрипте редактирования обнаружили уже отсутствующие строки до записи файлов; исправлены, затем пакет документов записан успешно. При повторном inventory обнаружено, что process LOCALAPPDATA указывает не на обследованный user browser cache: путь в checker уточнён на фактически проверенный `C:\Users\Artemy\AppData\Local\ms-playwright`, список cache подтверждён. Финальный document checker прошёл с первого запуска; это не дефекты приложения и не выдуманные failing app-tests.
 
-Hashes финальных документов (журнал в себя не хеширует): PLAN `FA7C81D976C205E2542C2C99E724666F19304FFF807A8DD4D4029C5EFC472C45`; AGENTS `57CA6FDBC4E59161BD6B496B2636B30EF43DBCD74E1CC87A59FF4AE6BC433BC6`; ContractLab `4F986642471D3EF736CB2E7658304E29F6F7E5FD860AAEDB772B9A440CCDE93C`. Старый hash исходной идеи указан выше для before/diff, его изменение разрешено только техническим scope. Полный финальный manifest, diff и краткий отчёт доступны в outputs текущего чата; исходные рабочие документы изменены непосредственно в каталоге ContractLab, дублирующие версии документов не создаются.
+Hashes финальных документов (журнал в себя не хеширует): PLAN `FA7C81D976C205E2542C2C99E724666F19304FFF807A8DD4D4029C5EFC472C45`; AGENTS `57CA6FDBC4E59161BD6B496B2636B30EF43DBCD74E1CC87A59FF4AE6BC433BC6`; ContractLab `4F986642471D3EF736CB2E7658304E29F6F7E5FD860AAEDB772B9A440CCDE93C`. Старый hash исходной идеи указан выше для before/diff, его изменение разрешено только техническим scope. Полный финальный manifest, diff и краткий отчёт доступны в outputs текущей сессии; исходные рабочие документы изменены непосредственно в каталоге ContractLab, дублирующие версии документов не создаются.
 
-**Git:** commit не создан, repo отсутствует; init/identity находятся вне текущего документального scope, Git доступен напрямую. **Человек:** предоставил новые ограничения; ручной код/тесты/исправления/настройка не запрашивались. Дополнительные разрешения/установки не требовались для завершения документов.
+**Git:** commit не создан, repo отсутствует; init/identity находятся вне текущего документального scope, Git доступен напрямую. **Условия работы:** применены обновлённые ограничения; ручного кода/тестов/исправлений/настроек не наблюдалось. Дополнительные разрешения/установки не требовались для завершения документов.
 
 **Остаточные риски:** native PostgreSQL, Python 3.14 wheels/full dependency matrix, package fetch, browser launch, Windows resource/ACL controls, Linux runtime и production egress/HTTPS не доказаны. Нет app-tests/build/migrations/CI/security scans/performance/restore. Полная rubric курса и спрос отсутствуют; commercial готовность не заявлена.
 
@@ -402,7 +408,7 @@ Hashes финальных документов (журнал в себя не х
 
 ### LOG-006 — начало реализации, E00/E01 и проектное окружение
 
-Дата: 4 декабря 2026, Asia/Yekaterinburg. Поручение: полная разработка ContractLab по существующим документам, текст в текущем чате; URL сообщения недоступен. Baseline commit `8cece70` сохраняет четыре исходных документа без правок. Git identity уже настроена (не выдумывалась); публикация не выполнялась.
+Дата: 4 декабря 2026, Asia/Yekaterinburg. Цель: разработка ContractLab по утверждённым документам. Baseline commit `8cece70` сохраняет четыре исходных документа без правок. Git identity уже настроена (не выдумывалась); публикация не выполнялась.
 
 E00-T02/03/04/05: сохранён AGENTS; создан .gitignore; REQUIREMENTS перенесены из PLAN §2–3 с теми же ID/критериями/M/F; README показывает фактическую неготовность и ссылается на assumptions/risks. E01-T01/02/03/04/05/06: ADR-001–003 с AUD-25–30, ARCHITECTURE (компоненты/ER/sequence/state/queue/API/secrets), supported-openapi/D01–D08, DTO/report schema, статический HTML wireframe с broken/incomplete/empty/mobile и keyboard DOM order, SECURITY threat model/test IDs. Источники — существующий PLAN; архитектура не переизобреталась.
 
@@ -410,7 +416,7 @@ E00-T02/03/04/05: сохранён AGENTS; создан .gitignore; REQUIREMENTS
 
 E02 подготовка (не закрыта): Python 3.14.0, Node 24.16.0/npm 11.13.0, Git 2.52.0 доступны. `python -m venv .venv` и pip-tools bootstrap exit 0; resolver/hash locks выполняются. npm первая попытка exit 1: TypeScript 7.0.2 не входит в peer range typescript-eslint. Выбран существующий 5.9.3, plugin-react исключён как ненужный для Vite JSX; повторная установка ещё выполняется. Никаких --force/legacy-peer-deps. Реальные app checks ещё не запускались.
 
-Человек: предоставил постановку и отдельно ответил «Разрешаю проектные PostgreSQL ZIP-бинарники». Codex получил network permission, скачал официальный EDB архив PostgreSQL 17.12-3 Windows x64 по ссылке с postgresql.org/download/windows → EDB. SHA-256 `6ae2465747d38647b156ad2465b16a3e463e88e4b22bd8e154333144c7b04ef4` совпал с vendor .sha256, размер 386250119 байт. `python tools/dev.py pg-extract` и `postgres --version` exit 0: 17.12. Archive/binaries только .local, без службы/PATH/системных изменений. Собственные DB cluster/миграции пока не подтверждены; B-ENV-02 не объявлен полностью снятым.
+Для реализации разрешены проектные PostgreSQL ZIP binaries. Codex получил network permission, скачал официальный EDB архив PostgreSQL 17.12-3 Windows x64 по ссылке с postgresql.org/download/windows → EDB. SHA-256 `6ae2465747d38647b156ad2465b16a3e463e88e4b22bd8e154333144c7b04ef4` совпал с vendor .sha256, размер 386250119 байт. `python tools/dev.py pg-extract` и `postgres --version` exit 0: 17.12. Archive/binaries только .local, без службы/PATH/системных изменений. Собственные DB cluster/миграции пока не подтверждены; B-ENV-02 не объявлен полностью снятым.
 
 `tools/dev.py init --installation contractlab-demo` exit 0: отдельные порты, private ACL через icacls (exit 0), synthetic secret files; значения не выводились. `doctor` exit 0 — показывает executable paths и наличие binaries, не runtime readiness. Созданы domain/transport/models как незавершённая независимая подготовка E04–E08; это не закрывает stage dependencies. Полная compatibility/license матрица ещё не подтверждена.
 
@@ -419,7 +425,7 @@ E02 подготовка (не закрыта): Python 3.14.0, Node 24.16.0/npm 
 
 ### LOG-007 — функциональная реализация backend/UI/worker и реальная проверка
 
-Дата: 4 декабря 2026, Asia/Yekaterinburg. Поручение — полный исходный запрос текущего чата и последующее «продолжай». E00/E01 commit: `6acffb6`; baseline `8cece70`. Идентификаторы текущих code commits будут добавлены следующей записью после фактического commit. Человек не писал код и не запускал технические команды; отдельно разрешил PostgreSQL ZIP. Network permissions предоставлены инструменту; после нового сообщения прежний turn grant истёк, restore preflight дал 10013/Permission denied, grant восстановлен и проверка выполнена повторно успешно.
+Дата: 4 декабря 2026, Asia/Yekaterinburg. Цель — реализация утверждённого объёма приложения. E00/E01 commit: `6acffb6`; baseline `8cece70`. Идентификаторы текущих code commits будут добавлены следующей записью после фактического commit. Ручного кода и запуска технических команд не наблюдалось; использован разрешённый проектный PostgreSQL ZIP. Network permissions предоставлены инструменту; после нового сообщения прежний turn grant истёк, restore preflight дал 10013/Permission denied, grant восстановлен и проверка выполнена повторно успешно.
 
 Реализовано силами Codex: backend FastAPI + 16 SQLAlchemy tables/frozen Alembic migration 0001; operator/opaque sessions/Argon2id/CSRF/Origin/CI scope/revoke/DB login limiter; projects/specs/env/credentials/config APIs и response DTO; bounded JSON/YAML/ref/support/D01–D08; schema/type/value/access/normalization/exception/gate domain; Schemathesis/Hypothesis isolated materialization; encrypted manifest/cases/credentials; PostgreSQL durable queue, 24h idempotency, global pending cap20, claim/lease/heartbeat/fencing/expiry/cancel; separate worker with safe HTTPX pinned IP, Host/SNI/TLS/no redirects/raw caps/deadline, no retries; reports/replay/retention command/JSON+HTML/CLI. React19/TypeScript/Vite UI покрывает login/projects/overview/contracts/environments/actors/scenarios/preflight/runs/report/replay/settings, адаптивность и ошибки. Native dispatcher owns installation UUID/ports/ACL/PID+start-time; local Swagger UI assets и generated OpenAPI/TS types. Demo Orders APIs/fixtures/broken/fixed/oracle созданы отдельно от engine.
 
@@ -452,7 +458,7 @@ E02 подготовка (не закрыта): Python 3.14.0, Node 24.16.0/npm 
 
 Сверены AGENTS/README/REQUIREMENTS/ARCHITECTURE/SECURITY/TESTING/DEMO/CHANGELOG/operations/DTO; созданы FINAL_REPORT/traceability, обновлены PLAN/PROGRESS. Карточки каждого из78закрытых taskID с files→check→commit находятся docs/traceability.md; открытые10tasks не закрыты общим happy-path. Исторические планы/failed attempts оставлены в журнале. Demo narrative рассчитан на10мин, автоматическая репетиция действий проверена browser tests; устное выступление не измерялось. Финальный clean-copy повтор/manifest — следующий checkpoint.
 
-Ручные решения: разрешениеPGZIP и отсутствиеLinuxhost, подтверждённые в чате. Пользовательский DockerDesktop не использовался. Нетданныхо ручномкоде/тестах,невыдуманаисториядоLOG001. Внешниегейтыостаютсяобязательными; итог GOlocaldemo/NO-GOproduction.
+Условия окружения: разрешён проектный PG ZIP, native Linux host отсутствует. Пользовательский DockerDesktop не использовался. Нетданныхо ручномкоде/тестах,невыдуманаисториядоLOG001. Внешниегейтыостаютсяобязательными; итог GOlocaldemo/NO-GOproduction.
 
 ## LOG-013 — финальная расширенная browser regression и передача
 

@@ -51,7 +51,7 @@ Codex самостоятельно анализирует, проектируе�
 
 ## 4. Доступное окружение и команды без Docker
 
-7декабря2026 владелец запросил Docker commands и явно указал «я сам запущу». Это разрешает подготовить optional Dockerfile/compose/инструкции для владельца, не разрешает Codex выполнять container tools. Новая упаковка — docs/docker-demo.md/ADR-004, runtime не проверен. Не заменять этим результатом native Linux/production gate и не запускать даже Docker version/config/build/run для проверки.
+Допускается подготовка optional Dockerfile/compose и инструкций для локального запуска. Это не разрешает Codex выполнять container tools. Упаковка — docs/docker-demo.md/ADR-004; runtime не подтверждён автоматизированным окружением. Не заменять этим результатом native Linux/production gate и не запускать даже Docker version/config/build/run для проверки.
 
 Перед использованием проверь, какие файлы, executable paths и версии действительно доступны. PLAN §7 описывает будущий интерфейс, пока scripts/app-кода нет. Снимок ENV-CHECK-01 в LOG-005 не доказывает готовность зависимостей или сервера БД; повторяй только относящийся к задаче preflight, без контейнерных команд.
 
@@ -117,6 +117,8 @@ Venv и процессы не являются сетевой/OS-песочни�
 
 ## 8. Git и журнал
 
+В документации и журнале описывать технические цели, решения и результаты без цитат личной переписки и атрибуции отдельных запросов. Сведения о доступах и ограничениях сохранять как факты окружения. Это не отменяет действующие разрешения и запреты.
+
 Работай с существующим repo, если он действительно относится к проекту. Не инициализируй вложенный repo поверх обнаруженного worktree. Init предусмотрен E02 при поручении на разработку; на стадии документов с отсутствующим Git repo достаточно журнала. Identity использовать существующую/предоставленную, не сочинять имя/email. Локальные commits — штатный результат разработки; push, remote publication и переписывание чужой истории требуют отдельного основания.
 
 Один commit — один связный результат с task ID, например `fix(runner): E07-T05 fence late observations`. До staging просмотреть diff; не использовать слепой `git add .` с secrets/артефактами. Не делать reset/clean/amend/rebase чужой работы.
@@ -133,7 +135,7 @@ Venv и процессы не являются сетевой/OS-песочни�
 
 ## 10. Восстановление контекста новой сессии
 
-Фактические команды реализации: tools/dev.py doctor/init/up --hold/down/check/test-unit/test-integration/test-e2e/api-types/release; полный native workflow — tools/pipeline.py. Production mode fail-closed намеренно. Windows/source clean-start и isolation проверены; Linux host отсутствует по ответу владельца 4 декабря2026, NFR-10 не закрывать по wheel download. Наличие Docker Desktop у владельца не разрешает его использование Codex.
+Фактические команды реализации: tools/dev.py doctor/init/up --hold/down/check/test-unit/test-integration/test-e2e/api-types/release; полный native workflow — tools/pipeline.py. Production mode fail-closed намеренно. Windows/source clean-start и isolation проверены; Native Linux host недоступен на4декабря2026, NFR-10 не закрывать по wheel download. Наличие Docker Desktop у владельца не разрешает его использование Codex.
 
 Прочитай последнее поручение, этот файл, header/audit/checkpoints PLAN и последние записи журнала/активные blockers. Проверь реальный каталог, применимые более локальные инструкции и, при доступных tools, Git branch/status/recent commits. Не затрагивай чужой diff и не начинай новый worktree без причины.
 

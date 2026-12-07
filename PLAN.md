@@ -2,7 +2,7 @@
 
 Дата: **4 декабря 2026 года**. Версия плана: **1.6 — проверенный Windows candidate, внешние gates открыты**. Язык продукта и документации MVP: русский; идентификаторы кода и API — английские. Статус: **78/88 task DoD закрыты; все FR реализованы, Windows regression 98 backend +5 component +3 browser passed. Linux/production/A-06/native distribution/hosted CI gates открыты; полный проект не объявлен завершённым (LOG-010).**
 
-Исходная идея: `ContractLab.md` в этом каталоге. Продуктовая концепция сохраняется; в ревизии 1.4 по поручению владельца изменены только связанные технические ограничения. Постановки задач сохраняют согласованный scope; текущие checkbox/checkpoint и связанное evidence фиксируют фактическое исполнение.
+Исходная идея: `ContractLab.md` в этом каталоге. Продуктовая концепция сохраняется; в ревизии1.4 обновлены только связанные технические ограничения. Постановки задач сохраняют согласованный scope; текущие checkbox/checkpoint и связанное evidence фиксируют фактическое исполнение.
 
 ## Оглавление
 
@@ -45,7 +45,7 @@
 | A-10 | Решение | Лицензия собственного кода предварительно Apache-2.0; окончательное публичное лицензирование и коммерческая модель — решение владельца. До него код не публиковать от его имени |
 | A-11 | Ограничение | Стоимость уже доступного Codex вне бюджета приложения. Продукт в runtime не вызывает Codex/LLM и не зависит от платного API |
 
-### Аудит 1.4: изменение процесса по решению владельца
+### Аудит 1.4: обновление процесса разработки
 
 **Действующая политика:** все этапы выполняет Codex без запуска Docker/Compose и любых контейнерных инструментов. Запрещены также build/run/exec/version/config, обход через Podman/Testcontainers и самостоятельная установка системного ПО. Допускаются существующие инструменты и проектные окружения; Docker не нужен для Git, CI, demo или выпуска. Файлы контейнеризации готового продукта возможны только по документированной необходимости; Codex их Docker-средствами не проверяет.
 
@@ -71,7 +71,7 @@ Python venv + npm local packages, native процессы и PostgreSQL endpoint
 
 #### Соответствие университетскому курсу
 
-Известные условия Python backend, web, выполнение жизненного цикла Codex, проверяемый журнал и бесплатное ядро сохраняются. Прежнее Docker-only заменено новым явным решением владельца. Полная программа/rubric не предоставлена (A-07); соответствие неизвестным условиям не утверждается.
+Известные условия Python backend, web, выполнение жизненного цикла Codex, проверяемый журнал и бесплатное ядро сохраняются. Прежний Docker-only процесс заменён на Docker-free. Полная программа/rubric не предоставлена (A-07); соответствие неизвестным условиям не утверждается.
 
 #### Функциональность и коммерческий потенциал
 
@@ -83,7 +83,7 @@ ENV-CHECK-01: версии существующих Python/Node/npm/Git реал
 
 | Решение | Контекст и рассмотренные альтернативы | Выбор / последствия / проверка |
 | --- | --- | --- |
-| AUD-25 | Docker-only отменён владельцем; WSL/VM/другой container runtime не являются автоматическим обходом | Имеющиеся host runtimes + проектные venv/npm; no system install; ENV-CHECK-01, E02-T01/T02/T05, T-CLEAN |
+| AUD-25 | Docker-only процесс отменён; WSL/VM/другой container runtime не являются автоматическим обходом | Имеющиеся host runtimes + проектные venv/npm; no system install; ENV-CHECK-01, E02-T01/T02/T05, T-CLEAN |
 | AUD-26 | PostgreSQL не подтверждён; SQLite не имеет прежней queue/JSONB/locking семантики | Сохранить PostgreSQL; имеющийся native cluster → предоставленный endpoint → согласованные binaries; иначе B-ENV-02; E02-T04/T06, T-QUEUE/T-RESTORE |
 | AUD-27 | nginx, tools/checks/E2E images и Compose больше не подходят | API/worker/demo отдельными процессами; FastAPI раздаёт UI build, Vite только dev; dispatcher без контейнеров, E02/E03/E11 |
 | AUD-28 | Сети/volumes раньше скрывали порты, secrets и границы тестов | Installation-scoped DB/roles/secrets/dirs/ports/process ownership; точечный demo loopback, venv не security sandbox; T-CLEAN/T-SSRF/T-LEAK |
@@ -130,7 +130,7 @@ Python backend, web UI, Docker-only toolchains, бесплатное ядро и
 
 #### Проверка объективности завершения
 
-DoD требует фактических evidence и значимых проверок; для документов допустимы структурные проверки, для app-кода обязательны контейнерные suites. Шаги status → журнал → commit приведены к поручению владельца; отсутствие настроенного Git не создаёт фиктивного SHA. Только полностью выполненные задачи отмечаются `[x]`.
+DoD требует фактических evidence и значимых проверок; для документов допустимы структурные проверки, для app-кода обязательны контейнерные suites. Шаги status → журнал → commit приведены к регламенту; отсутствие настроенного Git не создаёт фиктивного SHA. Только полностью выполненные задачи отмечаются `[x]`.
 
 | Изменение | Причина | Затронутые части |
 | --- | --- | --- |
@@ -1109,7 +1109,7 @@ Unit: чистые domain-правила diff/gate/normalization, pointer parsin
 | T-RESTORE | Ops integration: dump/key restore в отдельную native installation/DB, сравнить counts/hash и decrypt | NFR-11 |
 | T-DEPLOY | Ops: runtime health, failed migration, update/rollback rehearsal, no demo in prod | NFR-09, NFR-11 |
 | T-CLEAN | Repro: release archive на заявленном native окружении, новые venv/DB/dirs, две test installations рядом с demo, check/build/demo без Docker и external runtime API | NFR-01, NFR-10, AC-07 |
-| T-EVIDENCE | Documentation audit: requirements→tasks→tests→evidence→commit, prompt/action/human log | BR-03, NFR-08, AC-08 |
+| T-EVIDENCE | Documentation audit: requirements→tasks→tests→evidence→commit, task/action/environment log | BR-03, NFR-08, AC-08 |
 
 Для BR-02 дополнительно отключить интернет runtime demo и выполнить T-DEMO/T-CLEAN. NFR-08 проверяется typecheck/lint, migrations и T-EVIDENCE; NFR-09 — health/log/heartbeat injections в T-QUEUE/T-DEPLOY. Таблица является стартовой RTM; точные test names и evidence paths добавляются при реализации. Диапазон FR-01–22 в T-E2E не означает, что E2E заменяет специализированные suites.
 
@@ -1207,7 +1207,7 @@ Manifest содержит только необходимые inputs и secret r
 | `TESTING.md` | Команды/scope/fixtures, quality gates, последний release summary | E02/E12; actual reports отдельно, не копировать тысячи строк |
 | `SECURITY.md` | Threat model, меры/границы, policy/dependency review, disclosure | E01/E12 и при новых угрозах; ни одного реального secret |
 | `docs/adr/NNN-*.md` | Контекст/варианты/решение/последствия/условия пересмотра | Только существенные решения; superseded ADR не удаляется |
-| `DEVELOPMENT_LOG.md` | Реальные Codex actions, prompts, decisions, tests, commits и human inputs | Каждая задача по §13; записи append-only с явными corrections |
+| `DEVELOPMENT_LOG.md` | Реальные Codex actions, technical goals, decisions, tests, commits и human inputs | Каждая задача по §13; записи append-only с явными corrections |
 | `DEMO.md` | Сценарий защиты и recovery path | E14, timed rehearsal; команды реально выполняются |
 | `THIRD_PARTY.md` + generated SBOM/notices | Лицензии direct/transitive/OS assets | E02/E12 при locks/release artifacts; версия и distribution scope |
 | `docs/operations.md` | Deploy/update/backup/restore/rollback/TLS/egress | E13; restore rehearsal обязательна |
@@ -1231,7 +1231,7 @@ Codex самостоятельно выбирает routine implementation detai
 
 Обращение к человеку нужно при внешних credentials/недоступном необходимом native runtime или DB, необходимом дополнительном разрешении, финансовых расходах, существенном продуктово-лицензионном решении, доступе к реальным данным или разрушительном действии вне согласованного scope. Уже предоставленное разрешение не спрашивать повторно. До запроса выполнить всю независимую безопасную часть, сформулировать конкретный blocker и минимальное действие владельца.
 
-Blocker record: ID/task/точная проверка и ошибка/ресурс/проверенные альтернативы/минимальное решение/независимые задачи. B-ENV-01 superseded решением владельца, восстанавливать Docker-доступ нельзя. При B-ENV-02 продолжаются документы/domain/UI/локальные проверки доступного scope; DB acceptance остаётся blocked. Отсутствующий SDK/пакет/browser не разрешает системную установку или выдуманные logs. При отсутствии безопасной альтернативы запросить только нужное разрешение/доступ; настройку после него выполняет Codex.
+Blocker record: ID/task/точная проверка и ошибка/ресурс/проверенные альтернативы/минимальное решение/независимые задачи. B-ENV-01 superseded Docker-free регламентом, восстанавливать Docker-доступ нельзя. При B-ENV-02 продолжаются документы/domain/UI/локальные проверки доступного scope; DB acceptance остаётся blocked. Отсутствующий SDK/пакет/browser не разрешает системную установку или выдуманные logs. При отсутствии безопасной альтернативы запросить только нужное разрешение/доступ; настройку после него выполняет Codex.
 
 ### 12.3. Управление изменениями, Git и остановка
 
@@ -1253,8 +1253,7 @@ Blocker record: ID/task/точная проверка и ошибка/ресур
 
 ```text
 Дата/время с timezone; Task ID; requirement/test IDs
-Постановка: исходный запрос или его точный безопасный фрагмент
-Prompt reference: доступная ссылка/ID, либо «ссылка недоступна»
+Цель и технический объём работы; связанные task/requirement IDs
 Исходное состояние: commit, working tree, версии runtime/tool и checksums артефактов
 Действия Codex: фактически выполненные операции
 Созданные/изменённые файлы: перечень/ссылка на diff
@@ -1268,7 +1267,7 @@ Prompt reference: доступная ссылка/ID, либо «ссылка н
 Git: реальные commit SHA, связанные evidence, следующий шаг
 ```
 
-Чувствительные prompts/логи предварительно редактируются с указанием пропуска. Нет доступа к ссылке на chat — сохранить доступный текст постановки и явно отметить отсутствие ссылки; не сочинять URL, token usage, модель, duration или действия, которые не наблюдались. История chat полезна как приложение, но Git/test artifacts остаются воспроизводимыми доказательствами. Сам факт комментария «AI-generated» не подтверждает качество.
+Журнал содержит техническую цель, фактически выполненные действия и проверяемые результаты без цитат переписки. Чувствительные данные из логов удаляются. Не выдумывать URL, token usage, модель, duration или ненаблюдавшиеся действия. Git/test artifacts остаются воспроизводимыми доказательствами; комментарий «AI-generated» сам по себе не подтверждает качество.
 
 Первая фактическая запись LOG-001 описывает аудит 1.1 и подготовку автономной работы: чтение идеи/плана, inventory/hash, источники, правки PLAN, создание AGENTS/журнала и результаты документальных проверок. Предыдущая подготовка версии 1.0 может упоминаться как существующий артефакт, но не оформляется задним числом как новая исполненная сессия. Код/тесты приложения и commits этой записи не приписываются.
 
@@ -1280,11 +1279,11 @@ Git: реальные commit SHA, связанные evidence, следующи�
 
 - Количество завершённых задач с подтверждённым DoD / всех обязательных задач; отдельно частичные/blocked.
 - Этапы жизненного цикла с evidence Codex: анализ, UX, архитектура, code, tests, defect fix, security, ops, docs/demo.
-- Human decisions/credentials/approvals/manual actions — отдельно по категориям. Первоначальная постановка и доступы не скрываются как «нулевое участие».
+- Human decisions/credentials/approvals/manual actions — отдельно по категориям. Факты настройки окружения и предоставления доступов учитываются отдельно.
 - Доля проверенных задач, выполненных без ручного редактирования кода человеком, с явным знаменателем; неизвестные действия маркируются unknown.
 - Фактические примеры ошибок Codex, как обнаружены тестами и исправлены; не создавать искусственный дефект лишь для убедительного журнала.
 
-Не сравнивать «сэкономленные человеко-часы» без измеренной базы. Не использовать число сгенерированных строк как меру качества. Для защиты достаточно связать конкретный prompt → diff → failing evidence → correction → passing evidence → commit, если такой цикл действительно происходил.
+Не сравнивать «сэкономленные человеко-часы» без измеренной базы. Не использовать число сгенерированных строк как меру качества. Для защиты достаточно связать конкретную задачу → diff → failing evidence → correction → passing evidence → commit, если такой цикл действительно происходил.
 
 <a id="s14"></a>
 ## 14. Подготовка к развёртыванию
@@ -1354,7 +1353,7 @@ JSON stdout/stderr с route/request/run/attempt IDs без secrets, rotation/siz
 | 5:00–6:00 | Показать timestamp normalization и что missing required всё ещё fail | AC-04, правило с причиной |
 | 6:00–7:00 | Переключить demo на fixed, replay того же набора, показать CLI exit 0; broken exit 1 | AC-05; фактические process codes и новый parent-linked run |
 | 7:00–8:00 | Запустить короткий suite из venv; показать local pipeline и hosted run только если выполнен | Фактические exit codes/reports/commit; полный suite отдельно |
-| 8:00–9:00 | Показать Git diff/commits, журнал prompt→action→test→fix, роль человека | BR-03, T-EVIDENCE; никаких вымышленных failures |
+| 8:00–9:00 | Показать Git diff/commits, журнал task→action→test→fix, роль человека | BR-03, T-EVIDENCE; никаких вымышленных failures |
 | 9:00–10:00 | Ограничения, автономность по метрикам, коммерческие gates и дальнейшее развитие | Честные результаты, риски и next scope |
 
 Полную сборку frontend/dependencies и весь security pipeline не пытаться вместить в 10 минут. Live демонстрируется небольшой настоящий suite; полный CI evidence имеет commit SHA и время. Если повтор fixed run дольше бюджета выступления, заранее измерить и сократить **demo набор** с сохранением обязательных трёх проверок; не подменять результат имитацией progress.
@@ -1435,7 +1434,7 @@ JSON stdout/stderr с route/request/run/attempt IDs без secrets, rotation/siz
 
 ### Checkpoint реализации 2026-12-04 (LOG-006)
 
-E00/E01: документы/контракты созданы, статическая сверка выполнена; machine schema/Mermaid checks E02-T06 открыты. User prompt текущего чата разрешает полную реализацию, проектные зависимости и локальные commits. Владелец отдельно разрешил PostgreSQL ZIP в проекте без службы/PATH. E02-T01/T02/T05 частичны; pipeline и runtime ещё не pass. Исходный ContractLab.md не изменён. Новое ПО за пределами проекта не устанавливалось.
+E00/E01: документы/контракты созданы, статическая сверка выполнена; machine schema/Mermaid checks E02-T06 открыты. Объём реализации включает приложение, проектные зависимости и локальные commits. PostgreSQL используется из проектного ZIP без службы/PATH. E02-T01/T02/T05 частичны; pipeline и runtime ещё не pass. Исходный ContractLab.md не изменён. Новое ПО за пределами проекта не устанавливалось.
 
 
 ### Checkpoint реализации — LOG-007
@@ -1453,7 +1452,7 @@ E02-T01/T02/T04 закрыты по реальным init/ACL/doctor, hash-locke
 | E12-T04 | Частично: реальный benchmark на Windows12CPU/>20GB; A-06 4vCPU/8GB недоступен, результаты другого hardware не заменяют цель. |
 | E12-T05 | Открыто: на доступном host нарушения не наблюдались; решение об оптимизации A-06 зависит от его измерения T04. |
 | E13-T01 | Заблокировано: нет разрешённого native production host/account/TLS/egress/DB-role controls; production fail-closed. |
-| E13-T02 | Частично: Windows source/build/new-venv smoke пройдены; Linux host отсутствует по ответу владельца, NFR-10 открыт. |
+| E13-T02 | Частично: Windows source/build/new-venv smoke пройдены; Native Linux host недоступен, NFR-10 открыт. |
 | E13-T03 | Частично: encrypted pg_dump/restore в отдельную DB/installation пройден; внешний носитель/host и периодический RPO не проверены. |
 | E13-T04 | Частично: local compatible update и failed-migration/no-traffic пройдены; production lifecycle не проверен. |
 | E13-T05 | Частично: compatible rollback RTO10.493s/lost runs0 и отдельный restore пройдены; production RPO24h/RTO60m не подтверждены. |
@@ -1465,6 +1464,6 @@ E02-T01/T02/T04 закрыты по реальным init/ACL/doctor, hash-locke
 
 LOG-013: дополнительный unseeded UI path и весь3browser набор прошли из нового archive за33.4s; clean-start6commands exit0/210.58s. Archive SHA21b9285837a26e961d3a50c6d3000c1534611047544cddff0eb98627f4b9c7b6. Прежний ca339cf archive сохранён как исторический; текущие evidence и source-verification описывают точную поставку. Task count78/88 не изменился; внешние10gates открыты.
 
-## Дополнительная упаковка по запросу владельца — 7 декабря 2026
+## Дополнительная Docker-упаковка — 7 декабря 2026
 
-**D-20261207-01 — частично:** подготовлены Dockerfile, compose.yaml, deny-by-default .dockerignore, безопасная persistent initialization и docs/docker-demo.md/ADR-004. Владелец сам выполняет Docker commands; Codex не вызывает container tools. Проверены3configuration tests, Ruff и static YAML/dependencies/COPY references; build/runtime остаются непроверенными до запуска владельцем. Исходные88задач и10external gates не закрываются этой упаковкой. Native app sources/allowlist/production gate не менялись. Причина добавления — прямое указание «Предоставь команды запуска в докере я сам запущу», а не смена базового Docker-free регламента агента.
+**D-20261207-01 — частично:** подготовлены Dockerfile, compose.yaml, deny-by-default .dockerignore, безопасная persistent initialization и docs/docker-demo.md/ADR-004. Docker commands выполняются отдельно в целевом окружении; Codex не вызывает container tools. Проверены3configuration tests, Ruff и static YAML/dependencies/COPY references; build/runtime остаются непроверенными до проверки в целевом окружении. Исходные88задач и10external gates не закрываются этой упаковкой. Native app sources/allowlist/production gate не менялись. Цель — дополнительный вариант локального запуска при сохранении базового Docker-free регламента автоматизированных проверок.

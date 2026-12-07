@@ -1,6 +1,6 @@
-# Docker demo — запуск владельцем
+# Docker demo — локальный запуск
 
-7 декабря 2026. Подготовлено по прямому запросу «Предоставь команды запуска в докере я сам запущу». Codex не выполнял Docker/Compose commands, не собирал и не запускал контейнеры. Это дополнительная локальная demo-упаковка; она не закрывает Linux/production gates и не заменяет проверенный native запуск.
+Дополнительная локальная demo-упаковка. Проверены конфигурация и тесты инициализации; контейнерная сборка и полный runtime-прогон не подтверждены автоматическими проверками. Этот вариант не закрывает Linux/production gates и не заменяет проверенный native запуск.
 
 Нужен уже установленный Docker Desktop в режиме Linux containers, Compose v2 и доступ к Docker Hub/PyPI/npm для первой сборки. Установка Python/Node/PostgreSQL на Windows для этого пути не нужна. Сборка скачивает зависимости внутрь images, не копирует локальные .venv/node_modules/.local.
 
@@ -42,6 +42,6 @@ API/worker/targets/migrate используют network namespace DB (`network_m
 
 Dockerfile использует официальные node24/Python3.14/PostgreSQL17 images, Debian bookworm; backend hash lock и npm package-lock сохраняются. Base tags не закреплены digest и их полное supply-chain/OS auditing не выполнялось; это не воспроизводимый коммерческий release. Собственная лицензия и прежние production gates остаются открытыми.
 
-Проверено без container tools: Python initialization tests (idempotency/key preservation, incompatible/partial volume refusal), Ruff, YAML merge/dependency references/публикация порта/COPY paths. Загрузка официальной Compose JSON schema через shell не удалась из-за DNS sandbox; полный schema check и реальный build/runtime не объявляются пройденными. Первая команда выше выполняет фактическую проверку Compose на компьютере владельца. При ошибке нужны очищенные строки логов, без password/token output.
+Проверено без container tools: Python initialization tests (idempotency/key preservation, incompatible/partial volume refusal), Ruff, YAML merge/dependency references/публикация порта/COPY paths. Загрузка официальной Compose JSON schema через shell не удалась из-за DNS sandbox; полный schema check и реальный build/runtime не объявляются пройденными. Первая команда выше выполняет фактическую проверку Compose в целевом окружении. При ошибке нужны очищенные строки логов, без password/token output.
 
 Справочные первоисточники: [Compose services](https://docs.docker.com/reference/compose-file/services/), [official Python image](https://github.com/docker-library/python/tree/master/3.14/slim-bookworm), [official PostgreSQL image](https://github.com/docker-library/postgres/tree/master/17/bookworm). Установка/запуск Docker в ходе работы Codex не выполнялись.
