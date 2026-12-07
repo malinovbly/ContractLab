@@ -2,16 +2,15 @@
 
 ContractLab проверяет совместимость двух версий API: контракт, ответы и права доступа.
 
-- **Что показать на защите:** ошибочная версия → найденные дефекты → исправленная версия → успешный повтор проверки.
+- **Основной сценарий:** проверка версии → найденные изменения → исправление → повторная проверка.
 - **Стек:** Python / FastAPI, PostgreSQL, отдельный worker, React / TypeScript.
-- **Данные демонстрации:** синтетические заказы и роли Alice, Bob, admin.
+- **Пример данных:** синтетические заказы и роли Alice, Bob, admin.
 
 ## 1. Запустить и войти
 
-PowerShell, Docker Desktop в режиме **Linux containers**:
+В корне проекта, PowerShell и Docker Desktop в режиме **Linux containers**:
 
 ```powershell
-cd C:\Users\Artemy\Documents\Codex\ContractLab
 docker compose up --build -d
 docker compose exec api python deploy/docker/runtime.py candidate broken
 docker compose exec api cat /app/.local/contractlab-container/operator-password
@@ -22,7 +21,7 @@ docker compose exec api cat /app/.local/contractlab-container/operator-password
 - Пароль: вывод последней команды.
 - `candidate broken` возвращает ошибочную версию API до начала проверки.
 
-Codex проверил конфигурацию и инициализацию Docker, но не запускал контейнеры. Подробнее: [Docker demo](docs/docker-demo.md).
+Подробности настройки и состояние проверок Docker-варианта: [запуск в Docker](docs/docker-demo.md).
 
 ## 2. Найти ошибки в версии broken
 
@@ -64,12 +63,7 @@ API-документация после входа: http://127.0.0.1:8000/api/v1
 
 Без Docker: [требования и native-запуск](docs/operations.md#запуск-и-остановка).
 
-## Проверки и готовность
-
-- **Проверки 4 декабря:** 98 backend-тестов, 5 компонентных, 3 браузерных; чистый запуск Windows-копии пройден.
-- **Дополнение 7 декабря:** 3 теста Docker-инициализации и статические проверки конфигурации пройдены.
-- **Статус:** закрыто 78 из 88 задач; production-готовность не подтверждена — [PLAN.md](PLAN.md).
-- **Границы:** один оператор, GET без тела, [поднабор OpenAPI 3.0.x](docs/supported-openapi.md). Платные API и внешний AI не требуются.
+## Тестирование
 
 Проверки без Docker в подготовленном окружении:
 
@@ -78,14 +72,22 @@ python tools/dev.py check
 python tools/dev.py test-e2e
 ```
 
-## Что открыть преподавателю
+Набор проверок и результаты: [TESTING.md](TESTING.md).
+
+## Ограничения
+
+- Один оператор на установку.
+- Запросы к тестируемому API: только GET без тела.
+- OpenAPI 3.0.x в [поддержанном поднаборе](docs/supported-openapi.md).
+- Текущая версия предназначена для локального использования; production-профиль отключён.
+- Платные API и внешние AI-сервисы не требуются.
+
+## Документация
 
 | Материал | Что в нём смотреть |
 | --- | --- |
-| [Docker demo](docs/docker-demo.md) | Запуск, переключение broken/fixed, остановка |
+| [Запуск в Docker](docs/docker-demo.md) | Настройка, переключение broken/fixed, остановка |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Компоненты, БД и жизненный цикл прогона |
 | [TESTING.md](TESTING.md) | Тесты, команды и фактические результаты |
-| [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md) | Работа Codex, ошибки, исправления и вмешательства человека |
-| [Трассировка требований](docs/traceability.md) | Требование → задача → тест → evidence → commit |
-| [FINAL_REPORT.md](FINAL_REPORT.md) | Реализованные функции, готовность и ограничения |
-| [SECURITY.md](SECURITY.md), [THIRD_PARTY.md](THIRD_PARTY.md) | Защита данных, зависимости и лицензии |
+| [SECURITY.md](SECURITY.md) | Безопасность и работа с данными |
+| [THIRD_PARTY.md](THIRD_PARTY.md) | Зависимости и лицензии |
